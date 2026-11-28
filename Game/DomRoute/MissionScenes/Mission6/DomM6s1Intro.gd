@@ -245,9 +245,11 @@ func _run():
 	if(state == "do_threaten"):
 		saynn("[say=pc]The guy is probably immune to seduction, Kait. We have to go with the rough approach.[/say]")
 
+		saynn("Kait pouts.")
+
 		saynn("[say=avy]Finally, someone with a lick of sense.[/say]")
 
-		saynn("[say=kait]Fine, better I do it anyway.[/say]")
+		saynn("[say=kait]It's okay. Better I do it anyway.[/say]")
 
 		saynn("Kait runs off, towards the elevator.")
 
@@ -288,35 +290,65 @@ func _run():
 
 		saynn("She stops right in front of his workbench, leaning on it with one paw.")
 
-		saynn("[say=alexrynard]Came to shank me?[/say]")
+		if (!_didThisAlready):
+			saynn("[say=alexrynard]Came to shank me?[/say]")
 
-		saynn("Avy tilts her head to the side a bit and puts on a mean smile.")
+			saynn("Avy tilts her head to the side a bit and puts on a mean smile.")
 
-		saynn("[say=pc]You're a guy who knows how our collars work.[/say]")
+			saynn("[say=pc]You're a guy who knows how our collars work.[/say]")
 
-		saynn("Alex glances at you.. then back to Avy.")
+			saynn("Alex glances at you.. then back to Avy.")
 
-		saynn("[say=alexrynard]I see. The old guy is with you too I reckon. And this cat.. Makes sense.[/say]")
+			saynn("[say=alexrynard]I see. The old guy is with you too I reckon. And this cat.. Makes sense.[/say]")
 
-		saynn("Avy's grin widens.")
+			saynn("Avy's grin widens.")
 
-		saynn("[say=avy]There are many of us. Just disable our collars and we won't have any problems. Simple.[/say]")
+			saynn("[say=avy]There are many of us. Just disable our collars and we won't have any problems. Simple.[/say]")
 
-		saynn("She cracks her knuckles.")
+			saynn("She cracks her knuckles.")
 
-		saynn("[say=alexrynard]Hm. You tried a kind approach with me. But now you're just gonna beat me into submission.[/say]")
+			saynn("[say=alexrynard]Hm. You tried a kind approach with me. But now you're just gonna beat me into submission.[/say]")
 
-		saynn("[say=avy]You're a smart foxy. Except we're not gonna beat you. We're gonna break you. There's a difference.[/say]")
+			saynn("[say=avy]You're a smart foxy. Except we're not gonna beat you. We're gonna break you. There's a difference.[/say]")
 
-		saynn("She leans in closer, her voice dropping to a growl. Alex hand starts reaching for the remote.")
+			saynn("She leans in closer, her voice dropping to a growl. Alex hand starts reaching for the remote.")
 
-		saynn("[say=alexrynard]You're making a mistake.[/say]")
+			saynn("[say=alexrynard]You're making a mistake.[/say]")
 
-		saynn("[say=avy]I've broken bigger guys than you. Wanna see how that goes? Your remote won't save you~.[/say]")
+			saynn("[say=avy]I've broken bigger guys than you. Wanna see how that goes? Your remote won't save you~.[/say]")
 
-		saynn("Alex stops reaching for the remote. He lowers his chin.. looking down at the broken datapad in front of him. Avy chuckles.")
+			saynn("Alex stops reaching for the remote. He lowers his chin.. looking down at the broken datapad in front of him. Avy chuckles.")
 
-		saynn("[say=avy]Aw. At least resist a little. Don't be so spineless. Throw a punch, c'mon.[/say]")
+			saynn("[say=avy]Aw. At least resist a little. Don't be so spineless. Throw a punch, c'mon.[/say]")
+
+		else:
+			saynn("[say=alexrynard]It's you again. Came to finish the job?[/say]")
+
+			saynn("Avy tilts her head to the side a bit and puts on a mean smile. The engineer also notices you near her.")
+
+			saynn("[say=alexrynard]Didn't expect you to switch sides. Hope it was worth it.[/say]")
+
+			saynn("[say=pc]You're the only guy who knows how to help us with the collars I'm afraid.[/say]")
+
+			saynn("Alex glances at you.. then back to Avy.")
+
+			saynn("[say=alexrynard]I see. The old guy is with you too I reckon. And this cat.. Makes sense.[/say]")
+
+			saynn("Avy's grin widens.")
+
+			saynn("[say=pc]We're doing a good thing to bad people. Our team is getting bigger. But we need you.[/say]")
+
+			saynn("[say=alexrynard]Good or bad is relative. But I know that none of the people in this prison are good.[/say]")
+
+			saynn("Ouch.")
+
+			saynn("[say=avy]Quit with the philosophy lessons. You're gonna help us with the collars and we won't have any problems.[/say]")
+
+			saynn("[say=alexrynard]Hm. You tried a kind approach with me. Twice now. But now you're just gonna beat me into submission. For the second time too.[/say]")
+
+			saynn("[say=avy]Maybe the world is hinting at something?[/say]")
+
+			saynn("He sighs.")
 
 		saynn("[say=alexrynard]Can I finish the repair?[/say]")
 
@@ -433,6 +465,8 @@ func _run():
 		addButton("Continue", "See what happens", "door_bolted")
 	if(state == "do_seduce"):
 		saynn("[say=pc]I like your plan, Kait. Seduction might just work.[/say]")
+
+		saynn("Avy frowns.")
 
 		saynn("[say=kait]You heard {pc.him}. Now move your butt![/say]")
 
