@@ -272,16 +272,176 @@ func _run():
 
 		saynn("That's not good.")
 
-		saynn("The noise of the conveyor belts fills your ears now. Feels like the room itself is breathing. Like the walls are closing in on you. Like the darkness is watching.. Or is it more than just the darkness?")
+		saynn("The noise of the conveyor belts is loud in your ears now. Feels like the room itself is watching. Like the walls are closing in on you. Like the darkness is about to touch you..")
 
 		saynn("In moments like these, it's hard not to regret some things.")
 
 		addButton("Bang on door", "Try to bang on the exit door", "do_bang")
-		addButton("Yell", "Yell for your friends", "do_yell")
 		addButton("Stare into darkness", "Gaze into the darkness to try to see something", "do_stare")
+	if(state == "do_bang"):
+		saynn("You slam your fist against the door.")
+
+		saynn("[say=pc]Hey! Open up![/say]")
+
+		saynn("The door is like a huge wide barricade, simply absorbing your hits. It's so thick that it barely makes a sound. Just a thud really.")
+
+		saynn("Still, you hit it again. Maybe something will happen if you do it enough times.")
+
+		saynn("Eventually, you give up. You stare at it more. There is an access panel but it seems to be powered down. It's not like you have any badges anyway..")
+
+		addButton("Yell", "Yell for your friends", "do_yell")
 		addButton("Search", "Search for your friends", "do_search")
+	if(state == "do_stare"):
+		saynn("You stare into the darkness.")
+
+		saynn("There is nothing that you can see.")
+
+		saynn("Just vague shapes. Your mind is making them shiver.. but you're pretty sure that it's just your mind.")
+
+		saynn("There is constantly some kind of motion at the edge of your vision. But each time you turn your head..")
+
+		saynn("Nothing.")
+
+		saynn("You're breathing as quietly as possible.")
+
+		addButton("Yell", "Yell for your friends", "do_yell")
+		addButton("Search", "Search for your friends", "do_search")
+	if(state == "do_yell"):
+		saynn("You stop and just yell.")
+
+		saynn("[say=pc]Kait! Ferri! Where you are you?![/say]")
+
+		saynn("But the room doesn't answer.")
+
+		saynn("[say=pc]Alex Rynard! I know you can hear me! Show yourself![/say]")
+
+		saynn("Nothing.")
+
+		saynn("You only make your throat sore, your voice cracking.")
+
+		saynn("Are you going insane?")
+
 		addButton("Close eyes", "Might as well just close your eyes", "do_close_eyes")
 		addButton("Climb belts", "Climb onto the running conveyor belt and see where it will bring you", "do_climb_belts")
+	if(state == "do_search"):
+		saynn("No point in staying near the closed door. So you start moving.. slowly and carefully.")
+
+		saynn("You avoid the weird patches of spilled oil. Getting all dirty is the last thing that you want.")
+
+		saynn("You pass by a few machines, looking behind each one. You run your fingers along one of them. They seem cold.. and covered in dust.")
+
+		saynn("Machine after machine, you keep going. Even your breathing now sounds loud in your ears.")
+
+		saynn("You felt something touching your shoulder.")
+
+		saynn("You spin around, fists raised.")
+
+		saynn("It was just a metal support sticking out of one of the machines. You exhale and keep walking.")
+
+		saynn("The conveyor belts keep running.")
+
+		addButton("Close eyes", "Might as well just close your eyes", "do_close_eyes")
+		addButton("Climb belts", "Climb onto the running conveyor belt and see where it will bring you", "do_climb_belts")
+	if(state == "do_close_eyes"):
+		saynn("You feel like you're about ready to give up.")
+
+		saynn("Ready to let the darkness consume you.")
+
+		saynn("You close your eyes.")
+
+		saynn("Doesn't help that much. The darkness behind your eyelids is the same as the darkness out there.")
+
+		saynn("Still, it feels easier on the eyes.")
+
+		saynn("You breathe. In and out.")
+
+		saynn("Whatever comes next.. you're ready for it.")
+
+		addButton("Continue", "See what happens next", "grabbed_by_something")
+	if(state == "do_climb_belts"):
+		saynn("Conveyor belts.. where do they go?")
+
+		saynn("You don't know. But it's easy to figure it out.")
+
+		saynn("You climb on.")
+
+		saynn("Stay low, you just let the belt pull you forward.. deeper into the lab.")
+
+		saynn("Occasionally it goes through a machine. You don't exactly want to find out what happens if you go through one so you jump off and jump on again on the other side each time.")
+
+		saynn("And soon enough.. you reach the end.")
+
+		saynn("To the surprise of no one.. there is nothing here.")
+
+		saynn("The conveyor belt just ends.")
+
+		saynn("There are some puddles of that old oil around you.. but that's about it.")
+
+		addButton("Continue", "See what happens next", "grabbed_by_something")
+	if(state == "grabbed_by_something"):
+		playAnimation(StageScene.Solo, "struggle_legs")
+		saynn("Something wraps around your ankle..")
+
+		saynn("It's not a hand.. It's something different.")
+
+		saynn("You look down.")
+
+		saynn("The oil. Same shit that you've been seeing everywhere. It's crawling up your leg! Slowly.. but surely. Like it has a target.")
+
+		saynn("[say=pc]What the..[/say]")
+
+		saynn("You stomp the floor with that leg. Hard. But the stuff doesn't let go. It keeps spreading. Reaching higher. Over your knee now. It's cold.. and yet.. somehow it's alive.")
+
+		saynn("It's slippery, causing you to collapse. Instinctively, you grab at it with your hands. It's slick.. sliding through your fingers when it wants to.. but then also clinging to your palms too. It starts crawling up your wrists now as well.")
+
+		saynn("[say=pc]Get off me![/say]")
+
+		saynn("You thrash, trying to pull it off again and again. But it keeps spreading, slowly binding your arms and legs, going up your neck now..")
+
+		saynn("Somehow, you manage to rip your leg free. You use it to push yourself away from that spot. Then you manage to free your arm.. then the other arm.")
+
+		saynn("The rest just lets go.. before flowing away.")
+
+		saynn("[say=pc]Yeah, go fuck yourself.[/say]")
+
+		saynn("And that's.. when the lights finally get turned on.")
+
+		addButton("Continue", "See what happens next", "sentinel_reveal")
+	if(state == "sentinel_reveal"):
+		addCharacter("sentinelx")
+		playAnimation(StageScene.Duo, "stand", {npc="sentinelx"})
+		saynn("You can see again.. kinda. The sudden light makes you squint a lot, your eyes slowly adjusting.")
+
+		saynn("And then you see him.. it.")
+
+		saynn("A figure. Humanoid in shape.. with a wolf-shaped head.. Its body is smooth.. textureless. Just a dark, glossy surface that catches the light and reflects it.. like latex.")
+
+		saynn("The face seems familiar.. but it lacks any features.")
+
+		saynn("[say=pc]What are you?[/say]")
+
+		saynn("The thing tilts its head.")
+
+		saynn("That oil.. the living latex.. the puddle that grabbed you.. withdraws. It slithers back toward the figure, crawling up its legs, rejoining with the rest.")
+
+		saynn("Suddenly, you hear a voice.. it's coming from it.. probably a speaker since its mouth doesn't move.")
+
+		saynn("[say=alexrynard]This is a prototype of a next-generation guard. Got scrapped, unfortunately.[/say]")
+
+		saynn("It's Alex.. It's his voice. Is he.. somehow.. inside that thing?")
+
+		saynn("[say=pc]Is that so, huh? I wonder why.[/say]")
+
+		saynn("[say=alexrynard]Reasons unrelated to me.[/say]")
+
+		saynn("[say=pc]Sure. Where is Kait and Ferri? What did you do to them?[/say]")
+
+		saynn("[say=alexrynard]It's designed to stop riots by using its participants against it.[/say]")
+
+		saynn("[say=pc]The fuck do you mean by that?[/say]")
+
+		saynn("The thing steps aside.")
+
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
