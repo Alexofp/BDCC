@@ -424,31 +424,265 @@ func _run():
 
 		saynn("That oil.. the living latex.. the puddle that grabbed you.. withdraws. It slithers back toward the figure, crawling up its legs, rejoining with the rest.")
 
-		saynn("Suddenly, you hear a voice.. it's coming from it.. probably a speaker since its mouth doesn't move.")
+		saynn("Suddenly, you hear a voice..")
 
-		saynn("[say=alexrynard]This is a prototype of a next-generation guard. Got scrapped, unfortunately.[/say]")
+		saynn("[say=alexrynard]This is a prototype of a next-generation guard. Got scrapped, unfortunately. I really liked the idea.[/say]")
 
-		saynn("It's Alex.. It's his voice. Is he.. somehow.. inside that thing?")
+		saynn("It's Alex.. It's his voice. It echoes around the whole assembly lab.")
 
-		saynn("[say=pc]Is that so, huh? I wonder why.[/say]")
+		saynn("[say=pc]Why don't you show yourself.[/say]")
+
+		saynn("[say=alexrynard]I don't think I wanna do that. You will have to get through my prototype first.[/say]")
+
+		saynn("Makes sense. Was worth a try.")
+
+		saynn("[say=pc]Your scrapped prototype? Did you scrap it because it sucks?[/say]")
 
 		saynn("[say=alexrynard]Reasons unrelated to me.[/say]")
 
+		saynn("Sometimes this is just how the world works.")
+
 		saynn("[say=pc]Sure. Where is Kait and Ferri? What did you do to them?[/say]")
 
-		saynn("[say=alexrynard]It's designed to stop riots by using its participants against it.[/say]")
+		saynn("[say=alexrynard]This system is designed to stop riots by using its unique self-replicating ability.[/say]")
+
+		saynn("That doesn't exactly answer anything..")
 
 		saynn("[say=pc]The fuck do you mean by that?[/say]")
 
 		saynn("The thing steps aside.")
 
+		addButton("Continue", "See what happens next", "reveal_other_sentinels")
+	if(state == "reveal_other_sentinels"):
+		addCharacter("sentinelxferri")
+		addCharacter("sentinelxkait")
+		playAnimation(StageScene.Duo, "stand", {pc="sentinelxferri", npc="sentinelxkait"})
+		saynn("You see Kait and Ferri.. but not their normal selves..")
+
+		saynn("You recognize their features.. but it's like their bodies got turned into latex.. or got completely encased by it.")
+
+		saynn("[say=pc]What the fuck did you do to them?![/say]")
+
+		saynn("[say=alexrynard]They're okay. Hypnotized. The system is keeping their vitals stable. In exchange, they provide a 'base' for my smart material to hold onto.[/say]")
+
+		saynn("Smart material, huh.")
+
+		saynn("[say=pc]I can see why it got scrapped. You're making drones![/say]")
+
+		saynn("[say=alexrynard]You can call them that. But they probably won't be very happy about it.[/say]")
+
+		addButton("Continue", "See what happens next", "ferri_intro")
+	if(state == "ferri_intro"):
+		playAnimation(StageScene.Duo, "stand", {npc="sentinelxferri"})
+		saynn("Ferri.. or whatever she got turned into.. steps closer and assumes a combat stance.")
+
+		saynn("[say=sentinelxferri]Unauthorized presence detected. Target acquired. Prepare for confrontation.[/say]")
+
+		saynn("Well.. Time to authorize yourself.")
+
+		addButton("Fight", "Start the first fight!", "start_ferri_fight")
+	if(state == "lost_fight"):
+		playAnimation(StageScene.GivingBirth, "idle")
+		saynn("You lost the fight!")
+
+		saynn("And with that, your attempt at capturing Alex Rynard comes to an end.")
+
+		saynn("All three of you end up in solitary confinement.")
+
+		saynn("At least the latex didn't consume your friends permanently.")
+
+		saynn("You will have to try again later.")
+
+		saynn("Mission failed!")
+
+		addButton("Continue", "Stop the mission", "stopthemission")
+		addButton("Restart", "Try the mission again", "trymissionagain")
+	if(state == "ferri_won"):
+		playAnimation(StageScene.GivingBirth, "idle", {pc="sentinelxferri"})
+		saynn("You win! Or so it seems so.")
+
+		saynn("The first drone.. Ferri.. hits the floor and doesn't seem to be fighting back anymore.")
+
+		saynn("You get a short breather.")
+
+		addButton("Continue", "See what happens next", "second_fight_intro")
+	if(state == "second_fight_intro"):
+		playAnimation(StageScene.Duo, "stand", {npc="sentinelxkait"})
+		saynn("A few seconds later, the second drone.. Kait.. approaches you before assuming the same combat stance.")
+
+		saynn("[say=sentinelxkait]Target is still resisting. Engaging.[/say]")
+
+		saynn("Here we go.")
+
+		addButton("Fight", "Start the first fight!", "start_second_fight")
+	if(state == "second_won"):
+		playAnimation(StageScene.GivingBirth, "idle", {pc="sentinelxkait"})
+		saynn("You defeated the second drone! It doesn't seem to want to fight anymore.")
+
+		saynn("Again, you get a short breather.")
+
+		saynn("Only one more left..")
+
+		addButton("Continue", "See what happens next", "last_fight_intro")
+	if(state == "last_fight_intro"):
+		addCharacter("sentinelx")
+		playAnimation(StageScene.Duo, "stand", {npc="sentinelx"})
+		saynn("The latex guard approaches you and prepares for a fight.")
+
+		saynn("[say=sentinelx]Target acquired.[/say]")
+
+		saynn("You managed to beat the other two.. this one is probably gonna be harder.")
+
+		saynn("[say=pc]I hope you're scared, Alex.[/say]")
+
+		saynn("[say=alexrynard]I'm fine. Thanks.[/say]")
+
+		saynn("Time to fight.")
+
+		addButton("Fight", "Start the first fight!", "start_last_fight")
+	if(state == "last_won"):
+		playAnimation(StageScene.GivingBirth, "idle", {pc="sentinelx"})
+		saynn("You won!")
+
+		saynn("The guard made out of a smart material got defeated! It hits the floor, unable to continue fighting.")
+
+		saynn("When that happens, you notice that the two drones that it had under control begin to melt!")
+
+		addButton("Continue", "See what happens next", "after_all_melt")
+	if(state == "after_all_melt"):
+		setCharacters(["ferri", "kait"])
+		playAnimation(StageScene.GivingBirth, "idle", {pc="ferri"})
+		saynn("The latex that is covering them has begun dripping. Slowly flowing off of their bodies.")
+
+		saynn("Ferri blinks first. Her eyes are unfocused.")
+
+		saynn("[say=ferri]..mow..[/say]")
+
+		saynn("Kait is next, her pupils looking wide.")
+
+		saynn("[say=kait]..bleh..[/say]")
+
+		saynn("You grab Ferri's shoulder. She flinches.. then slowly turns her head towards you. Slowly, she recognizes you.")
+
+		saynn("[say=pc]You okay?[/say]")
+
+		saynn("[say=ferri]Think so..[/say]")
+
+		saynn("[say=pc]You're safe.[/say]")
+
+		saynn("You move to Kait and shake her a little. Her voice is changing pitch in a funny way as you do that.")
+
+		saynn("[say=kait]Me-eeyeeie-ow..[/say]")
+
+		saynn("You stop shaking her.")
+
+		saynn("[say=kait]I.. I couldn't move.. I was forced to..[/say]")
+
+		saynn("[say=pc]I know. It's over. You're okay.[/say]")
+
+		saynn("She nods slowly.")
+
+		saynn("[say=kait]Wait.. it's him..[/say]")
+
+		saynn("You turn your head and look at the defeated guard.. what's left of him.")
+
+		saynn("A puddle of shiny goo.. under a metal skeleton frame. Inside the frame.. Alex Rynard himself..")
+
+		saynn("When he gets spotted, he is quick to get up and dash for the exit.")
+
+		saynn("[say=pc]Wait, you fuck.[/say]")
+
+		saynn("Alex reaches the door, slams his badge against the panel and runs through, deeper into the engineering bay.")
+
+		saynn("Looks like this isn't done yet.")
+
+		saynn("[say=kait]Go after him.. We will be okay.[/say]")
+
+		saynn("[say=pc]You sure?[/say]")
+
+		saynn("[say=ferri]It felt kinda nice actually..[/say]")
+
+		saynn("You and Kait both sigh.")
+
+		saynn("[say=pc]Alright. Stay here and rest.[/say]")
+
+		saynn("Guy must be out of tricks by now. Here is hope.")
+
+		GM.pc.setLocation("eng_assemblylab")
+		addButton("Continue", "See what happens next", "endthescene")
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
 		endScene()
 		return
 
+	if(_action == "start_ferri_fight"):
+		runScene("FightScene", ["sentinelxferri"], "ferriFight")
+		return
+
+	if(_action == "stopthemission"):
+		processTime(60*60*3)
+		endScene()
+		GM.pc.setLocation(GM.pc.getCellLocation())
+		GM.main.MS.failCurrentMission()
+
+	if(_action == "trymissionagain"):
+		endScene()
+		GM.main.MS.restartCurrentMission()
+		return
+
+	if(_action == "start_second_fight"):
+		runScene("FightScene", ["sentinelxkait"], "secondFight")
+		return
+
+	if(_action == "start_last_fight"):
+		runScene("FightScene", ["sentinelx"], "lastFight")
+		return
+
 	setState(_action)
+
+func _react_scene_end(_tag, _result):
+	if(_tag == "ferriFight"):
+		processTime(10 * 60)
+		var battlestate = _result[0]
+		
+		if(battlestate == "win"):
+			setState("ferri_won")
+			addExperienceToPlayer(50)
+			GM.pc.addPain(-50)
+			GM.pc.addStamina(50)
+		else:
+			setState("lost_fight")
+			addExperienceToPlayer(5)
+			processTime(60*10)
+
+	if(_tag == "secondFight"):
+		processTime(10 * 60)
+		var battlestate = _result[0]
+		
+		if(battlestate == "win"):
+			setState("second_won")
+			addExperienceToPlayer(50)
+			GM.pc.addPain(-50)
+			GM.pc.addStamina(50)
+		else:
+			setState("lost_fight")
+			addExperienceToPlayer(5)
+			processTime(60*10)
+
+	if(_tag == "lastFight"):
+		processTime(10 * 60)
+		var battlestate = _result[0]
+		
+		if(battlestate == "win"):
+			setState("last_won")
+			addExperienceToPlayer(50)
+			GM.pc.addPain(-50)
+			GM.pc.addStamina(50)
+		else:
+			setState("lost_fight")
+			addExperienceToPlayer(5)
+			processTime(60*10)
 
 func saveData():
 	var data = .saveData()
