@@ -3,9 +3,7 @@ class_name AIStrategyBase
 
 var charID: String = ""
 var battleName: String = ""
-###
 var tempLustCombatState = LustCombatState.new()
-###
 
 func getCharacter():
 	if(charID == null || charID == ""):
@@ -16,12 +14,10 @@ func setCharacterID(newCharID):
 	charID = newCharID
 
 func onBattleStart(_enemy):
-	###
 	tempLustCombatState.setCharacter(self.getCharacter())
 	tempLustCombatState.setEnemyID(_enemy.getID())
 	tempLustCombatState.enteredBattle()
 	Log.print("[LustierCombat] Overrode res://Game/Combat/AIStrategyBase.gd")
-	###
 	pass
 
 func getBestAttackIDsWeighted(_enemy):
@@ -62,7 +58,6 @@ func getNextAttackFinal(_enemy):
 	
 	return attackID
 	
-###
 func shouldLustCombat(_enemy):
 	var lustiness = 30.0 # initial % chance of going horny
 	var user = getCharacter()
@@ -155,7 +150,6 @@ func calcTeaseDamageLikePlayer(_theId, _enemy):
 	theDamage *= 2.0 # adjust for tuning damage
 		
 	return theDamage
-###
 
 func shouldStruggleOutOfRestraints():
 	var character = getCharacter()
@@ -206,7 +200,6 @@ func getNextAction(_enemy):
 		}
 	
 	var possibleActions:Array = getNextAttacksWeighted(_enemy)
-	###
 	if(shouldLustCombat(_enemy)): # replace attacks with lust attack equivalents
 		var keepActions = []
 		for Action in possibleActions:
@@ -215,7 +208,6 @@ func getNextAction(_enemy):
 				keepActions.append(Action) # remove all offensive attacks, we're in horny mode
 		possibleActions = keepActions
 		possibleActions.append_array(getLustAttacks(_enemy))
-	###
 	if(shouldStruggleOutOfRestraints() && character.getStamina() > 0):
 		possibleActions.append_array(calculateStrugglingActions())
 
@@ -233,13 +225,11 @@ func getNextAction(_enemy):
 				action = "attack",
 				attackID = selectedAction[1]
 			}
-		###
 		if(selectedAction[0] == "lust"):
 			return {
 				action = "lust",
 				attackID = selectedAction[1]
 			}
-		###
 	return {
 		action = "wait",
 	}
@@ -254,7 +244,6 @@ func getNextActionFinal(_enemy):
 func turnPassed(_enemy):
 	pass
 
-###
 func saveData():
 	return {
 		#"charID": charID,
@@ -265,4 +254,3 @@ func loadData(_data):
 	#charID = SAVE.loadVar(data, "charID", "")
 	tempLustCombatState = SAVE.loadVar(_data, "tempLustCombatState", "")
 	pass
-###
