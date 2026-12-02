@@ -776,6 +776,12 @@ func _react(_action: String, _args):
 	if(_action == "rahi_cuffed_to_chair"):
 		putOn("rahi", "inmatewristcuffs")
 
+	if(_action == "do_seduce"):
+		GM.main.MS.setFlag("plan", "seduction")
+
+	if(_action == "do_threaten"):
+		GM.main.MS.setFlag("plan", "intimidation")
+
 	if(_action == "sed_kait_leave"):
 		processTime(5*60)
 
