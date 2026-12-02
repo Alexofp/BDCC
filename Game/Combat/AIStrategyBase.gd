@@ -17,7 +17,6 @@ func onBattleStart(_enemy):
 	tempLustCombatState.setCharacter(self.getCharacter())
 	tempLustCombatState.setEnemyID(_enemy.getID())
 	tempLustCombatState.enteredBattle()
-	Log.print("[LustierCombat] Overrode res://Game/Combat/AIStrategyBase.gd")
 	pass
 
 func getBestAttackIDsWeighted(_enemy):
