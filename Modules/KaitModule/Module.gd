@@ -73,6 +73,9 @@ func _init():
 		"res://Modules/KaitModule/Kait/Preg/KaitPregMenuScene.gd",
 	]
 	characters = [
+		"res://Modules/KaitModule/Characters/SentinelXFerri.gd",
+		"res://Modules/KaitModule/Characters/SentinelXKait.gd",
+		"res://Modules/KaitModule/Characters/SentinelXAvy.gd",
 	]
 	items = []
 	events = [
