@@ -77,7 +77,7 @@ func hoursPassed(_howMuch):
 			if(GM.main.SCI.hasUpgrade("shower1")):
 				GM.main.addMessage(getChar().getName()+" just washed your slave named "+otherSlave.getName()+" in the Biolab shower")
 				GM.main.SCI.doNPCShower(otherSlave)
-				if(GM.main.SCI.hasUpgrade("shower2") && otherSlave.isPregnant()):
+				if(GM.main.SCI.hasUpgrade("shower2") && (otherSlave.isPregnant() || !otherSlave.hasAnyWomb())):
 					GM.main.SCI.doNPCShowerInside(otherSlave)
 			else:
 				GM.main.addMessage(getChar().getName()+" just washed your slave named "+otherSlave.getName()+" in the shower")
