@@ -15,9 +15,10 @@ func _init():
 	}
 	
 	npcLevel = 15
-	npcBasePain = 110
-	npcBaseLust = 120
+	npcBasePain = 140
+	npcBaseLust = 100
 	npcBaseStamina = 120
+	npcRestraintStrugglePower = 2.0
 	npcCharacterType = CharacterType.Generic
 	
 	npcPersonality = {
@@ -122,7 +123,7 @@ func interestVerbalReaction(interest):
 	
 	
 func _getName():
-	return "4-VY"
+	return "4-V1"
 
 func getGender():
 	return Gender.Androgynous
@@ -137,7 +138,7 @@ func getSpecies():
 	return ["canine"]
 	
 func _getAttacks():
-	return ["biteattack", "simplekickattack", "stretchingAttack", "lickWounds", "shoveattack", "trygetupattack"]
+	return ["biteattack", "SentinelAvyCharge", "DroneHypnoTaunt", "DroneLatexRegenAttack", "trygetupattackalways", "DroneDestroyRestraintsAttack"]
 
 func getFightIntro(_battleName):
 	var mes:String = "The drone clenches its fists and prepares for a fight."

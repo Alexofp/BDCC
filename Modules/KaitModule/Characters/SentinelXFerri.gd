@@ -5,8 +5,9 @@ func _init():
 	
 	npcLevel = 10
 	npcBasePain = 135
-	npcBaseLust = 60
+	npcBaseLust = 70
 	npcBaseStamina = 80
+	npcRestraintStrugglePower = 2.0
 	npcCharacterType = CharacterType.Generic
 	
 	npcLustInterests = {
@@ -103,7 +104,7 @@ func getSpecies():
 	return ["feline", "dragon"]
 
 func _getAttacks():
-	return ["NpcScratch", "lickWounds", "StrongBite", "TailSwipe", "FerriTaunt", "trygetupattack"]
+	return ["SentinelFerriScratch", "DroneLatexRegenAttack", "StrongBite", "TailSwipe", "trygetupattackalways"]
 
 func getFightIntro(_battleName):
 	var text = "The drone exposes her dangerous fangs and playfully growls at you. She then extends her sharp claws and teasingly licks one. Her long dragon tail swishes behind her."
@@ -141,10 +142,10 @@ func createBodyparts():
 func getDefaultEquipment():
 	return []#["inmatecollar", "inmateuniformHighsec"]
 
-func getAiStrategy(_battleName):
-	var basicAI = LoseEarlyAI.new()
-	basicAI.setCharacterID(id)
-	return basicAI
+#func getAiStrategy(_battleName):
+#	var basicAI = LoseEarlyAI.new()
+#	basicAI.setCharacterID(id)
+#	return basicAI
 
 func reactRestraint(restraintType, restraintAmount, isGettingForced):
 	if(!isGettingForced):
@@ -205,4 +206,4 @@ func reactRestraint(restraintType, restraintAmount, isGettingForced):
 	return null
 
 func getCombatStance() -> int:
-	return CombatStance.STANCE_COMBAT_DEFAULT
+	return CombatStance.STANCE_LUST_PROUD

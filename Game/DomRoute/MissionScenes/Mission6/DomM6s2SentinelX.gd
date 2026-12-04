@@ -8,7 +8,7 @@ func _init():
 func _run():
 	if(state == ""):
 		addCharacter("ferri")
-		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
+		playAnimation(StageScene.Duo, "stand", {npc="ferri"})
 		kaitVersion = (GM.main.MS.getFlag("plan", "") != "seduction")
 		saynn("You explore the engineering bay.. Ferri is still with you.")
 

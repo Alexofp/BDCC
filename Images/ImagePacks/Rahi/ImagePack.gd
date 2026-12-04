@@ -42,6 +42,7 @@ func _init():
 
 	addCharacter("kait", [], "res://Images/ImagePacks/Rahi/Characters/kait/kait.png")
 	addCharacter("kait", ["naked"], "res://Images/ImagePacks/Rahi/Characters/kait/kait-naked.png")
+	addCharacter("sentinelxkait", [], "res://Images/ImagePacks/Rahi/Characters/kait/kait-latex.png")
 	
 	addCharacter("socket", [], "res://Images/ImagePacks/Rahi/Characters/socket/socket.png")
 	addCharacter("socket", ["naked"], "res://Images/ImagePacks/Rahi/Characters/socket/socket-naked.png")

@@ -18,6 +18,7 @@ func _init():
 	npcBasePain = 80
 	npcBaseLust = 155
 	npcBaseStamina = 300
+	npcRestraintStrugglePower = 0.5
 	npcCharacterType = CharacterType.Generic
 	npcLustInterests = {
 		InterestTopic.TallyMarks: Interest.Dislikes,
@@ -105,7 +106,7 @@ func getSpecies():
 	return ["feline"]
 
 func _getAttacks():
-	return ["simplekickattack", "NpcScratch", "biteattack", "kickToBallsAttack", "slapTitsAttack", "stretchingAttack", "lickWounds", "shoveattack", "trygetupattack"]
+	return ["SentinelKaitKick", "NpcScratch", "DroneHypnoTaunt", "SentinelKaitKickGetUp", "DroneLatexRegenAttack", "trygetupattackalways"]
 
 func getFightIntro(_battleName):
 	var mes:String = "The drone stretches and prepares for a fight."
@@ -142,7 +143,7 @@ func getDefaultEquipment():
 #	return InmateLoot.new()
 
 func getCombatStance() -> int:
-	return CombatStance.STANCE_COMBAT_RELAXED
+	return CombatStance.STANCE_LUST_SLY
 
 func reactRestraint(restraintType, restraintAmount, isGettingForced):
 	if(!isGettingForced):

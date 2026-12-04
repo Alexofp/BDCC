@@ -25,7 +25,7 @@ func getAnticipationText(_attacker, _receiver):
 	var text = "{attacker.name} stops fighting for a moment and offers you a cunning smile instead."
 
 	text += "\n\n"
-	text += "[say=eliza]"+RNG.pick([
+	text += "[say=attacker]"+RNG.pick([
 		"I can make you feel pleasure like you never did, you gonna cum so much that you will forget everything else~",
 		"I see that you don’t like this place, I can turn it into a better one with a gas mask and one special gas, just quit fighting~",
 		"So many prototypes to try, don’t deny yourself the opportunity to feel good, raise your hands up~.",
