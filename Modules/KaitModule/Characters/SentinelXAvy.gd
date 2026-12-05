@@ -8,9 +8,11 @@ func _init():
 	pickedSkinGColor=Color("ff660000")
 	pickedSkinBColor=Color("ffc80000")
 	npcSkinData={
+	"head": {"skin": "AngledSkin",},
 	"hair": {"skin": "longhairindustrial","r": Color("ff161616"),"g": Color("ffff0000"),"b": Color("ff560000"),},
 	"ears": {"g": Color("ff890000"),"b": Color("fff00000"),},
-	"breasts": {"g": Color("ff581818"),"b": Color("ff800000"),},
+	"body": {"skin": "CrystalineSkin",},
+	"breasts": {"skin": "FurGirl","g": Color("ffe00505"),"b": Color("ff800000"),},
 	"penis": {"skin": "scarredcanine","g": Color("ffff0000"),"b": Color("ff8b0000"),},
 	}
 	

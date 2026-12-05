@@ -27,9 +27,11 @@ func _init():
 
 	addCharacter("ferri", [], "res://Images/ImagePacks/Rahi/Characters/ferri/ferri.png")
 	addCharacter("ferri", ["naked"], "res://Images/ImagePacks/Rahi/Characters/ferri/ferri-naked.png")
+	addCharacter("sentinelxferri", [], "res://Images/ImagePacks/Rahi/Characters/ferri/ferri-drone.png")
 
 	addCharacter("avy", [], "res://Images/ImagePacks/Rahi/Characters/avy/avy.png")
 	addCharacter("avy", ["naked"], "res://Images/ImagePacks/Rahi/Characters/avy/avy-naked.png")
+	addCharacter("sentinelxavy", [], "res://Images/ImagePacks/Rahi/Characters/avy/avy-drone.png")
 
 	addCharacter("captain", [], "res://Images/ImagePacks/Rahi/Characters/captain/captain.png")
 	addCharacter("captain", ["naked"], "res://Images/ImagePacks/Rahi/Characters/captain/captain-naked.png")
@@ -42,7 +44,7 @@ func _init():
 
 	addCharacter("kait", [], "res://Images/ImagePacks/Rahi/Characters/kait/kait.png")
 	addCharacter("kait", ["naked"], "res://Images/ImagePacks/Rahi/Characters/kait/kait-naked.png")
-	addCharacter("sentinelxkait", [], "res://Images/ImagePacks/Rahi/Characters/kait/kait-latex.png")
+	addCharacter("sentinelxkait", [], "res://Images/ImagePacks/Rahi/Characters/kait/kait-drone.png")
 	
 	addCharacter("socket", [], "res://Images/ImagePacks/Rahi/Characters/socket/socket.png")
 	addCharacter("socket", ["naked"], "res://Images/ImagePacks/Rahi/Characters/socket/socket-naked.png")
@@ -76,6 +78,8 @@ func _init():
 	
 	addCharacter("skar", [], "res://Images/ImagePacks/Rahi/Characters/skar/skar.png")
 	addCharacter("skar", ["naked"], "res://Images/ImagePacks/Rahi/Characters/skar/skar-naked.png")
+	
+	addCharacter("sentinelx", [], "res://Images/ImagePacks/Rahi/Characters/sentinelx/sentinelx.png")
 	
 	addSceneImageCustomArtist("SocketTalkScene", "look_poster", "res://Images/ImagePacks/Rahi/Scenes/socket.webp", 500, "Sompurr and Rahi")
 	#addSceneImageCustomArtist("SocketIntroScene", "naked_engineer", "res://Images/ImagePacks/Rahi/Scenes/socket_nobackground.webp", 500, "Sompurr and Rahi")
