@@ -59,6 +59,7 @@ func _run():
 		
 		var inventory = inventoryScreenScene.instance()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
+		inventory.ownedCharacter = npcID
 		inventory.setItems(theItems, "give")
 		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
 		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")

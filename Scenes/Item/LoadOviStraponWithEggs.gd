@@ -40,6 +40,7 @@ func _run():
 		var inventory = inventoryScreenScene.instance()
 		inventory.shouldGrabInput = false
 		inventory.shouldGroup = false
+		inventory.shouldShowOwned = false
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		updateInvScreen(inventory)
 		#var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
