@@ -35,16 +35,16 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 		var brokenspirit = npcSlavery.getBrokenSpirit()
 		var wasAfraid = false
 		
-		if(npcSlavery.getFear() > 40):
+		if(npcSlavery.getFear() > 0.4):
 			wasAfraid = true
-			npcSlavery.addFear(-50)
+			npcSlavery.addFear(-0.5)
 			npcSlavery.addSpoiling(-0.05)
 			npcSlavery.addDespair(-0.07)
 			npcSlavery.addObedience(0.1)
 			npcSlavery.addBrokenSpirit(-0.05)
 			npcSlavery.addTrust(0.05)
 		else:
-			npcSlavery.addFear(-30)
+			npcSlavery.addFear(-0.3)
 			npcSlavery.addSpoiling(0.05)
 			npcSlavery.addDespair(-0.07)
 			npcSlavery.addObedience(-0.02)
