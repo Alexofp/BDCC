@@ -399,18 +399,12 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout/DevCommentary"]
+[node name="DevComLabel" type="RichTextLabel" parent="MainLayout/DevCommentary"]
+unique_name_in_owner = true
 margin_top = 24.0
 margin_right = 375.0
 margin_bottom = 616.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
-script = ExtResource( 21 )
-
-[node name="DevComLabel" type="RichTextLabel" parent="MainLayout/DevCommentary/ScrollContainer"]
-unique_name_in_owner = true
-margin_right = 375.0
-margin_bottom = 592.0
+focus_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 custom_fonts/bold_italics_font = ExtResource( 12 )
@@ -418,7 +412,7 @@ custom_fonts/italics_font = ExtResource( 13 )
 custom_fonts/bold_font = ExtResource( 10 )
 custom_fonts/normal_font = ExtResource( 11 )
 bbcode_enabled = true
-fit_content_height = true
+selection_enabled = true
 
 [node name="GridContainer" type="GridContainer" parent="MainLayout/DevCommentary"]
 margin_top = 620.0
@@ -516,6 +510,6 @@ margin_bottom = 90.0
 [connection signal="pressed" from="MainLayout/MainScreenBoxContainer/HBoxContainer/NextPageButton" to="." method="_on_NextPageButton_pressed"]
 [connection signal="onResumeButtonPressed" from="MainLayout/InGameMenu" to="." method="showGameScreen"]
 [connection signal="onClosePressed" from="MainLayout/SkillsUI" to="." method="showGameScreen"]
-[connection signal="meta_clicked" from="MainLayout/DevCommentary/ScrollContainer/DevComLabel" to="." method="_on_DevComLabel_meta_clicked"]
+[connection signal="meta_clicked" from="MainLayout/DevCommentary/DevComLabel" to="." method="_on_DevComLabel_meta_clicked"]
 [connection signal="pressed" from="MainLayout/DevCommentary/GridContainer/CloseButton" to="." method="showGameScreen"]
 [connection signal="pressed" from="FullArtworkRect/CloseFullArtWork" to="." method="_on_CloseFullArtWork_pressed"]
