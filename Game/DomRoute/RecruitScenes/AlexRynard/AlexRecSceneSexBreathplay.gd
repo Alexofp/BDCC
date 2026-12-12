@@ -1,5 +1,7 @@
 extends RecruitSceneBase
 
+var straponUsed = false
+
 func _init():
 	sceneID = "AlexRecSceneSexBreathplay"
 
@@ -10,6 +12,7 @@ func _run():
 	if(state == ""):
 		addCharacter("alexrynard")
 		aimCameraAndSetLocName("hideout_breakroom")
+		straponUsed = (extra("strapon", "") != "")
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
 		saynn("You enter the small cell. Alex is standing against one of the walls, his wrists still cuffed behind him. His eyes are fixed on the floor, ignoring your presence. It's like he is waiting for the abuse to start.")
 
@@ -44,7 +47,11 @@ func _run():
 
 		saynn("[say=pc]"+str(ch1("I'm sorry. You didn't want to do it the kind way.. so I will have to do it the mean way.", "You have no power here, foxy.", "What? Gonna cry about it? Go ahead."))+"[/say]")
 
-		saynn("You hold him with one hand.. while hastily applying some lube to his tailhole and your cock with the other. It's his problem if you ruin his hole a bit.")
+		if (!straponUsed):
+			saynn("You hold him with one hand.. while hastily applying some lube to his tailhole and your cock with the other. It's his problem if you ruin his hole a bit.")
+
+		else:
+			saynn("You hold him with one hand.. while hastily securing a strapon harness around your waist before applying some lube to his tailhole. It's his problem if you ruin his hole a bit.")
 
 		saynn("Then.. you line yourself up..")
 
@@ -55,13 +62,13 @@ func _run():
 		addButton("Continue", "See what happens next", "do_sex")
 	if(state == "do_sex"):
 		playAnimation(StageScene.SexChoke, "sex", {pc="pc", npc="alexrynard", bodyState={exposedCrotch=true, hard=true}, npcBodyState={naked=true}})
-		saynn("You push in! Your cock prods against his clenched tailhole.. but with enough pressure, it gives in, enveloping the tip.. and then more.")
+		saynn("You push in! Your"+str(" rubber" if straponUsed else "")+" cock prods against his clenched tailhole.. but with enough pressure, it gives in, enveloping the tip.. and then more.")
 
 		saynn("He gasps, his whole body going rigid. You keep your hand on his throat, squeezing just enough to make his breath short and ragged.")
 
 		saynn("[say=pc]"+str(ch1("You're one tight foxy. Good thing I used lube.", "That's it. Take it all. Except for the air.", "Take my cock, little slut. I will let you breathe when I'm done. Maybe."))+"[/say]")
 
-		saynn("You pull back.. before throwing your hips forward again, doing slow thrusts. In and out. Your free hand yanks his leg up high, giving you better access to his ass, your slick member stretching him out, making his inner walls adapt to you.")
+		saynn("You pull back.. before throwing your hips forward again, doing slow thrusts. In and out. Your free hand yanks his leg up high, giving you better access to his ass, your slick "+str("member" if !straponUsed else "toy")+" stretching him out, making his inner walls adapt to you.")
 
 		saynn("[say=alexrynard]It's.. tight.. stop..[/say]")
 
@@ -82,22 +89,44 @@ func _run():
 
 		saynn("You pound his ass. Hard and deep. His whole body starts to shiver, his member sliding from his sheath, dripping pre onto his belly. He keeps trying to push back.. clenching.. so you clench his throat back, causing the resistance to fade soon after.")
 
-		saynn("You feel close now..")
+		if (!straponUsed):
+			saynn("You feel close now..")
 
-		addButton("Cum inside", "Breed his ass!", "do_cum")
+			addButton("Cum inside", "Breed his ass!", "do_cum")
+		else:
+			saynn("You feel like shoving the whole length inside now..")
+
+			addButton("Shove it in", "Stuff his ass!", "do_cum")
 	if(state == "do_cum"):
-		playAnimation(StageScene.SexChoke, "inside", {pc="pc", npc="alexrynard", pcCum=true, bodyState={exposedCrotch=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("You slam into him one last time, forcing inside as much of your cock as you can. You squeeze his throat hard as you cum hard, his tightness pushing you over the edge.")
+		playAnimation(StageScene.SexChoke, "inside", {pc="pc", npc="alexrynard", pcCum=!straponUsed, bodyState={exposedCrotch=true, hard=true}, npcBodyState={naked=true, hard=true}})
+		if (!straponUsed):
+			saynn("You slam into him one last time, forcing inside as much of your cock as you can. You squeeze his throat hard as you cum hard, his tightness pushing you over the edge.")
 
-		saynn("Hot seed starts flooding his tight ass, wave after wave of it. You groan as your balls are tensing up, your cock stuffing him full of your {pc.cum}. He shives, unable to breathe, his cock twitching, legs trying to kick you. He doesn't cum, he just gasps silently, quickly losing strength.")
+			saynn("Hot seed starts flooding his tight ass, wave after wave of it. You groan as your balls are tensing up, your cock stuffing him full of your {pc.cum}. He shives, unable to breathe, his cock twitching, legs trying to kick you. He doesn't cum, he just gasps silently, quickly losing strength.")
 
+		else:
+			saynn("You slam into him one last time, forcing inside as much of your silicon dildo as you can. You squeeze his throat hard as you cum hard, his tight walls gripping the toy firmly.")
+
+			saynn("Alex shivers and squirms a lot, his caged cock twitching in its cage, leaking pre profusely. Your toy is pressing hard against his prostate, stimulating it. And yet, he doesn't cum, sadly. He just gasps silently, quickly losing strength.")
+
+			saynn("Oh well, who cares. You had your share of fun pegging him.")
+
+		addButton("Continue", "See what happens next", "after_cum")
 	if(state == "after_cum"):
 		playAnimation(StageScene.SexChoke, "tease", {pc="pc", npc="alexrynard", bodyState={exposedCrotch=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("After your orgasm fades, you pull out. {pc.Cum} drips from his used hole. He stays like this, on the floor, coughing and gasping for air.")
+		if (!straponUsed):
+			saynn("After your orgasm fades, you pull out. {pc.Cum} drips from his used hole. He stays like this, on the floor, coughing and gasping for air.")
+
+		else:
+			saynn("After some time, you pull out, leaving Alex's tailhole to gape for a bit. He stays like this, on the floor, coughing and gasping for air.")
 
 		saynn("[say=pc]"+str(ch1("It looks like you had a lot of fun. Me too.", "Good boy. Taking me so well.", "This is what you deserve. To be a fucking sextoy for others. Why do you bother doing anything else."))+"[/say]")
 
-		saynn("You wipe your cock against his fur.. and leave him be.")
+		if (!straponUsed):
+			saynn("You wipe your cock against his fur.. and leave him be.")
+
+		else:
+			saynn("You take off your strapon harness.. and leave him be.")
 
 		addButton("Continue", "See what happens next", "endstuff_returneverything")
 
@@ -108,15 +137,30 @@ func _react(_action: String, _args):
 
 	if(_action == "about_to_sex"):
 		pullShortsDown("pc")
+		if(straponUsed):
+			recWearStrapon()
 
 	if(_action == "do_cum"):
-		getCharacter("alexrynard").cummedInAnusBy("pc", FluidSource.Penis)
+		getCharacter("alexrynard").cummedInAnusBy("pc", FluidSource.Penis if !straponUsed else FluidSource.Strapon)
 		GM.pc.orgasmFrom("alexrynard")
 
 	if(_action == "endstuff_returneverything"):
+		recRemoveStrapons()
 		fixUniform("pc")
 		putOn("alexrynard", "inmatewristcuffs")
 		endScene()
 		return
 
 	setState(_action)
+
+func saveData():
+	var data = .saveData()
+
+	data["straponUsed"] = straponUsed
+
+	return data
+
+func loadData(data):
+	.loadData(data)
+
+	straponUsed = SAVE.loadVar(data, "straponUsed", false)

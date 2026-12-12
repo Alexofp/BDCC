@@ -1,5 +1,7 @@
 extends RecruitSceneBase
 
+var isAnal = false
+
 func _init():
 	sceneID = "AlexRecSceneSexChastityRide"
 
@@ -11,6 +13,7 @@ func _run():
 		addCharacter("alexrynard")
 		aimCameraAndSetLocName("hideout_breakroom")
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
+		isAnal = (extra("anal", "") != "")
 		saynn("Kait had Alex's toolbelt. But it looks like it has more than just tools. You search through it and find exactly what you need.")
 
 		saynn("You enter the small cell. Alex is standing against one of the walls, his wrists still cuffed behind him. His eyes are fixed on the floor, ears flat with the head. It's like he is waiting for the abuse to start. It'd be fair after the things that he did with your friends.")
@@ -62,12 +65,12 @@ func _run():
 
 		saynn("[say=pc]"+str(ch1("You'll get used to it.", "It's not weird. It's hot. Now let me have my fun.", "Stop whining. It's the only cock you'll be using tonight."))+"[/say]")
 
-		saynn("You climb on top of him, straddling his hips. Your pussy is out, slick from just the thought. You bite your lip while looking down at him. You take some of your juices and spread it along the rubber shaft.")
+		saynn("You climb on top of him, straddling his hips. Your "+str("pussy is out, slick from just the thought" if !isAnal else "anus is exposed, twitching from just the thought")+". You bite your lip while looking down at him. "+str("You take some of your juices and spread it along the rubber shaft." if !isAnal else "You pour some lube onto your digits and rub some into your backdoor.. before spreading the rest along the rubber shaft.")+"")
 
 		addButton("Continue", "See what happens next", "alex_ride")
 	if(state == "alex_ride"):
 		playAnimation(StageScene.SexCowgirlAlt, "sex", {pc="alexrynard", npc="pc", bodyState={naked=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("You lower yourself onto the strapon, letting its tip find your slit. You take it slow, letting your folds spread open around the thick silicone. You lick your lips.. while Alex just watches, his caged cock twitches slightly in its little prison.")
+		saynn("You lower yourself onto the strapon, letting its tip find your "+str("slit" if !isAnal else "tailhole")+". You take it slow, letting your "+str("folds" if !isAnal else "anal star")+" spread open around the thick silicone. You lick your lips.. while Alex just watches, his caged cock twitches slightly in its little prison.")
 
 		saynn("[say=alexrynard]You're being pretty mean.[/say]")
 
@@ -81,12 +84,12 @@ func _run():
 
 		saynn("[say=pc]"+str(ch1("But denying you like this feels too good, sorry~.", "Obey and I will use that one too perhaps.", "Yeah? You wish it was your real cock inside me, don't you? Too bad."))+"[/say]")
 
-		saynn("You move faster, rolling your hips. It brings you lots of pleasure, your pussy clenching around the toy. Alex is staring at you, his cheeks blushing slightly. He can't look away.")
+		saynn("You move faster, rolling your hips. It brings you lots of pleasure, your "+str("pussy" if !isAnal else "ass")+" clenching around the toy. Alex is staring at you, his cheeks blushing slightly. He can't look away.")
 
 		addButton("Continue", "See what happens next", "ride_faster")
 	if(state == "ride_faster"):
 		playAnimation(StageScene.SexCowgirlAlt, "fast", {pc="alexrynard", npc="pc", bodyState={naked=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("You go harder, bouncing on him now! The dildo hits deep, pushing against your cervix each time you go down. You moan loudly and passionately, making sure Alex can see and hear what he is missing. And yeah, he is a bit grumpy.. but he is also blushing. His caged cock is leaking profusely.")
+		saynn("You go harder, bouncing on him now! The dildo hits deep"+str(", pushing against your cervix each time you go down" if !isAnal else "")+""+str(", pushing against your prostate each time you go down" if (isAnal && GM.pc.hasPenis()) else "")+". You moan loudly and passionately, making sure Alex can see and hear what he is missing. And yeah, he is a bit grumpy.. but he is also blushing. His caged cock is leaking profusely.")
 
 		saynn("[say=alexrynard]Do this more and I might just snap the cage in half, you know.[/say]")
 
@@ -106,6 +109,12 @@ func _run():
 		saynn("Alex winces, his caged cock is straining so hard against the bars it looks like it hurts.")
 
 		saynn("[say=pc]"+str(ch1("Yes~. So fucking good.. Ahh.. mhhh..", "Yes~. So fucking good.. Ahh.. mhhh..", "Yes~. So fucking good.. Your weak pathetic cock would never be able to do this to me.. ahh.. mhh.."))+"[/say]")
+
+		if (GM.pc.hasReachablePenis()):
+			saynn("Your own cock bursts with multiple strings of thick {pc.cum} landing on his chest! You're wasting your load.. but it feels so good.")
+
+		elif (GM.pc.isWearingChastityCage()):
+			saynn("Your own caged-up cock shoots weak strings of {pc.cum}, all landing on his belly! The cage is forcing you to stay soft.. and yet you're cumming!")
 
 		saynn("You ride out your orgasm, enjoying each wave of pleasure that is washing over you. Slow gentle rolls of your hips.. It felt so good..")
 
@@ -144,9 +153,20 @@ func _react(_action: String, _args):
 	if(_action == "undress_alex"):
 		putOff("alexrynard", "inmatewristcuffs")
 
+	if(_action == "alex_wear_strapon"):
+		recWearStrapon("alexrynard")
+
 	if(_action == "you_cum"):
 		GM.pc.orgasmFrom("alexrynard")
-		GM.pc.gotVaginaFuckedBy("alexrynard")
+		if(isAnal):
+			GM.pc.gotAnusFuckedBy("alexrynard")
+			GM.pc.cummedInAnusBy("alexrynard", FluidSource.Strapon)
+		else:
+			GM.pc.gotVaginaFuckedBy("alexrynard")
+			GM.pc.cummedInVaginaBy("alexrynard", FluidSource.Strapon)
+
+	if(_action == "do_remove_strap_after"):
+		recRemoveStrapons()
 
 	if(_action == "endstuff_returneverything"):
 		putOn("alexrynard", "inmatewristcuffs")
@@ -154,3 +174,15 @@ func _react(_action: String, _args):
 		return
 
 	setState(_action)
+
+func saveData():
+	var data = .saveData()
+
+	data["isAnal"] = isAnal
+
+	return data
+
+func loadData(data):
+	.loadData(data)
+
+	isAnal = SAVE.loadVar(data, "isAnal", false)

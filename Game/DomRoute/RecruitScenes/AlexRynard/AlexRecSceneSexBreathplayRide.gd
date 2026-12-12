@@ -1,5 +1,7 @@
 extends RecruitSceneBase
 
+var isAnal = false
+
 func _init():
 	sceneID = "AlexRecSceneSexBreathplayRide"
 
@@ -10,6 +12,7 @@ func _run():
 	if(state == ""):
 		addCharacter("alexrynard")
 		aimCameraAndSetLocName("hideout_breakroom")
+		isAnal = (extra("anal", "") != "")
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
 		saynn("You enter the small cell. Alex is standing against one of the walls, his wrists still cuffed behind him. His eyes are fixed on the floor, ignoring your presence. It's like he is waiting for the abuse to start.")
 
@@ -40,13 +43,13 @@ func _run():
 		addButton("Continue", "See what happens next", "about_to_sex")
 	if(state == "about_to_sex"):
 		playAnimation(StageScene.SexCowgirlChoke, "tease", {pc="alexrynard", npc="pc", bodyState={naked=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("You climb on top of him, straddling his hips. One of your hands grabs his throat again while the other exposes your pussy. Your folds are looking wet just from all the naughty, exciting thoughts that you had. You bite your lip while looking down at him.")
+		saynn("You climb on top of him, straddling his hips. One of your hands grabs his throat again while the other exposes your "+str("pussy" if !isAnal else "anus")+". Your "+str("folds are looking wet just from all the naughty, exciting thoughts that you have" if !isAnal else "anal star is twitching just from all the naughty, exciting thoughts that you have. You quickly make it slick with a prepared bottle of lube")+". You bite your lip while looking down at him.")
 
 		saynn("[say=pc]"+str(ch1("I'm sorry. You didn't want to do it the kind way.. so I will have to do it the mean way.", "You have no power here, foxy.", "What? Gonna cry about it? Go ahead."))+"[/say]")
 
 		saynn("He is soft so you slip your digits into his sheath. You find the red tip of his member and give it a few good strokes, coaxing his shaft to start growing. Despite his resistance, his body knows better.")
 
-		saynn("You're not hovering your pussy slit above his member.. your slit is giving his red cock a few pleasurable rubs.")
+		saynn("You're not hovering your "+str("pussy slit" if !isAnal else "butt")+" above his member.. your "+str("slit" if !isAnal else "tailhole")+" is giving his red cock a few pleasurable rubs.")
 
 		saynn("[say=alexrynard]..fuck.. you.[/say]")
 
@@ -55,7 +58,7 @@ func _run():
 		addButton("Continue", "See what happens next", "do_ride")
 	if(state == "do_ride"):
 		playAnimation(StageScene.SexCowgirlChoke, "sex", {pc="alexrynard", npc="pc", bodyState={naked=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("Gradually, you sink down onto him, taking his cock, letting your slick folds spread open around it. You lick your lips.. while Alex is busy gasping for what little bits of air he can get.")
+		saynn("Gradually, you sink down onto him, taking his cock, letting your "+str("slick folds" if !isAnal else "anus")+" spread open around it. You lick your lips.. while Alex is busy gasping for what little bits of air he can get.")
 
 		saynn("[say=alexrynard]Ngh.. stop..[/say]")
 
@@ -65,12 +68,12 @@ func _run():
 
 		saynn("Alex is still trying to break free.. silly fox. You squeeze his throat more until he can't breathe anymore. A few seconds later, his resistance fades.")
 
-		saynn("You move faster, rolling your hips. It brings you lots of pleasure, your pussy clenching around him. Alex is staring at you with mean eyes. He can't push you off even if he wanted to with those cuffs.")
+		saynn("You move faster, rolling your hips. It brings you lots of pleasure, your "+str("pussy" if !isAnal else "ass")+" clenching around him. Alex is staring at you with mean eyes. He can't push you off even if he wanted to with those cuffs.")
 
 		addButton("Continue", "See what happens next", "do_ride_faster")
 	if(state == "do_ride_faster"):
 		playAnimation(StageScene.SexCowgirlChoke, "fast", {pc="alexrynard", npc="pc", bodyState={naked=true, hard=true}, npcBodyState={naked=true, hard=true}})
-		saynn("You go harder, bouncing on him now! His cock hits deep, pushing against your cervix each time you go down. You moan loudly and passionately, making sure he can hear you while he is being choked. And yeah, he looks quite grumpy.. while his cock is leaking precum profusely inside you.")
+		saynn("You go harder, bouncing on him now! His cock hits deep"+str(", pushing against your cervix each time you go down" if !isAnal else ", very deep")+"."+str(" It stimulates your prostate so well.." if (isAnal && GM.pc.hasPenis()) else "")+" You moan loudly and passionately, making sure he can hear you while he is being choked. And yeah, he looks quite grumpy.. while his cock is leaking precum profusely inside you.")
 
 		saynn("[say=alexrynard]You're.. gonna regret this..[/say]")
 
@@ -93,9 +96,19 @@ func _run():
 
 		saynn("The guy can only make silent gasps though, his cock starts to pulse!")
 
-		saynn("He cums. Hard. His seed gets pumped into you, hot and thick. You feel it filling your pussy.. stuffing your womb. You cum with him! Your whole body tenses.. you moan and squirm, locked with him together, your pussy clenching around him, milking him to the last drop.")
+		if (!isAnal):
+			saynn("He cums. Hard. His seed gets pumped into you, hot and thick. You feel it filling your pussy.. stuffing your womb. You cum with him! Your whole body tenses.. you moan and squirm, locked with him together, your pussy clenching around him, milking him to the last drop.")
+
+		else:
+			saynn("He cums. Hard. His seed gets pumped into you, hot and thick. You feel it filling your ass.. stuffing your nethers. You cum with him! Your whole body tenses.. you moan and squirm, locked with him together, your inner walls clenching around him, milking him to the last drop.")
 
 		saynn("[say=pc]"+str(ch1("Yes~. So fucking good.. Ahh.. mhhh..", "Yes~. So fucking good.. Ahh.. mhhh..", "Yes~. So fucking good.. Your weak pathetic cock is filling me up.. ahh.. mhh.."))+"[/say]")
+
+		if (GM.pc.hasReachablePenis()):
+			saynn("Your own cock bursts with multiple strings of thick {pc.cum} landing on his chest! You're wasting your load.. but it feels so good.")
+
+		elif (GM.pc.isWearingChastityCage()):
+			saynn("Your own caged-up cock shoots weak strings of {pc.cum}, all landing on his belly! The cage is forcing you to stay soft.. and yet you're cumming!")
 
 		saynn("You ride out your orgasm, enjoying each wave of pleasure that is washing over you. You can't do much while knotted.. but even slow gentle rolls of your hips feel amazing.")
 
@@ -103,7 +116,7 @@ func _run():
 
 		saynn("[say=pc]"+str(ch1("Thanks for the ride, foxy.", "Good boy. You gave me exactly what I wanted.", "Nothing but a sextoy for me to use."))+"[/say]")
 
-		saynn("You wait for his knot to shrink. Then you pull yourself off him. His cum leaks out of your pussy, dripping onto the floor.")
+		saynn("You wait for his knot to shrink. Then you pull yourself off him. His cum leaks out of your "+str("pussy" if !isAnal else "tailhole")+", dripping onto the floor.")
 
 		saynn("He doesn't say anything, just resting on the floor.")
 
@@ -117,7 +130,12 @@ func _react(_action: String, _args):
 		return
 
 	if(_action == "do_make_him_cum"):
-		GM.pc.cummedInVaginaBy("alexrynard")
+		if(isAnal):
+			GM.pc.gotAnusFuckedBy("alexrynard")
+			GM.pc.cummedInAnusBy("alexrynard")
+		else:
+			GM.pc.gotVaginaFuckedBy("alexrynard")
+			GM.pc.cummedInVaginaBy("alexrynard")
 		GM.pc.orgasmFrom("alexrynard")
 
 	if(_action == "endstuff_returneverything"):
@@ -126,3 +144,15 @@ func _react(_action: String, _args):
 		return
 
 	setState(_action)
+
+func saveData():
+	var data = .saveData()
+
+	data["isAnal"] = isAnal
+
+	return data
+
+func loadData(data):
+	.loadData(data)
+
+	isAnal = SAVE.loadVar(data, "isAnal", false)
