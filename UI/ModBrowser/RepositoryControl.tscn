@@ -1,0 +1,165 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://Fonts/Titillium-Regular.otf" type="DynamicFontData" id=1]
+[ext_resource path="res://UI/ModBrowser/RepositoryControl.gd" type="Script" id=2]
+
+[sub_resource type="DynamicFont" id=1]
+size = 38
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 1 )
+
+[node name="RepositoryControl" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 2 )
+
+[node name="vb" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Label" type="Label" parent="vb"]
+margin_right = 1280.0
+margin_bottom = 39.0
+custom_fonts/font = SubResource( 1 )
+text = "Mod Repositories"
+align = 1
+
+[node name="pc" type="PanelContainer" parent="vb"]
+margin_top = 43.0
+margin_right = 1280.0
+margin_bottom = 720.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="hb" type="HBoxContainer" parent="vb/pc"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 1273.0
+margin_bottom = 670.0
+
+[node name="repos" type="Tree" parent="vb/pc/hb"]
+margin_right = 631.0
+margin_bottom = 663.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 4
+column_titles_visible = true
+hide_root = true
+select_mode = 1
+
+[node name="optionsvb" type="VBoxContainer" parent="vb/pc/hb"]
+margin_left = 635.0
+margin_right = 1266.0
+margin_bottom = 663.0
+size_flags_horizontal = 3
+
+[node name="add" type="Button" parent="vb/pc/hb/optionsvb"]
+margin_right = 631.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 0, 40 )
+text = "Add repository"
+
+[node name="mc" type="MarginContainer" parent="vb/pc/hb/optionsvb"]
+margin_top = 44.0
+margin_right = 631.0
+margin_bottom = 69.0
+rect_min_size = Vector2( 0, 25 )
+
+[node name="delete" type="Button" parent="vb/pc/hb/optionsvb"]
+margin_top = 73.0
+margin_right = 631.0
+margin_bottom = 113.0
+rect_min_size = Vector2( 0, 40 )
+text = "Delete current repository"
+
+[node name="mc2" type="MarginContainer" parent="vb/pc/hb/optionsvb"]
+margin_top = 117.0
+margin_right = 631.0
+margin_bottom = 619.0
+size_flags_vertical = 3
+
+[node name="close" type="Button" parent="vb/pc/hb/optionsvb"]
+margin_top = 623.0
+margin_right = 631.0
+margin_bottom = 663.0
+rect_min_size = Vector2( 0, 40 )
+text = "Close"
+
+[node name="add" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color( 0, 0, 0, 0.498039 )
+
+[node name="cc" type="CenterContainer" parent="add"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="pc" type="PanelContainer" parent="add/cc"]
+margin_left = 480.0
+margin_top = 300.0
+margin_right = 800.0
+margin_bottom = 420.0
+rect_min_size = Vector2( 320, 120 )
+
+[node name="vb" type="VBoxContainer" parent="add/cc/pc"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 313.0
+margin_bottom = 149.0
+custom_constants/separation = 10
+
+[node name="name" type="LineEdit" parent="add/cc/pc/vb"]
+margin_right = 306.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+placeholder_text = "Name"
+
+[node name="path" type="LineEdit" parent="add/cc/pc/vb"]
+margin_top = 34.0
+margin_right = 306.0
+margin_bottom = 58.0
+size_flags_horizontal = 3
+placeholder_text = "Path (can fail if invalid)"
+
+[node name="enabled" type="CheckBox" parent="add/cc/pc/vb"]
+margin_top = 68.0
+margin_right = 306.0
+margin_bottom = 92.0
+size_flags_horizontal = 3
+text = "Enabled"
+
+[node name="repo" type="CheckBox" parent="add/cc/pc/vb"]
+margin_top = 68.0
+margin_right = 306.0
+margin_bottom = 92.0
+size_flags_horizontal = 3
+text = "Is GitHub Repository"
+
+[node name="hb" type="HBoxContainer" parent="add/cc/pc/vb"]
+margin_top = 102.0
+margin_right = 306.0
+margin_bottom = 142.0
+
+[node name="addFinal" type="Button" parent="add/cc/pc/vb/hb"]
+margin_right = 151.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 0, 40 )
+size_flags_horizontal = 3
+text = "Add"
+
+[node name="cancel" type="Button" parent="add/cc/pc/vb/hb"]
+margin_left = 155.0
+margin_right = 306.0
+margin_bottom = 40.0
+rect_min_size = Vector2( 0, 40 )
+size_flags_horizontal = 3
+text = "Cancel"
+
+[connection signal="item_activated" from="vb/pc/hb/repos" to="." method="_on_repos_item_activated"]
+[connection signal="pressed" from="vb/pc/hb/optionsvb/add" to="." method="_on_add_pressed"]
+[connection signal="pressed" from="vb/pc/hb/optionsvb/delete" to="." method="_on_delete_pressed"]
+[connection signal="pressed" from="vb/pc/hb/optionsvb/close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="add/cc/pc/vb/hb/addFinal" to="." method="_on_addFinal_pressed"]
+[connection signal="pressed" from="add/cc/pc/vb/hb/cancel" to="add" method="hide"]

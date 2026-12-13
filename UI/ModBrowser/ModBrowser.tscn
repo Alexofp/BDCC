@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=2]
+[gd_scene load_steps=12 format=2]
 
 [ext_resource path="res://UI/ModBrowser/ModBrowser.gd" type="Script" id=1]
 [ext_resource path="res://Game/UI/Util/SmartScrollContainer.gd" type="Script" id=2]
@@ -7,6 +7,7 @@
 [ext_resource path="res://Fonts/Resources/Normal20.tres" type="DynamicFont" id=5]
 [ext_resource path="res://Fonts/Resources/Bold20.tres" type="DynamicFont" id=6]
 [ext_resource path="res://Fonts/Resources/Italics20.tres" type="DynamicFont" id=7]
+[ext_resource path="res://UI/ModBrowser/RepositoryControl.tscn" type="PackedScene" id=8]
 
 [sub_resource type="DynamicFont" id=1]
 size = 38
@@ -48,14 +49,24 @@ custom_fonts/font = SubResource( 1 )
 text = "Mod Browser"
 align = 1
 
-[node name="CloseButton" type="Button" parent="VBoxContainer/Label"]
+[node name="TopButtons" type="HBoxContainer" parent="VBoxContainer/Label"]
 anchor_top = 0.5
 anchor_bottom = 0.5
 margin_left = 15.0
 margin_top = -23.5
-margin_right = 136.0
+margin_right = 590.0
 margin_bottom = 21.5
+
+[node name="CloseButton" type="Button" parent="VBoxContainer/Label/TopButtons"]
+margin_right = 47.0
+margin_bottom = 45.0
 text = "Close"
+
+[node name="ReposButton" type="Button" parent="VBoxContainer/Label/TopButtons"]
+margin_left = 51.0
+margin_right = 143.0
+margin_bottom = 45.0
+text = "Repositories"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 margin_top = 52.0
@@ -84,10 +95,16 @@ margin_bottom = 14.0
 text = "All available mods"
 align = 1
 
-[node name="HFlowContainer" type="HFlowContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer"]
+[node name="RepoOptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer"]
+unique_name_in_owner = true
 margin_top = 18.0
 margin_right = 411.0
 margin_bottom = 38.0
+
+[node name="HFlowContainer" type="HFlowContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer"]
+margin_top = 42.0
+margin_right = 411.0
+margin_bottom = 62.0
 
 [node name="FilterOptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer"]
 unique_name_in_owner = true
@@ -107,15 +124,15 @@ margin_right = 95.0
 margin_bottom = 20.0
 
 [node name="ModSearch" type="LineEdit" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer"]
-margin_top = 42.0
+margin_top = 66.0
 margin_right = 411.0
-margin_bottom = 68.0
+margin_bottom = 92.0
 max_length = 256
 clear_button_enabled = true
 placeholder_text = "Search Mod..."
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer"]
-margin_top = 72.0
+margin_top = 96.0
 margin_right = 411.0
 margin_bottom = 654.0
 size_flags_horizontal = 3
@@ -124,14 +141,14 @@ script = ExtResource( 2 )
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer"]
 margin_right = 411.0
-margin_bottom = 582.0
+margin_bottom = 558.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="ModList" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
 margin_right = 411.0
-margin_bottom = 528.0
+margin_bottom = 504.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
@@ -143,9 +160,9 @@ LOADING MOD LIST"
 align = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
-margin_top = 532.0
+margin_top = 508.0
 margin_right = 411.0
-margin_bottom = 582.0
+margin_bottom = 558.0
 rect_min_size = Vector2( 0, 50 )
 
 [node name="PrevPageButton" type="Button" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
@@ -410,11 +427,16 @@ margin_right = 345.0
 margin_bottom = 50.0
 text = "Cancel"
 
+[node name="RepositoryControl" parent="." instance=ExtResource( 8 )]
+visible = false
+
 [connection signal="visibility_changed" from="." to="." method="_on_ModBrowser_visibility_changed"]
 [connection signal="request_completed" from="HTTPRequest" to="." method="_on_HTTPRequest_request_completed"]
 [connection signal="request_completed" from="HTTPRequestMod" to="." method="_on_HTTPRequestMod_request_completed"]
 [connection signal="request_completed" from="HTTPRequestPreview" to="." method="_on_HTTPRequestPreview_request_completed"]
-[connection signal="pressed" from="VBoxContainer/Label/CloseButton" to="." method="_on_CloseButton_pressed"]
+[connection signal="pressed" from="VBoxContainer/Label/TopButtons/CloseButton" to="." method="_on_CloseButton_pressed"]
+[connection signal="pressed" from="VBoxContainer/Label/TopButtons/ReposButton" to="." method="_on_ReposButton_pressed"]
+[connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/RepoOptionButton" to="." method="_on_RepoOptionButton_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer/FilterOptionButton" to="." method="_on_FilterOptionButton_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer/AIOptionButton" to="." method="_on_AIOptionButton_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer/CategoryOptionButton" to="." method="_on_CategoryOptionButton_item_selected"]
@@ -433,3 +455,4 @@ text = "Cancel"
 [connection signal="pressed" from="DownloadModsWarningPanelContainer/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/DownloadAnywayButton" to="." method="_on_DownloadAnywayButton_pressed"]
 [connection signal="pressed" from="DownloadModsWarningPanelContainer/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/DownloadNoDeleteButton" to="." method="_on_DownloadNoDeleteButton_pressed"]
 [connection signal="pressed" from="DownloadModsWarningPanelContainer/MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/DownloadCancelButton" to="." method="_on_DownloadCancelButton_pressed"]
+[connection signal="hide" from="RepositoryControl" to="." method="_on_RepositoryControl_hide"]
