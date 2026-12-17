@@ -48,8 +48,10 @@ func getGender():
 func getPronounGender():
 	if(npcPronounsGender != null):
 		return npcPronounsGender
-	if(npcGeneratedGender in [NpcGender.Herm, NpcGender.Shemale]):
+	if(npcGeneratedGender in [NpcGender.Herm, NpcGender.Gynomorph]):
 		return Gender.Female
+	if npcGeneratedGender in [NpcGender.Maleherm]:
+		return Gender.Male
 	return getGender()
 	
 func getSmallDescription() -> String:
@@ -236,13 +238,13 @@ func copyEverythingFrom(otherCharacter): #:BaseCharacter
 		var otherHasVag = otherCharacter.hasVagina()
 		var otherHasTits = otherCharacter.hasNonFlatBreasts()
 		if(otherHasPenis && otherHasVag):
-			npcGeneratedGender = NpcGender.Herm
+			npcGeneratedGender = NpcGender.Herm if (otherHasTits) else NpcGender.Maleherm
 		elif(otherHasPenis && otherHasTits):
-			npcGeneratedGender = NpcGender.Shemale
+			npcGeneratedGender = NpcGender.Gynomorph
 		elif(otherHasPenis):
 			npcGeneratedGender = NpcGender.Male
 		elif(otherHasVag && !otherHasTits):
-			npcGeneratedGender = NpcGender.Peachboy
+			npcGeneratedGender = NpcGender.Andromorph
 		else:
 			npcGeneratedGender = NpcGender.Female
 	npcSmallDescription = otherCharacter.getSmallDescription()
@@ -618,13 +620,13 @@ func calculateNpcGeneratedGender():
 	var otherHasTits = hasNonFlatBreasts()
 	
 	if(otherHasPenis && otherHasVag):
-		npcGeneratedGender = NpcGender.Herm
+		npcGeneratedGender = NpcGender.Herm if(otherHasTits) else NpcGender.Maleherm
 	elif(otherHasPenis && otherHasTits):
-		npcGeneratedGender = NpcGender.Shemale
+		npcGeneratedGender = NpcGender.Gynomorph
 	elif(otherHasPenis):
 		npcGeneratedGender = NpcGender.Male
 	elif(otherHasVag && !otherHasTits):
-		npcGeneratedGender = NpcGender.Peachboy
+		npcGeneratedGender = NpcGender.Andromorph
 	else:
 		npcGeneratedGender = NpcGender.Female
 
