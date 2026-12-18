@@ -100,19 +100,19 @@ func getDefaultForSlotForNpcGender(slot, npcgender):
 	var normalGender = NpcGender.toNormalGender(npcgender)
 	
 	if(slot in [BodypartSlot.Penis]):
-		if(npcgender in [NpcGender.Peachboy]):
+		if(npcgender in [NpcGender.Andromorph]):
 			normalGender = Gender.Female
-		if(npcgender in [NpcGender.Herm, NpcGender.Shemale]):
+		elif(npcgender in [NpcGender.Herm, NpcGender.Gynomorph, NpcGender.Maleherm]):
 			normalGender = Gender.Male
-	if(slot in [BodypartSlot.Vagina]):
-		if(npcgender in [NpcGender.Peachboy, NpcGender.Herm]):
+	elif(slot in [BodypartSlot.Vagina]):
+		if(npcgender in [NpcGender.Andromorph, NpcGender.Herm, NpcGender.Maleherm]):
 			normalGender = Gender.Female
-		if(npcgender in [NpcGender.Shemale]):
+		elif(npcgender in [NpcGender.Gynomorph]):
 			normalGender = Gender.Male
-	if(slot in [BodypartSlot.Breasts]):
-		if(npcgender in [NpcGender.Shemale, NpcGender.Herm]):
+	elif(slot in [BodypartSlot.Breasts]):
+		if(npcgender in [NpcGender.Gynomorph, NpcGender.Herm]):
 			normalGender = Gender.Female
-		if(npcgender in [NpcGender.Peachboy]):
+		elif(npcgender in [NpcGender.Andromorph, NpcGender.Maleherm]):
 			normalGender = Gender.Male
 	
 	return getDefaultForSlot(slot, normalGender)

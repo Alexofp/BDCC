@@ -426,7 +426,7 @@ func _react(_action: String, _args):
 	if(_action == "inmatesFirstLoad"):
 		GM.pc.cummedOnBy("inmateMale")
 		GM.pc.cummedOnBy("inmateMale")
-		GM.pc.cummedOnBy("inmateShemale")
+		GM.pc.cummedOnBy("inmateGynomorph")
 		GM.pc.gotThroatFuckedBy("inmateMale")
 		GM.pc.cummedInMouthBy("inmateMale")
 		GM.pc.cummedInMouthBy("inmateMale")
@@ -449,16 +449,16 @@ func _react(_action: String, _args):
 		if(GM.pc.hasVagina()):
 			GM.pc.gotVaginaFuckedBy("inmateMale")
 			GM.pc.cummedInVaginaBy("inmateMale")
-			GM.pc.gotAnusFuckedBy("inmateShemale")
-			GM.pc.cummedInAnusBy("inmateShemale")
+			GM.pc.gotAnusFuckedBy("inmateGynomorph")
+			GM.pc.cummedInAnusBy("inmateGynomorph")
 			
 			GM.pc.addTallymarkCrotch()
 			GM.pc.addTallymarkButt()
 		else:
 			GM.pc.gotAnusFuckedBy("inmateMale")
 			GM.pc.cummedInAnusBy("inmateMale")
-			GM.pc.gotAnusFuckedBy("inmateShemale")
-			GM.pc.cummedInAnusBy("inmateShemale")
+			GM.pc.gotAnusFuckedBy("inmateGynomorph")
+			GM.pc.cummedInAnusBy("inmateGynomorph")
 			
 			GM.pc.addTallymarkButt()
 			GM.pc.addTallymarkButt()
@@ -477,16 +477,16 @@ func _react(_action: String, _args):
 		for _i in range(5):
 			var thing = RNG.randf_range(0.0, 50.0)
 			if(thing < 10.0):
-				GM.pc.cummedInMouthBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateShemale"]))
+				GM.pc.cummedInMouthBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateGynomorph"]))
 				GM.pc.addTallymarkFace()
 			elif(thing < 20.0 && GM.pc.hasVagina()):
-				GM.pc.cummedInVaginaBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateShemale"]))
+				GM.pc.cummedInVaginaBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateGynomorph"]))
 				GM.pc.addTallymarkCrotch()
 			elif(thing < 30.0):
-				GM.pc.cummedInAnusBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateShemale"]))
+				GM.pc.cummedInAnusBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateGynomorph"]))
 				GM.pc.addTallymarkButt()
 			elif(thing < 40.0):
-				GM.pc.cummedOnBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateShemale"]))
+				GM.pc.cummedOnBy(RNG.pick(["inmateMale", "inmateMale2", "inmateMale3", "inmateGynomorph"]))
 			else:
 				var zone = BodyWritingsZone.getRandomZone()
 				GM.pc.addBodywriting(zone, BodyWritings.getRandomWritingIDForZone(zone))

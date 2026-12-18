@@ -1,16 +1,16 @@
 extends Character
 
 func _init():
-	id = "shemaleguard"
+	id = "gynomorphguard"
 	
 func _getName():
-	return "%s Guard" % NpcGender.getVisibleName(NpcGender.Shemale)
+	return "%s Guard" % NpcGender.getVisibleName(NpcGender.Gynomorph)
 
 func getGender():
 	return Gender.Female
 	
 func getSmallDescription() -> String:
-	return "Generic %s guard" % NpcGender.getVisibleName(NpcGender.Shemale)
+	return "Generic %s guard" % NpcGender.getVisibleName(NpcGender.Gynomorph)
 
 func getSpecies():
 	return ["canine"]
