@@ -73,13 +73,27 @@ func _ready():
 	filter_option_button.add_item("Oldest first")
 	filter_option_button.add_item("Sort by name")
 	filter_option_button.select(0)
+	
+	updateRepos()
 
 func _on_ModBrowser_visibility_changed():
 	if(visible && !downloadedMods):
 		downloadedMods = true
-		var error = http_request.request("https://raw.githubusercontent.com/Alexofp/BDCCMods/main/allmods.json")
+		
+		var currentPath : Array = getCurrentRepoPath()
+		if !currentPath[1]: # local
+			var f := File.new()
+			if f.open(currentPath[0].plus_file("allmods.json"), File.READ)!=OK:
+				Log.printerr("[Mod Browser] Can't read 'allmods.json' from local path at '%s'" % currentPath[0])
+				return
+			
+			readAllModsFromString(f.get_as_text())
+			f.close()
+			return
+		
+		var error = http_request.request("https://raw.githubusercontent.com/".plus_file(currentPath[0]).plus_file("allmods.json"))
 		if error != OK:
-			Log.printerr("[ModBrowser] An error occurred in the HTTP request.")
+			Log.printerr("[ModBrowser] An error occurred in the HTTP request at "+getCurrentRepoPathString())
 
 func resetMods():
 	pickedModEntry = null
@@ -144,14 +158,10 @@ func updateModList():
 		visualModEntries.append(newBrowserEntry)
 	resetModListScroll()
 
-func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
-	if result != HTTPRequest.RESULT_SUCCESS:
-		Log.printerr("[ModBrowser] Couldn't download mods data from github")
-		return
-	
-	var jsonResult = JSON.parse(body.get_string_from_utf8())
+func readAllModsFromString(string:String) -> void:
+	var jsonResult = JSON.parse(string)
 	if(jsonResult.error != OK):
-		Log.printerr("[ModBrowser] Couldn't parse json data from github.")
+		Log.printerr("[ModBrowser] Couldn't parse json data from repository at %s." % getCurrentRepoPathString())
 		return
 	
 	var modsData = jsonResult.result
@@ -230,6 +240,13 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		if(theCat == categoryFilter):
 			category_option_button.select(_ii)
 		_ii += 1
+
+func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
+	if result != HTTPRequest.RESULT_SUCCESS:
+		Log.printerr("[ModBrowser] Couldn't download mods data from github")
+		return
+	
+	readAllModsFromString(body.get_string_from_utf8())
 
 func readSafeBool(_entry:Dictionary, _name:String, _def:bool = false) -> bool:
 	if(!_entry.has(_name)):
@@ -463,11 +480,29 @@ func doDownloadModActually():
 	
 	download_mods_warning_panel_container.visible = false
 	downloadingContainer.visible = true
-	http_request_mod.download_file = GlobalRegistry.getModsFolder().plus_file(fileName)
+	var destination : String = GlobalRegistry.getModsFolder().plus_file(fileName)
+	
+	if !getCurrentRepoPath()[1]: # local
+		var dr := Directory.new()
+		if dr.copy(theModEntry.download, ProjectSettings.localize_path(destination))==OK:
+			Log.print("Downloading mod: "+str(theModEntry.download))
+			download_name_label.text = "Downloading ("+str(downloadQueue.size()+1)+" left) "+str(theModEntry.download.get_file())
+			_on_HTTPRequestMod_request_completed(HTTPRequest.RESULT_SUCCESS, null, null, null)
+			return
+		
+		# fail
+		var err : String = "Error copying file from '%s' to '%s'" % [theModEntry.download, destination]
+		Log.printerr("[ModBrowser] %s" % err)
+		showMessage(err)
+		downloadingContainer.hide()
+		return
+	
+	http_request_mod.download_file = destination
+	
 	var error = http_request_mod.request(theModEntry.download)
 	if error != OK:
-		Log.printerr("[ModBrowser] An error occurred in the HTTP request.")
-		showMessage("An error occurred in the HTTP request.")
+		Log.printerr("[ModBrowser] An error occurred in the HTTP request for '%s'" % theModEntry.download)
+		showMessage("An error occurred in the HTTP request for '%s'" % theModEntry.download)
 	else:
 		Log.print("Downloading mod: "+str(theModEntry.download))
 		download_name_label.text = "Downloading ("+str(downloadQueue.size()+1)+" left) "+str(theModEntry.download.get_file())
@@ -867,3 +902,38 @@ func hasAsFav(_modEntry:ModEntry) -> bool:
 	if((!_modEntry.id.empty() && favorites.has(_modEntry.id)) || favorites.has(_modEntry.name)):
 		return true
 	return false
+
+
+func _on_ReposButton_pressed() -> void:
+	$RepositoryControl.show()
+	$VBoxContainer.hide()
+
+func updateRepos() -> void:
+	$"%RepoOptionButton".clear()
+	var repos : Array = $RepositoryControl.getAllRepositories()
+	for i in repos.size():
+		var repo : Dictionary = repos[i]
+		if !repo.get("enabled", false):
+			continue
+		
+		$"%RepoOptionButton".add_item(repo.get("name", "Repository"))
+		$"%RepoOptionButton".set_item_metadata($"%RepoOptionButton".get_item_count()-1, [repo["path"], repo.get("isRepo", false)])
+	
+	$"%RepoOptionButton".select(0)
+
+func getCurrentRepoPath() -> Array:
+	return $"%RepoOptionButton".get_selected_metadata()
+
+func _on_RepositoryControl_hide() -> void:
+	updateRepos()
+	$VBoxContainer.show()
+
+func getCurrentRepoPathString() -> String:
+	var rp : Array = getCurrentRepoPath()
+	return "'%s' (%s)." % [rp[0], "Git Repository" if rp[1] else "Local"]
+
+
+func _on_RepoOptionButton_item_selected(_index: int) -> void:
+	downloadedMods = false
+	downloadQueue.clear()
+	_on_ModBrowser_visibility_changed()
