@@ -10,7 +10,7 @@ func _reactInit():
 
 func _run():
 	if(state == ""):
-		isAnal = (extra("anal", "") != "")
+		isAnal = (extra("anal", "anal") == "anal")
 		addCharacter("alexrynard")
 		aimCameraAndSetLocName("hideout_breakroom")
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})

@@ -5,7 +5,11 @@ func _init():
 
 func _reactInit():
 	allTopics = [
-	[0, 1, 2, 3, 4, 5],
+	[0],
+	[1],
+	[2],
+	[3, 4, 5, 6, 7, 8],
+	[9],
 	]
 
 func _run():
@@ -24,6 +28,8 @@ func _run():
 
 		addButton("Continue", "See what happens next", "ask_next")
 	if(state == "0"):
+		saynn("You're a bit angry after what he did to your friends.")
+
 		saynn("[say=pc]Why shouldn't I just grab you by the hair and smash you against the wall?[/say]")
 
 		saynn("[say=alexrynard]I guess you can. Wouldn't accomplish much.[/say]")
@@ -40,7 +46,7 @@ func _run():
 
 		saynn("[say=pc]You hurt Rahi. The brown kitty. With your battery stunt.[/say]")
 
-		saynn("[say=alexrynard]I did? Hm. I didn't mean to. I'm sorry for that.[/say]")
+		saynn("[say=alexrynard]I didn't mean to. I'm sorry for that.[/say]")
 
 		saynn("[say=pc]You're sorry? Are you also sorry for the trick that your latex guard bot did to us?[/say]")
 
@@ -48,7 +54,7 @@ func _run():
 
 		saynn("[say=pc]Well, I won. Your bot is trash.[/say]")
 
-		saynn("[say=alexrynard]I didn't get enough funding to finish it. It was as good as trash anyway.[/say]")
+		saynn("[say=alexrynard]Didn't get enough funding to finish it. In that state, it was as good as trash anyway. Still put up a fight though.[/say]")
 
 		addRecButtons()
 	if(state == "2"):
@@ -56,7 +62,7 @@ func _run():
 
 		saynn("[say=alexrynard]I improved the existing ones. But sure.[/say]")
 
-		saynn("[say=pc]If you disable them, we can just let you go.[/say]")
+		saynn("[say=pc]I'm offering you a way out. If you disable them, we can just let you go.[/say]")
 
 		saynn("[say=alexrynard]You won't let me go. Don't hold me for a stupid guy.[/say]")
 
@@ -72,27 +78,41 @@ func _run():
 
 		saynn("[say=alexrynard]Unlock the cuffs and let me out then. That's how you show trust.[/say]")
 
-		saynn("[say=pc]Hah. How about no? Remember the stunt that you pulled?[/say]")
+		saynn("[say=pc]Hah. How about no? Remember what you did?[/say]")
 
-		saynn("[say=alexrynard]Trust has to work both ways. You trust me, I trust you.[/say]")
+		saynn("[say=alexrynard]We did things to each other. I can let go if you can. Trust has to work both ways. You trust me, I trust you.[/say]")
 
-		saynn("[say=pc]You can't even disable the collars. Why would I trust you?[/say]")
+		saynn("[say=pc]You said you can't even disable the collars. Why would I trust you?[/say]")
 
 		saynn("[say=alexrynard]You don't have to. But then I won't help you.[/say]")
 
 		saynn("[say=pc]You're holding me for a stupid guy.[/say]")
 
+		saynn("[say=alexrynard]I'm offering you a way out.[/say]")
+
 		addRecButtons()
 	if(state == "3"):
 		saynn("[say=pc]All foxes are bottoms. And you're a fox.[/say]")
 
-		saynn("[say=alexrynard]Really? It's a stereotype. A stupid one.[/say]")
+		saynn("[say=alexrynard]Really? You're really pulling out that stereotype on me? It's a stupid one.[/say]")
 
 		saynn("[say=pc]Not confirming, not denying. Got it.[/say]")
 
 		saynn("[say=alexrynard]Oh, screw you.[/say]")
 
 		saynn("[say=pc]Yep.[/say]")
+
+		saynn("[say=alexrynard]I'm just not eternally lusty like everyone else here.[/say]")
+
+		saynn("[say=pc]Changing the subject.[/say]")
+
+		saynn("[say=alexrynard]I'm very much a dominant.[/say]")
+
+		saynn("[say=pc]Uncorrelated.[/say]")
+
+		saynn("[say=alexrynard]I can't win, got it.[/say]")
+
+		saynn("[say=pc]Fast learner.[/say]")
 
 		addRecButtons()
 	if(state == "4"):
@@ -106,7 +126,7 @@ func _run():
 
 		saynn("[say=pc]If you don't give me a reason to abuse you, I won't.[/say]")
 
-		saynn("[say=alexrynard]If it's consensual, most things can be hot. That's my answer.[/say]")
+		saynn("[say=alexrynard]If it's consensual and discussed beforehand, most things can be hot. That's my answer.[/say]")
 
 		saynn("[say=pc]So? Do you consent to pleasure denial?[/say]")
 
@@ -149,6 +169,86 @@ func _run():
 		saynn("[say=pc]Good try. But no.[/say]")
 
 		saynn("[say=alexrynard]I have another new wish then.[/say]")
+
+		addRecButtons()
+	if(state == "6"):
+		saynn("[say=pc]Do you like breathing air?[/say]")
+
+		saynn("[say=alexrynard]..what?[/say]")
+
+		saynn("[say=pc]You heard me.[/say]")
+
+		saynn("[say=alexrynard]Right. I hate it, of course. With a passion.[/say]")
+
+		saynn("[say=pc]So you enjoy it more when you're not breathing?[/say]")
+
+		saynn("[say=alexrynard]If you're gonna choke me, at least don't kill me. And no, I very much enjoy breathing.[/say]")
+
+		saynn("[say=pc]Is your life really worth anything?[/say]")
+
+		saynn("[say=alexrynard]I'd like to think that it is.[/say]")
+
+		addRecButtons()
+	if(state == "7"):
+		saynn("[say=pc]You're nothing but our slave right now. How does that feel?[/say]")
+
+		saynn("[say=alexrynard]I'm not a person that craves control over others. But I do like being able to just do what I wanna do.[/say]")
+
+		saynn("[say=pc]And we came and screwed with that?[/say]")
+
+		saynn("[say=alexrynard]Sure. I hate that. Even if you have a reason. All of you.[/say]")
+
+		saynn("[say=pc]What do you think our reason is?[/say]")
+
+		saynn("[say=alexrynard]Most people just give up. Learn to extract the most out of what they have. But you're not afraid of risking it. High risk usually leads to high reward. Not always.[/say]")
+
+		saynn("[say=pc]You're one of the people who don't wanna risk it then. Did you give up?[/say]")
+
+		saynn("[say=alexrynard]A long time ago. I tried a few times. Now I just wanna be left alone.[/say]")
+
+		saynn("[say=pc]The world doesn't work like that. You're gonna be left alone only when you're dead.[/say]")
+
+		saynn("[say=alexrynard]I know.[/say]")
+
+		addRecButtons()
+	if(state == "8"):
+		saynn("[say=pc]If I ask you kindly, will you help us?[/say]")
+
+		saynn("[say=alexrynard]Maybe. I might be able to help you. But it means the end for my comfort zone.[/say]")
+
+		saynn("[say=pc]You're saying that this cell isn't comfortable enough for you?[/say]")
+
+		saynn("[say=alexrynard]Get me my workbench. That would be enough for me.[/say]")
+
+		saynn("[say=pc]You're asking for too much.[/say]")
+
+		saynn("[say=alexrynard]Be kind to me and I will be kind to you. You've been asking a lot from me too.[/say]")
+
+		addRecButtons()
+	if(state == "9"):
+		saynn("[say=pc]One last chance, fox. Disable the collars.[/say]")
+
+		saynn("[say=alexrynard]Can't.[/say]")
+
+		saynn("[say=pc]You made them. You're the only one who can.[/say]")
+
+		saynn("[say=alexrynard]No.[/say]")
+
+		saynn("[say=pc]What am I supposed to do then? You're leaving me no choice.[/say]")
+
+		saynn("[say=alexrynard]Who is the slave here then?[/say]")
+
+		saynn("A few seconds of total silence.")
+
+		saynn("[say=pc]There is a high chance that I'm gonna hurt you.[/say]")
+
+		saynn("[say=alexrynard]Just avoid the spine. It might short-circuit and kill you.[/say]")
+
+		saynn("[say=pc]You're not in a position to threaten me.[/say]")
+
+		saynn("[say=alexrynard]Why would I threaten you? You probably have your mind set already. Do whatever it is that you wanna do.[/say]")
+
+		saynn("And with that, it was time to do something.")
 
 		addRecButtons()
 

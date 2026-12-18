@@ -12,7 +12,7 @@ func _run():
 	if(state == ""):
 		addCharacter("alexrynard")
 		aimCameraAndSetLocName("hideout_breakroom")
-		isAnal = (extra("anal", "") != "")
+		isAnal = (extra("anal", "anal") == "anal")
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
 		saynn("You enter the small cell. Alex is standing against one of the walls, his wrists still cuffed behind him. His eyes are fixed on the floor, ignoring your presence. It's like he is waiting for the abuse to start.")
 

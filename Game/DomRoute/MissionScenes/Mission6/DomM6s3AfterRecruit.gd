@@ -162,4 +162,7 @@ func _react(_action: String, _args):
 		endScene()
 		return
 
+	if(_action == "alex_out"):
+		GM.main.MS.completeMission()
+
 	setState(_action)
