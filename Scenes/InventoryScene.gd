@@ -20,6 +20,7 @@ func _run():
 		if(true):
 			var inventory = inventoryScreenScene.instance()
 			GM.ui.addFullScreenCustomControl("inventory", inventory)
+			inventory.shouldShowOwned = false # this is our owned items already!
 			inventory.setItems(GM.pc.getInventory().getItemsAndEquippedItemsTogetherGrouped(), ("fight" if fightMode else ""))
 			var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
 			var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
