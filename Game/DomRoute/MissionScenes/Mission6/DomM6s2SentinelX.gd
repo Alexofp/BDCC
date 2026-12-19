@@ -113,7 +113,7 @@ func _run():
 
 		saynn("You and "+str("Kait" if kaitVersion else "Avy")+".. you proceed to search the room.")
 
-		addButton("Continue", "See what happens next", "kait_pc_talk")
+		addButton("Continue", "See what happens next", "kait_pc_talk" if kaitVersion else "avy_pc_talk")
 	if(state == "avy_pc_talk"):
 		removeCharacter("ferri")
 		playAnimation(StageScene.Duo, "stand", {npc="avy"})
@@ -610,6 +610,7 @@ func _run():
 
 		addButton("Continue", "See what happens next", "ferri_intro")
 	if(state == "ferri_intro"):
+		setCharacters(["sentinelxferri"])
 		playAnimation(StageScene.Duo, "stand", {npc="sentinelxferri"})
 		saynn("Ferri.. or whatever she got turned into.. steps closer and assumes a combat stance.")
 
@@ -643,10 +644,13 @@ func _run():
 		saynn("You get a short breather.")
 
 		addButton("Continue", "See what happens next", "second_fight_intro")
+		addButton("Inventory", "Open your inventory and use something in case you need it", "open_inv")
 	if(state == "second_fight_intro"):
 		if (kaitVersion):
+			setCharacters(["sentinelxkait"])
 			playAnimation(StageScene.Duo, "stand", {npc="sentinelxkait"})
 		else:
+			setCharacters(["sentinelxavy"])
 			playAnimation(StageScene.Duo, "stand", {npc="sentinelxavy"})
 		saynn("A few seconds later, the second drone.. "+str("Kait" if kaitVersion else "Avy")+".. approaches you before assuming the same combat stance.")
 
@@ -671,8 +675,9 @@ func _run():
 		saynn("Only one more left..")
 
 		addButton("Continue", "See what happens next", "last_fight_intro")
+		addButton("Inventory", "Open your inventory and use something in case you need it", "open_inv")
 	if(state == "last_fight_intro"):
-		addCharacter("sentinelx")
+		setCharacters(["sentinelx"])
 		playAnimation(StageScene.Duo, "stand", {npc="sentinelx"})
 		saynn("The latex guard approaches you and prepares for a fight.")
 
@@ -812,7 +817,7 @@ func _run():
 
 		saynn("You bring the foxy into the little special cell. He looks around during the journey, spotting all the janky, makeshift wiring and piping.")
 
-		saynn("[say=alexrynard]I know you probably won't trust me. But I'm ready to do whatever you need me to. I think you could use some help here.[/say]")
+		saynn("[say=alexrynard]I know you probably won't trust me. But I can help you.[/say]")
 
 		saynn("[say=pc]You're right. We don't trust you.[/say]")
 
@@ -833,6 +838,7 @@ func _run():
 		aimCameraAndSetLocName("hideout_near_break_room")
 		GM.pc.setLocation("hideout_near_break_room")
 		setCharacters(["kait"])
+		playAnimation(StageScene.Duo, "stand", {npc="kait"})
 		saynn("You find Kait near the cell's door.")
 
 		if (kaitVersion):
@@ -899,7 +905,16 @@ func _react(_action: String, _args):
 
 	if(_action == "endthescene_startrecruit"):
 		endScene()
+		GM.main.RCS.setCurrent("AlexRynard")
 		return
+
+	if(_action == "open_inv"):
+		runScene("InventoryScene")
+		return
+
+	if(_action == "prep_for_recruit"):
+		GM.main.MS.setFlag("b", true)
+		addMessage("Task updated!")
 
 	setState(_action)
 

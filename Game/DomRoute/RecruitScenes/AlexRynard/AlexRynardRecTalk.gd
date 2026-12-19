@@ -15,7 +15,7 @@ func _reactInit():
 func _run():
 	if(state == ""):
 		addCharacter("alexrynard")
-		playAnimation(StageScene.Duo, "stand", {npc="alexrynard", npcAction="sit"})
+		playAnimation(StageScene.Duo, "sit", {npc="alexrynard"})
 		saynn("You enter the cell. Alex is standing against one of the walls, his wrists still cuffed behind him. His eyes are fixed on the floor, ignoring your presence.")
 
 		saynn("There is a chair in the corner. You take a seat.")
@@ -196,7 +196,7 @@ func _run():
 
 		saynn("[say=pc]And we came and screwed with that?[/say]")
 
-		saynn("[say=alexrynard]Sure. I hate that. Even if you have a reason. All of you.[/say]")
+		saynn("[say=alexrynard]Sure. I hate that. Even if you have a reason.[/say]")
 
 		saynn("[say=pc]What do you think our reason is?[/say]")
 

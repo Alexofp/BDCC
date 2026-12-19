@@ -65,6 +65,9 @@ func _init():
 	"horns": {"r": Color("ff041080"),"g": Color("ff041080"),"b": Color("ff041080"),},
 	}
 	
+func getChatColor():
+	return '#94C7F7'
+	
 func interestVerbalReaction(interest):
 	if(interest == InterestTopic.TallyMarks):
 		return "What a whore~"
