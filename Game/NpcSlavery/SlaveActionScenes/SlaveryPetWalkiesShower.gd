@@ -40,7 +40,7 @@ func _run():
 		
 		if(npcSlavery.isActivelyResisting()):
 			saynn("Your pet grumbles and tries to resist but the puppy restraints keep {npc.him} mostly helpless.")
-		elif(npcSlavery.getFear() >= 40):
+		elif(npcSlavery.getFear() >= 0.4):
 			saynn("Your pet shivers and keeps {npc.his} head low.")
 		else:
 			saynn("Your pet wiggles {npc.his} rear and barks playfully.")
