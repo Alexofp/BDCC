@@ -104,7 +104,7 @@ func _run():
 
 		addButton("Continue", "See what happens next", "rahi_gets_caught")
 	if(state == "rahi_gets_caught"):
-		playAnimation(StageScene.Duo, "defeat", {pc="rahi", npc="alexrynard", flipNPC=true})
+		playAnimation(StageScene.Duo, "kneel", {pc="rahi", npc="alexrynard", flipNPC=true})
 		saynn("Or so it seemed at first. Rahi is quick to turn and crawl around the bench when Alex isn't looking her way anymore.")
 
 		saynn("She approaches the foxy from behind. Out of sight from him and others.")
@@ -181,7 +181,7 @@ func _run():
 
 		saynn("Rahi visibly pouts.. and suddenly kicks Alex! She aims for the exact spot where the datapad was. And she hits it.")
 
-		saynn("Something cracks inside.")
+		saynn("Something [b]cracks[/b] inside.")
 
 		saynn("Alex sighs again.")
 
@@ -307,7 +307,7 @@ func _run():
 
 			saynn("She cracks her knuckles.")
 
-			saynn("[say=alexrynard]Hm. You tried a kind approach with me. But now you're just gonna beat me into submission.[/say]")
+			saynn("[say=alexrynard]Hm. Your kind approach didn't work with me. But now you're just gonna beat me into submission.[/say]")
 
 			saynn("[say=avy]You're a smart foxy. Except we're not gonna beat you. We're gonna break you. There's a difference.[/say]")
 
@@ -344,7 +344,7 @@ func _run():
 
 			saynn("[say=avy]Quit with the philosophy lessons. You're gonna help us with the collars and we won't have any problems.[/say]")
 
-			saynn("[say=alexrynard]Hm. You tried a kind approach with me. Twice now. But now you're just gonna beat me into submission. For the second time too.[/say]")
+			saynn("[say=alexrynard]Hm. Your kind approach didn't work with me. Twice now. But now you're just gonna beat me into submission. For the second time too.[/say]")
 
 			saynn("[say=avy]Maybe the world is hinting at something?[/say]")
 
@@ -384,7 +384,7 @@ func _run():
 
 		saynn("You look at Ferri.")
 
-		saynn("[say=ferri]He.. shocked me.. and ran deep into the engineering bay.[/say]")
+		saynn("[say=ferri]He shocked me.. and ran deep into the engineering bay.[/say]")
 
 		saynn("The brown feline doesn't answer. You see her eyes watering.")
 
@@ -537,11 +537,11 @@ func _run():
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
 		saynn("You quickly approach the foxy, surrounding him. He's still holding his tools, but they won't help him now.")
 
-		saynn("[say=pc]There are many of us. Maybe you should just submit already.[/say]")
+		saynn("[say=pc]There are many of us. Maybe you should just surrender already.[/say]")
 
 		saynn("Alex takes a short glance at you, his expression barely changing.")
 
-		saynn("[say=alexrynard]Hm. You tried every approach with me. And now you're just gonna beat me into submission.[/say]")
+		saynn("[say=alexrynard]Hm. Your kind approach didn't work. So now you're just gonna beat me into submission.[/say]")
 
 		saynn("[say=pc]You're not exactly leaving us many options.[/say]")
 
@@ -585,7 +585,7 @@ func _run():
 
 		saynn("You look at Ferri.")
 
-		saynn("[say=ferri]He.. shocked me.. and ran deep into the engineering bay.[/say]")
+		saynn("[say=ferri]He shocked me.. and ran deep into the engineering bay.[/say]")
 
 		saynn("The brown feline doesn't answer. You see her eyes watering.")
 
@@ -675,6 +675,7 @@ func _run():
 		removeCharacter("kait")
 		removeCharacter("avy")
 		aimCameraAndSetLocName("eng_bay_corridor")
+		playAnimation(StageScene.Duo, "stand", {npc="ferri"})
 		var _hasAccess:bool = (GM.QS.isCompleted("Ch2AlexQuest") || getFlag("AlexRynardModule.ch2CanEnterEngineering", false))
 		saynn("Together with Ferri, you approach the staff-only door. Its lights are shining bright red.")
 
@@ -737,7 +738,7 @@ func _run():
 
 		saynn("Seconds later..")
 
-		saynn("BOOM!")
+		saynn("[b]BOOM![/b]")
 
 		saynn("Whatever it is, it sure did its thing. The whole room is shaking as all of the concrete chunks are still falling down. The explosion spawns a thick cloud of smoke that obscures the result.")
 
@@ -767,6 +768,11 @@ func _run():
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
+		GM.main.IS.removePawnsWithType(CharacterType.Engineer)
+		GM.main.IS.spawnPawnWithTypeAt(CharacterType.Engineer, "eng_firstjunction")
+		GM.main.IS.spawnPawnWithTypeAt(CharacterType.Engineer, "eng_corridor_blue2")
+		GM.main.IS.spawnPawnWithTypeAt(CharacterType.Engineer, "eng_corridor3")
+		
 		endScene()
 		return
 

@@ -167,6 +167,8 @@ func after_sex_text():
 
 	addAction("leave", "Leave", "Time to go", "default", 1.0, 30, {})
 
+	addAfterSexDefeatButtonsOnlyEvent("punisher", "target")
+
 func after_sex_do(_id:String, _args:Dictionary, _context:Dictionary):
 	if(_id == "leave"):
 		stopMe()

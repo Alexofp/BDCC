@@ -13,7 +13,7 @@ func _run():
 		addCharacter("alexrynard")
 		aimCameraAndSetLocName("hideout_breakroom")
 		playAnimation(StageScene.Duo, "stand", {npc="alexrynard"})
-		isAnal = (extra("anal", "") != "")
+		isAnal = (extra("anal", "anal") == "anal")
 		saynn("Kait had Alex's toolbelt. But it looks like it has more than just tools. You search through it and find exactly what you need.")
 
 		saynn("You enter the small cell. Alex is standing against one of the walls, his wrists still cuffed behind him. His eyes are fixed on the floor, ears flat with the head. It's like he is waiting for the abuse to start. It'd be fair after the things that he did with your friends.")

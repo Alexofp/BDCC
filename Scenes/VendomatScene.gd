@@ -78,6 +78,7 @@ func _run():
 	if(state == "sellmenu"):
 		var inventory = inventoryScreenScene.instance()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
+		inventory.shouldShowOwned = false
 		inventory.setItems(GM.pc.getInventory().getAllSellableItems(), "sell")
 		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
 		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")

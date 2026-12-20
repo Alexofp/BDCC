@@ -26,7 +26,7 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 		theTexts.append("It didn't have much effect on {npc.him}. {npc.He} heard you too many times today already.")
 	elif(npcSlavery.getWorkEfficiency() <= 0.11):
 		theTexts.append("{npc.He} {npc.isAre} too tired to fully understand your words, {npc.he} barely stands on {npc.his} feet already.")
-	elif(npcSlavery.getFear() >= 80):
+	elif(npcSlavery.getFear() >= 0.8):
 		theTexts.append("{npc.He} {npc.isAre} too scared already for your words to have any effect.")
 	
 		npcSlavery.addTired(0.3)
@@ -38,7 +38,7 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 		var spoiling = npcSlavery.getSpoiling()
 		var brokenspirit = npcSlavery.getBrokenSpirit()
 		
-		npcSlavery.addFear(30)
+		npcSlavery.addFear(0.3)
 		
 		npcSlavery.addSpoiling(-0.1)
 		npcSlavery.addDespair(0.07)

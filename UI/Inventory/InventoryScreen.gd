@@ -17,13 +17,16 @@ signal onInteractWith(item)
 signal onInteractWithGroup(item)
 signal onItemSelected(item)
 
-var currentMode = ""
-var isBuy = false
-var isSell = false
-var isLoot = false
+var currentMode:String = ""
+var isBuy:bool = false
+var isSell:bool = false
+var isLoot:bool = false
 var shouldGroup:bool = true
 
-var shouldGrabInput = true
+var shouldGrabInput:bool = true
+
+var shouldShowOwned:bool = true
+var ownedCharacter:String = "pc"
 
 func _ready():
 	if(shouldGrabInput && !OS.has_touchscreen_ui_hint()):
@@ -168,6 +171,16 @@ func updateSelectedInfo():
 		itemDescLabel.bbcode_text += "\nPrice: " +priceStr
 		if(selectedItem.getAmount() > 1):
 			itemDescLabel.bbcode_text += " (for "+str(selectedItem.getAmount())+")"
+	if(shouldShowOwned):
+		var owner = GlobalRegistry.getCharacter(ownedCharacter)
+		if(owner != null):
+			var ownerInventory:Inventory = owner.getInventory()
+			var have:int = ownerInventory.getXOfTotal(selectedItem.id)
+			if(have > 0):
+				if(ownedCharacter == "pc"):
+					itemDescLabel.bbcode_text += "\n[color=gray](you have " + str(have) + ")[/color]"
+				else:
+					itemDescLabel.bbcode_text += "\n[color=gray](" + owner.heShe() + " " + owner.hasHave() + " " + str(have) + ")[/color]"
 
 func onEntryInteractButtonPressed(theItem):
 	emit_signal("onInteractWith", theItem)

@@ -8,6 +8,9 @@ func registerTriggers(es):
 	es.addTrigger(self, Trigger.EnteringRoom, "eng_bay_nearbreakroom")
 	
 func run(_triggerID, _args):
+	if(GM.main.MS.isDoingMission("Mission6")): # Ehhh but its whatever.
+		return
+	
 	if(GM.pc.getLocation() != "eng_bay_corridor"):
 		addButton("Corridor", "Leave the secure corridor", "exitsecure")
 	

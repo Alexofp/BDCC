@@ -16,27 +16,27 @@ func _init():
 	}
 	
 	decisions = {
-		"kait": {
-			name = "Let Kait go or make her thank Avy",
-			outcomes = {
-				"letgo": {
-					text = "Let Kait go",
-					effects = [
-						DECISION_EFFECT_AVY_OBEDIENCE,
-					],
-					kaitLine = "Got my uniform back. I almost caught Eliza myself. But yeah, she was ready for me.",
-					avyLine = "That bitch got what she deserved. I guess both of them did.",
-				},
-				"avy": {
-					text = "Thank Avy",
-					effects = [
-						DECISION_EFFECT_KAIT_OBEDIENCE,
-					],
-					kaitLine = "Got my uniform back. I almost caught Eliza myself. But yeah.. I overextended a bit too much.",
-					avyLine = "That bitch got what she deserved. The nerd one.",
-				},
-			},
-		}
+#		"kait": {
+#			name = "Let Kait go or make her thank Avy",
+#			outcomes = {
+#				"letgo": {
+#					text = "Let Kait go",
+#					effects = [
+#						DECISION_EFFECT_AVY_OBEDIENCE,
+#					],
+#					kaitLine = "Got my uniform back. I almost caught Eliza myself. But yeah, she was ready for me.",
+#					avyLine = "That bitch got what she deserved. I guess both of them did.",
+#				},
+#				"avy": {
+#					text = "Thank Avy",
+#					effects = [
+#						DECISION_EFFECT_KAIT_OBEDIENCE,
+#					],
+#					kaitLine = "Got my uniform back. I almost caught Eliza myself. But yeah.. I overextended a bit too much.",
+#					avyLine = "That bitch got what she deserved. The nerd one.",
+#				},
+#			},
+#		}
 	}
 	
 	rewardExp = 100
