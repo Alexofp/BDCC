@@ -428,7 +428,7 @@ func loadData(data):
 	if(theNpcGender != null):
 		npcGeneratedGender = NpcGender.fromNormalGender(theNpcGender)
 	else:
-		npcGeneratedGender = SAVE.loadVar(data, "npcGeneratedGender", NpcGender.Male)
+		npcGeneratedGender = NpcGender.fixOldGender(SAVE.loadVar(data, "npcGeneratedGender", NpcGender.Male))
 	
 	if(data.has("npcGender")):
 		npcGender = SAVE.loadVar(data, "npcGender", Gender.Male)

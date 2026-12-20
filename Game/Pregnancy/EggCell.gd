@@ -282,7 +282,7 @@ func loadData(data:Dictionary):
 	progress = SAVE.loadVar(data, "progress", 0.0)
 	motherSpecies = SAVE.loadVar(data, "motherSpecies", ["feline"])
 	resultSpecies = SAVE.loadVar(data, "resultSpecies", [])
-	resultGender = SAVE.loadVar(data, "resultGender", NpcGender.Male)
+	resultGender = NpcGender.fixOldGender(SAVE.loadVar(data, "resultGender", NpcGender.Male))
 	monozygotic = SAVE.loadVar(data, "monozygotic", 1)
 	fetusReadyForBirth = SAVE.loadVar(data, "fetusReadyForBirth", false)
 	

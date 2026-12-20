@@ -126,3 +126,11 @@ static func getDefaultWeight(gender):
 		return 0.1
 	
 	return 0.0
+
+static func fixOldGender(old):
+	if old=="peachboy":
+		return Andromorph
+	if old=="shemale":
+		return Gynomorph
+	
+	return old
