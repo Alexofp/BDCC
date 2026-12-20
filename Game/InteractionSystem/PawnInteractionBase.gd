@@ -1263,6 +1263,11 @@ func addDefeatButtonsOnlyEvent(rolePC:String, _roleNPC:String):
 		if(involvedPawns.has(_roleNPC)):
 			GM.ES.triggerRun(Trigger.DefeatedDynamicNPC, [getRoleID(_roleNPC)])
 
+func addAfterSexDefeatButtonsOnlyEvent(rolePC:String, _roleNPC:String):
+	if(involvedPawns.has(rolePC) && getRolePawn(rolePC).isPlayer()):
+		if(involvedPawns.has(_roleNPC)):
+			GM.ES.triggerRun(Trigger.AfterSexWithDefeatedDynamicNPC, [getRoleID(_roleNPC)])
+
 func triggerTalkRunEvents(role:String):
 	if(isPlayersTurn()):
 		GM.ES.triggerRun(Trigger.TalkingToDynamicNPC, [getRoleID(role)])
