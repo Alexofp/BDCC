@@ -23,7 +23,7 @@ func setBornFromMonozygoticStatus(monozygotic):
 	bornFromMonozygotic = EGG_MONOZYGOTIC_LEVEL[monozygotic]
 	
 func generateName():
-	if(gender in [NpcGender.Male, NpcGender.Andromorph, NpcGender.MaleHerm]):
+	if(gender in [NpcGender.Male, NpcGender.Andromorph, NpcGender.Maleherm]):
 		name = RNG.randomMaleName()
 	else:
 		name = RNG.randomFemaleName()
