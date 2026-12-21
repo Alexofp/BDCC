@@ -131,8 +131,16 @@ func getEggSellPrice() -> int:
 func getOrifice() -> int:
 	return orifice
 
+func getOrificeOut() -> int:
+	if(orifice == OrificeType.Throat):
+		return OrificeType.Anus
+	return orifice
+
 func getBodypart() -> String:
 	return OrificeType.toBodypart(orifice)
+
+func getBodypartOut() -> String:
+	return OrificeType.toBodypart(getOrificeOut())
 
 static func canCombineForReportType(_eggType:int) -> bool:
 	if(_eggType == BigEggType.Latex):
