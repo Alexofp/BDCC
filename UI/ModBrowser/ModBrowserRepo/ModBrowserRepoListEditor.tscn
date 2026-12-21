@@ -1,0 +1,133 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://UI/ModBrowser/ModBrowserRepo/ModBrowserRepoListEntry.tscn" type="PackedScene" id=1]
+[ext_resource path="res://UI/ModBrowser/ModBrowserRepo/ModBrowserRepoListEditor.gd" type="Script" id=2]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0, 0, 0, 0.372549 )
+
+[node name="ModBrowserRepoListEditor" type="PanelContainer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+custom_styles/panel = SubResource( 1 )
+script = ExtResource( 2 )
+
+[node name="Control" type="Control" parent="."]
+margin_right = 1280.0
+margin_bottom = 720.0
+
+[node name="RepoListPanel" type="PanelContainer" parent="Control"]
+unique_name_in_owner = true
+anchor_left = 0.1
+anchor_top = 0.3
+anchor_right = 0.9
+anchor_bottom = 0.7
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/RepoListPanel"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 1017.0
+margin_bottom = 281.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/RepoListPanel/VBoxContainer"]
+margin_right = 1010.0
+margin_bottom = 206.0
+size_flags_vertical = 3
+
+[node name="RepoList" type="VBoxContainer" parent="Control/RepoListPanel/VBoxContainer/ScrollContainer"]
+unique_name_in_owner = true
+margin_right = 1010.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+
+[node name="ModBrowserRepoListEntry" parent="Control/RepoListPanel/VBoxContainer/ScrollContainer/RepoList" instance=ExtResource( 1 )]
+
+[node name="AddButton" type="Button" parent="Control/RepoListPanel/VBoxContainer"]
+margin_top = 210.0
+margin_right = 1010.0
+margin_bottom = 240.0
+rect_min_size = Vector2( 0, 30 )
+text = "Add new repo"
+
+[node name="CloseButton" type="Button" parent="Control/RepoListPanel/VBoxContainer"]
+margin_top = 244.0
+margin_right = 1010.0
+margin_bottom = 274.0
+rect_min_size = Vector2( 0, 30 )
+text = "Save"
+
+[node name="AddNewRepoPanel" type="PanelContainer" parent="Control"]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -157.0
+margin_top = -45.0
+margin_right = 157.0
+margin_bottom = 45.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/AddNewRepoPanel"]
+margin_left = 7.0
+margin_top = 7.0
+margin_right = 307.0
+margin_bottom = 83.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/AddNewRepoPanel/VBoxContainer"]
+margin_right = 300.0
+margin_bottom = 24.0
+
+[node name="Label" type="Label" parent="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer"]
+margin_top = 5.0
+margin_right = 38.0
+margin_bottom = 19.0
+text = "Name"
+
+[node name="AddNameLineEdit" type="LineEdit" parent="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+margin_left = 42.0
+margin_right = 300.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+placeholder_text = "New repo"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/AddNewRepoPanel/VBoxContainer"]
+margin_top = 28.0
+margin_right = 300.0
+margin_bottom = 52.0
+
+[node name="Label" type="Label" parent="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer2"]
+margin_top = 5.0
+margin_right = 52.0
+margin_bottom = 19.0
+text = "Url/Path"
+
+[node name="AddPathLineEdit" type="LineEdit" parent="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer2"]
+unique_name_in_owner = true
+margin_left = 56.0
+margin_right = 300.0
+margin_bottom = 24.0
+size_flags_horizontal = 3
+placeholder_text = "https://raw.githubusercontent.com/Alexofp/BDCCMods/main/allmods.json"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Control/AddNewRepoPanel/VBoxContainer"]
+margin_top = 56.0
+margin_right = 300.0
+margin_bottom = 76.0
+
+[node name="ConfirmAddButton" type="Button" parent="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer3"]
+margin_right = 242.0
+margin_bottom = 20.0
+size_flags_horizontal = 3
+text = "Add repo"
+
+[node name="CancelAddButton" type="Button" parent="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer3"]
+margin_left = 246.0
+margin_right = 300.0
+margin_bottom = 20.0
+text = "Cancel"
+
+[connection signal="pressed" from="Control/RepoListPanel/VBoxContainer/AddButton" to="." method="_on_AddButton_pressed"]
+[connection signal="pressed" from="Control/RepoListPanel/VBoxContainer/CloseButton" to="." method="_on_CloseButton_pressed"]
+[connection signal="pressed" from="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer3/ConfirmAddButton" to="." method="_on_ConfirmAddButton_pressed"]
+[connection signal="pressed" from="Control/AddNewRepoPanel/VBoxContainer/HBoxContainer3/CancelAddButton" to="." method="_on_CancelAddButton_pressed"]

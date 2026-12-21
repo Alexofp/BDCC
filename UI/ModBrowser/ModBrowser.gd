@@ -29,6 +29,7 @@ onready var fav_button = $"%FavButton"
 
 onready var back_button = $"%BackButton"
 onready var forward_button = $"%ForwardButton"
+onready var repo_option_button = $"%RepoOptionButton"
 
 var idToMod:Dictionary = {} # dict[id, ModEntry]
 var nameToMod:Dictionary = {} # dict[name, ModEntry]
@@ -47,7 +48,7 @@ const ViewModByIDUriPreview = "select_ID:"
 const ViewModByNameUriPreview = "select_NAME:"
 var sortType:String = "sort_newest"
 var searchQuery:String = ""
-var downloadedMods:bool = false
+#var downloadedMods:bool = false
 
 var backQueue:Array
 var forwardQueue:Array
@@ -56,6 +57,8 @@ const AIFILTER_HIDE:int = 0
 const AIFILTER_SHOW:int = 1
 const AIFILTER_ONLY:int = 2
 var aiFilter:int = AIFILTER_HIDE
+var hasAIStuff:bool = false
+var hasNonAIStuff:bool = false
 
 var categoryFilter:String = ""
 
@@ -63,7 +66,12 @@ signal closePressed
 
 const FAVORITES_PATH:String = "user://FavMods.json"
 
+var repos:ModBrowserRepoList = ModBrowserRepoList.new()
+var currentRepo:ModBrowserRepo
+
 func _ready():
+	repos.loadFromFile()
+	
 	ai_option_button.add_item("Hide AI")
 	ai_option_button.add_item("Show AI")
 	ai_option_button.add_item("Only AI")
@@ -73,17 +81,63 @@ func _ready():
 	filter_option_button.add_item("Oldest first")
 	filter_option_button.add_item("Sort by name")
 	filter_option_button.select(0)
+	
+	currentRepo = repos.getDefault()
+	
+	updateModRepoList()
+	updateRepo()
 
-func _on_ModBrowser_visibility_changed():
-	if(visible && !downloadedMods):
-		downloadedMods = true
-		var error = http_request.request("https://raw.githubusercontent.com/Alexofp/BDCCMods/main/allmods.json")
+func updateRepo():
+	http_request.cancel_request()
+	
+	if(!currentRepo):
+		return
+	
+	# Repo is remote
+	if(currentRepo.path.begins_with("https://")):
+		var error = http_request.request(currentRepo.path)
 		if error != OK:
 			Log.printerr("[ModBrowser] An error occurred in the HTTP request.")
+		return
 
-func resetMods():
+	# Repo must be a local file then
+	var theText:String = Util.readFile(currentRepo.path)
+	if(theText.empty()):
+		Log.printerr("[ModBrowser] Couldn't parse json data from local file (file is missing or empty): "+currentRepo.path)
+		return
+	var jsonResult = JSON.parse(theText)
+	if(jsonResult.error != OK):
+		Log.printerr("[ModBrowser] Couldn't parse json data from local file (bad json): "+currentRepo.path)
+		return
+	
+	var modsData = jsonResult.result
+	onModsData(modsData)
+	
+var repoList:Array
+func updateModRepoList():
+	repo_option_button.clear()
+	repoList.clear()
+	var foundCur:bool = false
+	var _i:int = 0
+	for theRepoName in repos.repos:
+		var theRepo:ModBrowserRepo = repos.repos[theRepoName]
+		if(!theRepo.enabled):
+			continue
+		repo_option_button.add_item(theRepo.repoName)
+		repoList.append(theRepo)
+		if(theRepo == currentRepo):
+			repo_option_button.select(_i)
+			foundCur = true
+		_i += 1
+	if(!foundCur):
+		currentRepo = repos.getDefault()
+	if(_i <= 0):
+		repo_option_button.add_item("- Nothing -")
+	repo_option_button.add_item("- Edit list -")
+
+func resetMods(_addLoadingLabel:bool = true):
 	pickedModEntry = null
-	Util.delete_children(modList)
+	#Util.delete_children(modList)
 	allMods.clear()
 	modCountByAuthor.clear()
 	idToMod.clear()
@@ -93,9 +147,20 @@ func resetMods():
 	modIDUsedByMods.clear()
 	backQueue.clear()
 	forwardQueue.clear()
+	hasAIStuff = false
+	hasNonAIStuff = false
 	
+	updateModList()
+	updatePickedModEntry()
 	updateCurrentPreview()
 	updateBackForward()
+	
+	if(_addLoadingLabel):
+		var theLoadingLabel:Label = Label.new()
+		modList.add_child(theLoadingLabel)
+		theLoadingLabel.text = "LOADING MOD LIST"
+		theLoadingLabel.align = Label.ALIGN_CENTER
+		#theLoadingLabel.margin_top = 411
 
 func resetModListScroll() -> void:
 	modListScrollContainer.set_deferred("scroll_vertical", 0)
@@ -107,6 +172,8 @@ func updateModList():
 			theMods = favoriteModEntries
 		elif(categoryToMods.has(categoryFilter)):
 			theMods = categoryToMods[categoryFilter]
+	
+	ai_option_button.visible = hasAIStuff && hasNonAIStuff
 	
 	var filteredMods:Array = getSearchQueryFilteredMods(theMods)
 	filteredMods = filterModsByAIFilter(filteredMods)
@@ -155,7 +222,9 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		return
 	
 	var modsData = jsonResult.result
-	
+	onModsData(modsData)
+
+func onModsData(modsData:Dictionary):
 	resetMods()
 	
 	if(!(modsData is Dictionary)):
@@ -195,6 +264,11 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		newModEntry.index = _i
 		
 		_i += 1
+		
+		if(newModEntry.hasAI):
+			hasAIStuff = true
+		else:
+			hasNonAIStuff = true
 		
 		incrementModCountForAuthors(newModEntry.authorsData)
 		allMods.append(newModEntry)
@@ -568,6 +642,8 @@ func setSearchQuery(newQuery:String) -> void:
 	searchQuery = newQuery
 
 func filterModsByAIFilter(_mods:Array) -> Array:
+	if(!hasAIStuff || !hasNonAIStuff): # No point in filtering if there is only one group
+		return _mods
 	if(aiFilter == AIFILTER_SHOW):
 		return _mods
 	var modsFound:Array = []
@@ -867,3 +943,31 @@ func hasAsFav(_modEntry:ModEntry) -> bool:
 	if((!_modEntry.id.empty() && favorites.has(_modEntry.id)) || favorites.has(_modEntry.name)):
 		return true
 	return false
+
+var repoEditor
+func _on_RepoOptionButton_item_selected(_index:int):
+	if(_index < 0):
+		return
+	if(_index >= repoList.size()):
+		# OPEN THE REPO LIST EDITOR
+		if(repoEditor):
+			repoEditor.queue_free()
+			repoEditor = null
+		repoEditor = load("res://UI/ModBrowser/ModBrowserRepo/ModBrowserRepoListEditor.tscn").instance()
+		add_child(repoEditor)
+		repoEditor.setRepos(repos)
+		repoEditor.connect("onClosePressed", self, "onRepoEditorClosed")
+		return
+	currentRepo = repoList[_index]
+	resetMods()
+	updateRepo()
+
+func onRepoEditorClosed():
+	var curModRepo = currentRepo
+	if(repoEditor):
+		repoEditor.queue_free()
+		repoEditor = null
+	updateModRepoList()
+	if(curModRepo != currentRepo):
+		resetMods()
+		updateRepo()

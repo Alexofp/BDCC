@@ -1100,6 +1100,16 @@ _global_script_classes=[ {
 "path": "res://Game/DomRoute/MissionSystem.gd"
 }, {
 "base": "Reference",
+"class": "ModBrowserRepo",
+"language": "GDScript",
+"path": "res://UI/ModBrowser/ModBrowserRepo/ModBrowserRepo.gd"
+}, {
+"base": "Reference",
+"class": "ModBrowserRepoList",
+"language": "GDScript",
+"path": "res://UI/ModBrowser/ModBrowserRepo/ModBrowserRepoList.gd"
+}, {
+"base": "Reference",
 "class": "ModEntry",
 "language": "GDScript",
 "path": "res://UI/ModBrowser/ModEntry.gd"
@@ -2293,6 +2303,8 @@ _global_script_class_icons={
 "MissionBase": "",
 "MissionQuestProxy": "",
 "MissionSystem": "",
+"ModBrowserRepo": "",
+"ModBrowserRepoList": "",
 "ModEntry": "",
 "Module": "",
 "MyBoneAttachment": "",

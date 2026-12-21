@@ -57,6 +57,13 @@ margin_right = 136.0
 margin_bottom = 21.5
 text = "Close"
 
+[node name="RepoOptionButton" type="OptionButton" parent="VBoxContainer/Label"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+margin_left = -267.0
+margin_bottom = 20.0
+
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
 margin_top = 52.0
 margin_right = 1280.0
@@ -96,14 +103,15 @@ margin_bottom = 20.0
 
 [node name="AIOptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer"]
 unique_name_in_owner = true
+visible = false
 margin_left = 33.0
 margin_right = 62.0
 margin_bottom = 20.0
 
 [node name="CategoryOptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer"]
 unique_name_in_owner = true
-margin_left = 66.0
-margin_right = 95.0
+margin_left = 33.0
+margin_right = 62.0
 margin_bottom = 20.0
 
 [node name="ModSearch" type="LineEdit" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer"]
@@ -410,11 +418,11 @@ margin_right = 345.0
 margin_bottom = 50.0
 text = "Cancel"
 
-[connection signal="visibility_changed" from="." to="." method="_on_ModBrowser_visibility_changed"]
 [connection signal="request_completed" from="HTTPRequest" to="." method="_on_HTTPRequest_request_completed"]
 [connection signal="request_completed" from="HTTPRequestMod" to="." method="_on_HTTPRequestMod_request_completed"]
 [connection signal="request_completed" from="HTTPRequestPreview" to="." method="_on_HTTPRequestPreview_request_completed"]
 [connection signal="pressed" from="VBoxContainer/Label/CloseButton" to="." method="_on_CloseButton_pressed"]
+[connection signal="item_selected" from="VBoxContainer/Label/RepoOptionButton" to="." method="_on_RepoOptionButton_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer/FilterOptionButton" to="." method="_on_FilterOptionButton_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer/AIOptionButton" to="." method="_on_AIOptionButton_item_selected"]
 [connection signal="item_selected" from="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/HFlowContainer/CategoryOptionButton" to="." method="_on_CategoryOptionButton_item_selected"]

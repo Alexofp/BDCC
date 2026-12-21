@@ -472,16 +472,23 @@ func fillFolder(packer, folder):
 	else:
 		Log.printerr("An error occurred when trying to access the path "+folder)
 
-
+var modBrowser
 func _on_ModBrowserButton_pressed():
 	$VBoxContainer.visible = false
-	$ModBrowser.visible = true
+	if(modBrowser):
+		modBrowser.queue_free()
+		modBrowser = null
+	modBrowser = load("res://UI/ModBrowser/ModBrowser.tscn").instance()
+	add_child(modBrowser)
+	modBrowser.connect("closePressed", self, "_on_ModBrowser_closePressed")
 
 	saveOrderIntoFile(currentModOrder)
 
 func _on_ModBrowser_closePressed():
 	$VBoxContainer.visible = true
-	$ModBrowser.visible = false
+	if(modBrowser):
+		modBrowser.queue_free()
+		modBrowser = null
 	
 	checkModOrderAndFillData(GlobalRegistry.getRawModList())
 
