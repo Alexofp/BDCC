@@ -30,8 +30,10 @@ func _reactInit():
 		npcSlave.deservesReward(1)
 	elif(howMuchEarned <= 20):
 		npcSlave.deservesReward(2)
-	else:
+	elif(howMuchEarned <= 100):
 		npcSlave.deservesReward(3)
+	else:
+		npcSlave.deservesReward(4)
 
 func _init():
 	sceneID = "SlutProstitutionReceiveCredits"
@@ -89,9 +91,11 @@ func _run():
 		elif(howMuchEarned <= 10):
 			saynn("That's not a lot.. but it's still something, deserves a small reward.")
 		elif(howMuchEarned <= 20):
-			saynn("That's a very fair amount, {npc.he} deserves a normal reward.")
+			saynn("That's a very fair amount, {npc.he} {npc.verb('deserve')} a normal reward.")
+		elif(howMuchEarned <= 100):
+			saynn("Wow, that's a lot. {npc.He} {npc.verb('deserve')} a big reward!")
 		else:
-			saynn("Wow, that's a lot. {npc.He} deserves a big reward!")
+			saynn("Wow, that's a lot! {npc.He} {npc.verb('deserve')} the best reward!")
 		
 		if(npcSlave.getObedience() < 0.3 && npcSlave.getLove() < 0.3 && npcSlave.getBrokenSpirit() < 0.3):
 			saynn("[say=npc]I will return to your cell, I guess.[/say]")
