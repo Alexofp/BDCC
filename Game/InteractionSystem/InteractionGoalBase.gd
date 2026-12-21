@@ -86,3 +86,6 @@ func getAnimData() -> Array:
 
 func getActivityIcon():
 	return RoomStuff.PawnActivity.None
+
+func startNextPlayerScene() -> bool:
+	return false

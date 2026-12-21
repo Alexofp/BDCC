@@ -303,3 +303,9 @@ func getActivityIconForRole(_role:String):
 		return .getActivityIconForRole(_role)
 	
 	return goal.getActivityIcon()
+
+func startNextPlayerScene() -> bool:
+	if(goal == null):
+		return .startNextPlayerScene()
+
+	return goal.startNextPlayerScene()

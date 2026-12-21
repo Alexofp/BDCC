@@ -87,3 +87,11 @@ func getAnimData() -> Array:
 
 func getActivityIcon():
 	return RoomStuff.PawnActivity.None
+
+func startNextPlayerScene() -> bool:
+	completeGoal()
+	var newEventInfo:Array= getNpcOwner(getPawn()).getApproachEvent()
+	if(!newEventInfo.empty()):
+		GM.main.runScene("NpcOwnerEventRunnerScene", [getPawn().charID, newEventInfo[0], newEventInfo[1]])
+		return true
+	return false

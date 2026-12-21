@@ -51,3 +51,10 @@ func getAnimData() -> Array:
 
 func getActivityIcon():
 	return RoomStuff.PawnActivity.None
+
+func startNextPlayerScene() -> bool:
+	completeGoal()
+	if(!getPawn().isSlaveToPlayer() || getPawn().getNpcSlavery().getActivityID() != "Prostitution"):
+		return false
+	GM.main.runScene("SlutProstitutionReceiveCredits", [getPawn().charID])
+	return true

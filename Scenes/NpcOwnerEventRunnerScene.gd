@@ -39,6 +39,7 @@ func _react(_action: String, _args):
 		var runnerActionEntry:Array = runner.doAction(_args[0])
 		if(runner.shouldEnd()):
 			endScene()
+			GM.main.IS.startNextPlayerScene()
 			return
 			
 		var runnerAction:int = runnerActionEntry[0]

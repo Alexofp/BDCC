@@ -745,3 +745,18 @@ func wasCharIDUsedToday(charID:String) -> bool:
 	if(usedCharIDsToday.has(charID)):
 		return true
 	return false
+
+# allow pawns chasing the player to play their scenes back to back
+func startNextPlayerScene() -> bool:
+	var pc:CharacterPawn = getPawn("pc")
+	if(pc == null || !pc.canBeInterrupted()):
+		return false
+	var pcLocation:String = pc.getLocation()
+	for pawnID in pawns:
+		var pawn:CharacterPawn = pawns[pawnID]
+		if(pawn.getLocation() != pcLocation):
+			continue
+		var interaction:PawnInteractionBase = pawn.getInteraction()
+		if(interaction != null && interaction.startNextPlayerScene()):
+			return true
+	return false
