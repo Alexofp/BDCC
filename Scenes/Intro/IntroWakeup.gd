@@ -14,14 +14,14 @@ func _run():
 
 		saynn("[say=risha]Up, inmate. I won’t ask twice.[/say]")
 
-		saynn("You willingly obey and get off the bed, it wasn’t very comfortable anyways. The guard opens the cell and steps inside.")
+		saynn("You willingly obey and get off the bed. It wasn’t very comfortable anyways. The guard opens the cell and steps inside.")
 
-		saynn("[say=risha]Lazy time is over, inmate, I want you to go to the mineshafts level and do actual work.[/say]")
+		saynn("[say=risha]Lazy time is over, inmate. I want you to go to the mineshafts level and do actual work.[/say]")
 
 		if(GM.pc.getInventory().hasSlotEquipped(InventorySlot.Mouth)):
 			saynn("The guard also takes a note of your head harness.")
 
-			saynn("[say=risha]Ha, it seems like no one has taken it off since yesterday. And so won’t I, that's what you get for being bitey, brat.[/say]")
+			saynn("[say=risha]Ha, it seems like no one has taken it off since yesterday. And so won’t I. That's what you get for being bitey, brat.[/say]")
 
 		addButton("Fine", "Tell her you will do it", "fine")
 		addButton("Fuck off", "Tell her you’re not happy", "fuck_off")
@@ -50,11 +50,11 @@ func _run():
 
 		saynn("The guard is not very surprised, though she keeps her hand on her stun baton in your clear view now.")
 
-		saynn("[say=risha]You want me to put a leash on you and personally drag you off to the mines myself? I can also just put you into stocks and let every inmate have a turn at using you, sex toys are very popular here, you lazy slut.[/say]")
+		saynn("[say=risha]You want me to put a leash on you and personally drag you off to the mines myself? I can also just put you into stocks and let every inmate have a turn at using you. Sex toys are very popular here, you lazy slut.[/say]")
 
-		saynn("You grit your teeth but stay quiet, messing with the guard doesn’t seem like the best idea." + (" And besides, being muzzled doesn't help with that either." if (GM.pc.getInventory().hasSlotEquipped(InventorySlot.Mouth)) else "") ) # same but cleaner(?)
+		saynn("You grit your teeth but stay quiet. Messing with the guard doesn’t seem like the best idea." + (" And besides, being muzzled doesn't help with that either." if (GM.pc.getInventory().hasSlotEquipped(InventorySlot.Mouth)) else "") ) # same but cleaner(?)
 
-		saynn("[say=risha]Another fuck up like that near me and I will personally put you into stocks for everyone to fuck, that will show how big of a whore you are. Now go and use the lift to get to the mineshafts.[/say]")
+		saynn("[say=risha]Another fuck up like that near me and I will personally put you into stocks for everyone to fuck. That will show how big of a whore you are. Now go and use the lift to get to the mineshafts.[/say]")
 
 		saynn("The guard exits your cell and continues on her way, leaving you alone with your thoughts.")
 		
@@ -67,7 +67,10 @@ func _react(_action: String, _args):
 		GM.main.setFlag("Game_CompletedPrologue", true)
 		runScene("WorldScene")
 		endScene()
-		
+
+	if(_action == "fine"):
+		GM.pc.addPain(1) # got spanked :)
+
 	setState(_action)
 
 func _react_scene_end(_tag, _result):

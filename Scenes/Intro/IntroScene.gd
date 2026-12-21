@@ -15,13 +15,13 @@ func _run():
 		playAnimation(StageScene.Solo, "stand")
 		
 		addCharacter("intro_detective")
-		saynn("[b]You follow a tall male figure through a long corridor[/b]. You don’t see any windows, everything is lit up by industrial-looking lights. Your head hurts, you suddenly realize that [b]you forgot where you are[/b] and what you are doing here. You panic, your eyes jump from point to point, gray floor tiles, dark-blue concrete walls, an unknown person’s back, what the heck is going on here. [b]Two guys walk by[/b], you notice their blue uniform and [b]badges that say “IIPF”[/b]. You also notice holsters and belts with equipment, the guy that you’re following has these too. You look down at your hands. No, you’re not cuffed.")
+		saynn("[b]You follow a tall male figure through a long corridor.[/b] You don’t see any windows. Everything is lit up by industrial-looking lights. Your head hurts. You suddenly realize that [b]you forgot where you are[/b] and what you are doing here. You panic, eyes jumping from point to point: gray floor tiles, dark-blue concrete walls, an unknown person’s back. What the heck is going on here? [b]Two guys walk by.[/b] You notice their blue uniform and [b]badges that say “IIPF”.[/b] You also notice holsters and belts with equipment. The guy that you’re following has these too. You look down at your hands. No, you’re not cuffed.")
 
-		saynn("The person that is escorting you [b]stops near one of the doors[/b], unlocks it and [b]invites you in[/b].")
+		saynn("The person who is escorting you [b]stops near one of the doors,[/b] unlocks it and [b]invites you in.[/b]")
 
 		saynn("[say=intro_detective]Come in and take a seat.[/say]")
 
-		saynn("You look at him, the [b]guy has clear canine features[/b] and a wolf mane, behind him is a fluffy tail. [b]You decide to step inside[/b]. It’s a well-lit small room with just a table, two metal chairs and a security camera in the corner. Panic is still there, the guy pushes you in slightly and locks the door behind him before sitting down on one of the chairs himself and watching you.")
+		saynn("You look at him. The [b]guy has clear canine features[/b] and a wolf mane. Behind him is a fluffy tail. [b]You decide to step inside.[/b] It’s a well-lit small room with just a table, two metal chairs and a security camera in the corner. You are still panicking. The guy pushes you in slightly and locks the door behind him before sitting down on one of the chairs himself and watching you.")
 
 		addButton("Take a seat", "Well, what else is there to do", "take_a_sit")
 
@@ -32,15 +32,15 @@ func _run():
 		
 		saynn("You sit on the second chair, the one that is further from the only exit. You take a better look at the guy. He is clearly a wolf, quite tall, in his forties, gray fur, black pants and a white t-shirt.")
 
-		saynn("[say=intro_detective]Name is Jake, IIPF, threat assessment division. If you want some water let me know, I can bring a bottle for you.[/say]")
+		saynn("[say=intro_detective]Name is Jake, IIPF, threat assessment division. If you want some water, let me know. I can bring a bottle for you.[/say]")
 
-		saynn("[b]Your head is still fuzzy[/b], you could clearly use some water but you shake your head and refuse. The wolf’s voice seems quite calm, his eyes do follow your motions but he is mostly relaxed in the chair.")
+		saynn("[b]Your head is still fuzzy[/b]. You could clearly use some water, but you shake your head and refuse. The wolf’s voice seems quite calm. His eyes follow your motions, but he is mostly relaxed in the chair.")
 
-		saynn("[say=intro_detective]No? Got it, just wanna make sure you have everything. I will ask you some questions if that’s okay. You’re not under arrest and are free to leave at any point. But I would really appreciate your cooperation, we need information.[/say]")
+		saynn("[say=intro_detective]No? Got it. Just wanna make sure you have everything. I will ask you some questions if that’s okay. You’re not under arrest and are free to leave at any point. But I would really appreciate your cooperation. We need information.[/say]")
 
-		saynn("Jake grabs a tablet-looking device from his belt and starts interacting with the holo-screen, sending a few bright particles flying with each swipe that he does. You interlock your fingers, unsure how to react.")
+		saynn("Jake grabs a tablet-looking device from his belt and starts interacting with the holo-screen, sending a few bright particles flying with each swipe. You interlock your fingers, unsure how to react.")
 
-		saynn("[say=intro_detective]Strange, we couldn’t find your DNA-print in the database. Tell me your name. I will also need your sex, race and a few more things, shouldn’t take too long.[/say]")
+		saynn("[say=intro_detective]Strange, we couldn’t find your DNA-print in the database. Tell me your name. I will also need your sex, race and a few more things. Shouldn’t take too long.[/say]")
 
 		addButton("Continue", "Enter your name", "askforname")
 
@@ -56,13 +56,13 @@ func _run():
 
 	if(state == "donecreating"):
 		playAnimation(StageScene.Solo, "sit")
-		saynn("Jake nods and puts the tablet away for now, he leans forward on the chair and directs his eyes at you.")
+		saynn("Jake nods and puts the tablet away for now. He leans forward on the chair and directs his eyes at you.")
 
 		saynn("[say=intro_detective]Alright, {pc.name}. How are you feeling?[/say]")
 
 		saynn("[say=pc]I have so many questions. Why am I here?[/say]")
 
-		saynn("[say=intro_detective]Don’t worry, it’s just a side effect of the procedure, the memories will soon start returning to you.[/say]")
+		saynn("[say=intro_detective]Don’t worry, it’s just a side effect of the procedure. The memories will soon start returning to you.[/say]")
 
 		saynn("[say=pc]What procedure?[/say]")
 
@@ -72,27 +72,27 @@ func _run():
 
 		saynn("[say=pc]That doesn’t sound very ethical.[/say]")
 
-		saynn("[say=intro_detective]It’s entirely automated. Going through each person's memory by hand would take years. An AI does it instead, it’s a completely self-contained process, nothing leaks out but the answer.[/say]")
+		saynn("[say=intro_detective]It’s entirely automated. Going through each person's memory by hand would take years. An AI does it instead. It’s a completely self-contained process. Nothing leaks out but the answer.[/say]")
 
 		saynn("You raise a brow at his words.")
 
 		saynn("[say=pc]So what does that mean?[/say]")
 
-		saynn("The guy shifts even closer to you, the room starts to feel even smaller than it was, you’re cornered. Jake’s tone shifts to a more intimidating one.")
+		saynn("The guy shifts even closer to you. The room starts to feel even smaller than it was. You’re cornered. Jake’s tone shifts to a more intimidating one.")
 
 		saynn("[say=intro_detective]That’s what I was gonna ask you. You failed the procedure. Recently, you committed a crime, {pc.name}.[/say]")
 
-		saynn("[b]You’re being confronted[/b]")
+		saynn("[b]You’re being confronted.[/b]")
 
 		addButton("I didn’t do it!", "There is no way", "didntdoit")
 		addButton("Lawyer up", "You’re not gonna tell him shit", "wantlawyer")
 		
 	if(state == "didntdoit"):
-		saynn("[say=pc]There is no way, I didn’t do anything, your machine failed, not me.[/say]")
+		saynn("[say=pc]There is no way. I didn’t do anything! Your machine failed, not me.[/say]")
 
 		saynn("Your hands shake, the panic returns.")
 
-		saynn("[say=intro_detective]You don’t get it, we’re long past that. My job here is to figure out what you did and why you did it. And even if you don’t tell me anything, the fact alone that the mindtest has marked you is enough to put you in jail for a long time, to isolate you. I’m just here to help you explain everything. So you don’t look like a monster in the eyes of others. It might not look like that but I’m your only friend at the current moment.[/say]")
+		saynn("[say=intro_detective]You don’t get it, we’re long past that. My job here is to figure out what you did and why you did it. And even if you don’t tell me anything, the fact alone that the mindtest has marked you is enough to put you in jail for a long time. To isolate you. I’m just here to help you explain everything. So you don’t look like a monster in the eyes of others. It might not look like that, but I’m your only friend at the current moment.[/say]")
 
 		saynn("You put your hands on the table and stare at a wall. Your mind is racing. If what he says is true then you are very screwed either way.")
 
@@ -100,7 +100,7 @@ func _run():
 
 		saynn("The wolf sighs.")
 
-		saynn("[say=intro_detective]We've been doing this for hundreds of years. I've been in the police force for 20 years. Minds are predictable, there are no secrets left anymore.[/say]")
+		saynn("[say=intro_detective]We've been doing this for hundreds of years. I've been in the police force for 20 years. Minds are predictable. There are no secrets left anymore.[/say]")
 
 		saynn("Jake is focused on you, arms crossed. The silence is so loud.")
 
@@ -126,17 +126,17 @@ func _run():
 		addButton("Stay silent", "Fuck that guy", "staysilent")
 		
 	if(state == "staysilent"):
-		saynn("Now you feel angry. You grit your teeth and keep your mouth shut, arms crossed. Jake sees that and tilts his head down before exhaling audibly, seems like he is about to give up.")
+		saynn("Now you feel angry. You grit your teeth and keep your mouth shut, arms crossed. Jake sees that and tilts his head down before exhaling audibly. Seems like he is about to give up.")
 
 		saynn("[say=intro_detective]’Fraid you leave me no choice.[/say]")
 
 		saynn("Jake stands up, moves the chair back and [b]grabs something off of his belt[/b]. It looks like some kind of [b]drug injector[/b]. Then he arms it and [b]begins closing distance[/b].")
 
-		saynn("[say=pc]Hey! What is that.[/say]")
+		saynn("[say=pc]Hey! What is that?[/say]")
 
-		saynn("He doesn’t stop, he tries to swiftly inject it into your neck but you shove him away. And then again. He shows his fangs and growls at you before lunging forward and grabbing your arms. He is strong, you can only push him away so long before he overpowers you. [b]You feel a prick[/b]. Ow. What a fucker. Jake puts the used thing away and leaves you alone, taking a seat again. You’re still angry but.. [b]your head starts to feel.. light..[/b]")
+		saynn("He doesn’t stop. He tries to swiftly inject it into your neck but you shove him away. And then again. He shows his fangs and growls at you before lunging forward and grabbing your arms. He is strong. You can only push him away so long before he overpowers you. [b]You feel a prick[/b]. Ow. What a fucker. Jake puts the used thing away and leaves you alone, taking a seat again. You’re still angry but.. [b]your head starts to feel.. light..[/b]")
 
-		saynn("[say=intro_detective]It’s called truth serum. You made me do it, {pc.name}[/say]")
+		saynn("[say=intro_detective]It’s called truth serum. You made me do it, {pc.name}.[/say]")
 
 		saynn("[say=pc]Is t-that how police upholds j-justice now.. with drugs..[/say]")
 
@@ -153,12 +153,12 @@ func _run():
 
 		saynn("Wolf nods.")
 
-		saynn("[say=intro_detective]I’m listening. Can go as slow as you want, you’re in a safe environment.[/say]")
+		saynn("[say=intro_detective]I’m listening. Can go as slow as you want. You’re in a safe environment.[/say]")
 		
 		addButton("Innocent", "Tell him that you got set up. (You will start as a general block inmate)", "crime_innocent")
-		addButton("Thief", "You stole a large sum of money (You will start as a general block inmate)", "crime_theft")
-		addButton("Murderer", "You killed someone as a revenge (You start as a high security inmate)", "crime_murder")
-		addButton("Prostitute", "You did some naughty stuff for money (You will start as a sexual deviant inmate)", "crime_prostitution")
+		addButton("Thief", "You stole a large sum of money. (You will start as a general block inmate)", "crime_theft")
+		addButton("Murderer", "You killed someone as a revenge. (You start as a high security inmate)", "crime_murder")
+		addButton("Prostitute", "You did some naughty stuff for money. (You will start as a sexual deviant inmate)", "crime_prostitution")
 		
 	if(state == "crime_innocent"):
 		saynn("[say=pc]I am innocent. I truly am. It was a setup. Someone really wanted to get rid of me.[/say]")
@@ -179,7 +179,7 @@ func _run():
 
 		saynn("[say=intro_detective]I understand you, I really do. I will be back in a few minutes. I will have to cuff you, safety precautions.[/say]")
 
-		saynn("You offer him your hands, showing no resistance and he restraints you before leaving the room, leaving you alone with your thoughts.")
+		saynn("You offer him your hands, showing no resistance and he restrains you before leaving the room, leaving you alone with your thoughts.")
 
 	if(state == "crime_theft"):
 		saynn("You exhale all the air.")
@@ -188,15 +188,15 @@ func _run():
 
 		saynn("[say=intro_detective]People go to work when they need money.[/say]")
 
-		saynn("[say=pc]I needed it quick, okay? Not everyone is privileged, not everyone has rich parents or was born in a good place on a wealthy planet. You have no right to judge me. I saw the only opportunity and I took it. Yes, I stole the money, I did it. I’m a thief, criminal, thug, whatever you wanna call me. Try wearing my shoes first. I didn’t kill anyone or ruin anyone’s life.[/say]")
+		saynn("[say=pc]I needed it quick, okay? Not everyone is privileged. Not everyone has rich parents or was born in a good place on a wealthy planet. You have no right to judge me. I saw the only opportunity and I took it. Yes, I stole the money, I did it. I’m a thief, criminal, thug, whatever you wanna call me. Try wearing my shoes first. I didn’t kill anyone or ruin anyone’s life.[/say]")
 
-		saynn("The wolf carefully listens to you, his posture is relaxed, his hand rubs his chin.")
+		saynn("The wolf carefully listens to you, his posture relaxed. His hand rubs his chin.")
 
-		saynn("[say=intro_detective]Mhm. I trust you, I really do. I don’t agree with you but I trust you. Yes, you didn’t ruin someone’s life, you just made it worse, you stole their money, made them feel worse and right now the government has to spend money on you as well. In the end you made this world slightly worse, you’re a net negative. Objectively speaking you are a criminal and you knew exactly what you were doing. You really wanted money you didn’t earn so you’re trying to justify this crime in your head.[/say]")
+		saynn("[say=intro_detective]Mhm. I trust you, I really do. I don’t agree with you but I trust you. Yes, you didn’t ruin someone’s life, you just made it worse. You stole their money, made them feel worse. And now the government has to spend money on you as well. In the end you made this world slightly worse. You’re a net negative. Objectively speaking you are a criminal and you knew exactly what you were doing. You really wanted money you didn’t earn so you’re trying to justify this crime in your head.[/say]")
 
 		saynn("Jake stands up and grabs something from his belt, metal handcuffs.")
 
-		saynn("[say=intro_detective]I will have to cuff you, sit still.[/say]")
+		saynn("[say=intro_detective]I will have to cuff you. Sit still.[/say]")
 
 		saynn("The wolf grabs your hands and cuffs them together. Then he walks towards the exit.")
 
@@ -207,17 +207,17 @@ func _run():
 
 		saynn("[say=intro_detective]You really think so?[/say]")
 
-		saynn("Your eyes glow with hatred, you wanna stand up and punch something but the wolf makes you sit again.")
+		saynn("Your eyes glow with hatred. You wanna stand up and punch something but the wolf makes you sit again.")
 
 		saynn("[say=pc]I made the world better, okay? I shouldn’t even be here, I’m not a danger to anyone, I got my revenge.[/say]")
 
-		saynn("[say=intro_detective]Violence only causes more violence. What will you do if someone tries to get revenge for the person you murdered? Have a nice chit-chat? Hating someone doesn’t give you the right to end their life, we’re not animals.[/say]")
+		saynn("[say=intro_detective]Violence only causes more violence. What will you do if someone tries to get revenge for the person you murdered? Have a nice chit-chat? Hating someone doesn’t give you the right to end their life. We’re not animals.[/say]")
 
 		saynn("[say=pc]Whatever you say, I don’t like you.[/say]")
 
 		saynn("Jake stands up and grabs something from his belt, metal handcuffs.")
 
-		saynn("[say=intro_detective]I will have to cuff you, sit still.[/say]")
+		saynn("[say=intro_detective]I will have to cuff you. Sit still.[/say]")
 
 		saynn("The wolf grabs your hands and cuffs them together. Then he walks towards the exit.")
 
@@ -228,9 +228,9 @@ func _run():
 
 		saynn("[say=intro_detective]Do you have a license?[/say]")
 
-		saynn("[say=pc]License? No? Why would I need a license to whore myself out.[/say]")
+		saynn("[say=pc]License? No. Why would I need a license to whore myself out?[/say]")
 
-		saynn("[say=intro_detective]Sexual services aren’t really that different from any other types of services, the intergalactic law allows it as long as you have a license. If you can do it for free why shouldn’t you be able to get paid for it. The license proves that you don’t have any STDs or other diseases. You pay taxes and in exchange you get the same benefits as any other worker.[/say]")
+		saynn("[say=intro_detective]Sexual services aren’t really that different from any other types of services. The intergalactic law allows it as long as you have a license. After all, if you can do it for free why shouldn’t you be able to get paid for it? The license proves that you don’t have any STDs or other diseases. You pay taxes and in exchange you get the same benefits as any other worker.[/say]")
 
 		saynn("[say=pc]Well, I don’t have it. My planet doesn’t follow the intergalactic law.[/say]")
 
@@ -240,7 +240,7 @@ func _run():
 
 		saynn("Jake stands up and grabs something from his belt, metal handcuffs.")
 
-		saynn("[say=intro_detective]I will have to cuff you, safety precautions.[/say]")
+		saynn("[say=intro_detective]I will have to cuff you. Safety precautions.[/say]")
 
 		saynn("The wolf grabs your hands and cuffs them together. Then he walks towards the exit.")
 
@@ -251,7 +251,7 @@ func _run():
 		
 	if(state == "saidwhy"):
 		playAnimation(StageScene.Solo, "sit")
-		saynn("With nothing better to do, you sit still and think about what happened. You begin to remember everything. You hold onto your face. Minutes pass, it feels like forever. The guy lied to you, you’re there for at least an hour already.")
+		saynn("With nothing better to do, you sit still and think about what happened. You begin to remember everything. You hold onto your face. Minutes pass. It feels like forever. The guy lied to you. You’re there for at least an hour already.")
 		
 		addButton("Wait more", "What else is there to do", "waitmore")
 	
@@ -265,10 +265,10 @@ func _run():
 		elif(getFlag("Player_Crime_Type") == Flag.Crime_Type.Prostitution):
 			saynn("[say=intro_detective]Even though paid erotic or sexual services are allowed, by not properly disclosing that you committed tax fraud and put the lives of others in danger.[/say]")
 		else:
-			saynn("[say=intro_detective]Your crimes were committed with malicious intent, your testimony showed you as a very tainted person.[/say]")
+			saynn("[say=intro_detective]Your crimes were committed with malicious intent. Your testimony showed you as a very tainted person.[/say]")
 
 
-		saynn("[say=pc]Huh, what do you mean? Shouldn’t there be a trial? You’re not a judge, hey, HEY![/say]")
+		saynn("[say=pc]Huh, what do you mean? Shouldn’t there be a trial? You’re not a judge! Hey, HEY![/say]")
 
 		saynn("The officer stops reading and guides his attention towards you.")
 
@@ -280,9 +280,9 @@ func _run():
 
 		saynn("He gestures to the two officers.")
 
-		saynn("[say=intro_detective]Put {pc.him} in a holding cell, transit shuttle is gonna arrive soon.[/say]")
+		saynn("[say=intro_detective]Put {pc.him} in a holding cell. Transit shuttle is gonna arrive soon.[/say]")
 
-		saynn("Shocked, you struggle to say anything comprehensible, the officers quickly do their task and drag you out of the room.")
+		saynn("Shocked, you struggle to say anything comprehensible. The officers quickly do their task and drag you out of the room.")
 		
 		addButton("Cell", "What is even happening", "gocell")
 		
@@ -291,9 +291,9 @@ func _run():
 		aimCamera("intro_ship")
 		setLocationName("Transport shuttle")
 		
-		saynn("The next moment you know, you are in a small transport shuttle, in its cargo compartment. It looks like it could fit about 10 prisoners but right now there is only one officer that's guarding you and a pilot behind a metal wall. You can see space through all the transparent windows with all its distant stars and also asteroids, it seems the shuttle is flying through an asteroid belt. Its small size allows it to avoid everything. The guard smirks watching you.")
+		saynn("The next moment you know, you are in a small transport shuttle, in its cargo compartment. It looks like it could fit about 10 prisoners, but right now there is only one officer that's guarding you and a pilot behind a metal wall. You can see space with all its distant stars and asteroids through all the transparent windows. It seems the shuttle is flying through an asteroid belt. Its small size allows it to avoid everything. The guard smirks watching you.")
 
-		saynn("[sayMale]See that? No chance of escaping. Unless you know how to breathe in the void. Hah[/sayMale]")
+		saynn("[sayMale]See that? No chance of escaping. Unless you know how to breathe in the void. Hah![/sayMale]")
 
 		saynn("You don’t say anything.")
 
@@ -307,13 +307,13 @@ func _run():
 
 		saynn("[sayMale]That’s where you will spend the rest of your life.[/sayMale]")
 
-		saynn("You try to distance yourself from it all and just relax in your metal seat. The shuttle slowly approaches the hangar, its outside entrance has some kind of energy field that allows the shuttles to pass but keep all the air inside. The engines switch to a vertical thrust as the station’s gravity generator begins to affect the shuttle more. Soft touchdown. Maybe you will like it here, who knows.")
+		saynn("You try to distance yourself from it all and just relax in your metal seat. The shuttle slowly approaches the hangar. Its outside entrance has some kind of energy field that allows the shuttles to pass but keeps all the air inside. The engines switch to a vertical thrust as the station’s gravity generator begins to affect the shuttle more. Soft touchdown. Maybe you will like it here. Who knows?")
 
-		saynn("[sayMale]We’re here. Now get the fuck out, they are waiting for you. Oh. And give the cuffs back[/sayMale]")
+		saynn("[sayMale]We’re here. Now get the fuck out. They are waiting for you. Oh. And give the cuffs back.[/sayMale]")
 
 		saynn("He stops you to quickly uncuff your hands before shoving you out.")
 
-		saynn("[sayMale]Don’t worry cupcake, they will give you better ones[/sayMale]")
+		saynn("[sayMale]Don’t worry cupcake, they will give you better ones.[/sayMale]")
 		
 		addButton("Look around", "Take a good look around", "endthisscene")
 
