@@ -48,6 +48,7 @@ func _run():
 				absent = true
 
 			if(!absent):
+				addCharacter(charID)
 				if(npcSlavery.isMindBroken()):
 					pass
 				elif(npcSlavery.isResistingSuperActively()):
