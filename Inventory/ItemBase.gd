@@ -842,4 +842,9 @@ func canFeedToNPC(_char) -> bool:
 func doFeedToNpc(_char) -> Dictionary:
 	if(!_char):
 		return {}
-	return useInSex(_char)
+	var result = useInSex(_char)
+	# Some drug effects only apply buffs and intentionally return no narration.
+	# Feeding them still succeeds; callers expect a Dictionary from this method.
+	if(result is Dictionary):
+		return result
+	return {}
