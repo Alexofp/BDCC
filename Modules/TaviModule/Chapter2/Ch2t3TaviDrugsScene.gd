@@ -275,7 +275,7 @@ func _run():
 		playAnimation(StageScene.Solo, "stand")
 		removeCharacter("tavi")
 		
-		saynn("(( Do you like futas? ))")
+		saynn("(( Do you dream of big cocks? ))")
 
 		addButton("Yes", "You like dickgirls", "yes_futas")
 		addButton("No", "You prefer girls without extras", "no_futas")
