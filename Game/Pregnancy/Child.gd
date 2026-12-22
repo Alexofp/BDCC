@@ -23,7 +23,7 @@ func setBornFromMonozygoticStatus(monozygotic):
 	bornFromMonozygotic = EGG_MONOZYGOTIC_LEVEL[monozygotic]
 	
 func generateName():
-	if(gender == NpcGender.Male || gender == NpcGender.Peachboy):
+	if(gender in [NpcGender.Male, NpcGender.Andromorph, NpcGender.Maleherm]):
 		name = RNG.randomMaleName()
 	else:
 		name = RNG.randomFemaleName()
@@ -123,7 +123,7 @@ func loadData(data):
 	if(name == ""):
 		generateName()
 	bornFromMonozygotic = SAVE.loadVar(data, "bornFromMonozygotic", "")
-	gender = SAVE.loadVar(data, "gender", NpcGender.Male)
+	gender = NpcGender.fixOldGender(SAVE.loadVar(data, "gender", NpcGender.Male))
 	species = SAVE.loadVar(data, "species", ["feline"])
 	birthDay = SAVE.loadVar(data, "birthDay", 0)
 	motherID = SAVE.loadVar(data, "motherID", "pc")

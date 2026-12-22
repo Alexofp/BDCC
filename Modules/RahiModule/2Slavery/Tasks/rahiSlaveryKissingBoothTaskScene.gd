@@ -339,7 +339,7 @@ func _react(_action: String, _args):
 
 	if(_action == "hard_someone"):
 		processTime(20*60)
-		npc_id = InmateGenerator.new().generate({NpcGen.Gender: RNG.pick([NpcGender.Male, NpcGender.Male, NpcGender.Male, NpcGender.Female, NpcGender.Female, NpcGender.Female, NpcGender.Shemale, NpcGender.Herm]), NpcGen.Temporary: true, NpcGen.NoChastity: true}).getID()
+		npc_id = InmateGenerator.new().generate({NpcGen.Gender: RNG.pick([NpcGender.Male, NpcGender.Male, NpcGender.Male, NpcGender.Female, NpcGender.Female, NpcGender.Female, NpcGender.Gynomorph, NpcGender.Herm, NpcGender.Maleherm]), NpcGen.Temporary: true, NpcGen.NoChastity: true}).getID()
 		addCharacter(npc_id)
 		if(success):
 			if(getCharacter(npc_id).hasPenis()):

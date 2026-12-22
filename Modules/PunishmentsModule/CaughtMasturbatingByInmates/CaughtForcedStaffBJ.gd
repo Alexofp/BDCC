@@ -97,17 +97,17 @@ func _run():
 
 		saynn("Thinking that you’re done, you try to get up but another guard stops you, pushing his hand into your shoulder, making you hit the floor again. But this guard.. looks quite feminine. It’s a girl. Or is it..")
 
-		saynn("[say=shemaleguard]Hold up, cutie, I’m next.[/say]")
+		saynn("[say=gynomorphguard]Hold up, cutie, I’m next.[/say]")
 
 		saynn("[say=pc]Huh?[/say]")
 
 		saynn("You look at the female guard and watch her remove her crotch armor plate just to then expose a canine cock too! She giggles seeing your surprised face.")
 
-		saynn("[say=shemaleguard]Never seen a dickgirl, slut?[/say]")
+		saynn("[say=gynomorphguard]Never seen a dickgirl, slut?[/say]")
 
 		saynn("She takes the place of the first guard and shoves her cock into your face, slapping you with it. Cum drips down from your chin as you think about it.")
 
-		saynn("[say=shemaleguard]It’s fine if you don’t want to, stocks are always an option~.[/say]")
+		saynn("[say=gynomorphguard]It’s fine if you don’t want to, stocks are always an option~.[/say]")
 
 		addButton("Suck her off too", "Might as well..", "suck_her_off_too")
 		addButton("Stocks", "Tell her to fuck off", "stocks1")
@@ -122,7 +122,7 @@ func _run():
 	if(state == "suck_her_off_too"):
 		saynn("You quickly swallow the rest of what you had in your mouth before proceeding to stick out your tongue again and licking the fresh knotted cock. This girl is much less patient though, when you try to tease her by just rubbing your cheek against the shaft, she grabs you and guides her member directly towards your mouthhole, the tip spreads open your lips and slides inside. And she doesn’t stop there, she lets her cock gradually sink in deeper and eventually hit the back wall of your mouth. She then angles herself in a way that would make her cock curve and start stretching your used throat even more. She shoves her cock so deep that your lips kiss her knot.")
 
-		saynn("[say=shemaleguard]There we go~.. Look at this cock sucker, {pc.he} {pc.does} it so well.[/say]")
+		saynn("[say=gynomorphguard]There we go~.. Look at this cock sucker, {pc.he} {pc.does} it so well.[/say]")
 
 		saynn("After she pulls her paws away from your head, you pick up where she left, proceeding to suck her knotted cock, sliding your lips across its length. You begin to get used to this, not even noticing all the wet noises that you make while your throat gets violated.")
 
@@ -130,7 +130,7 @@ func _run():
 
 		saynn("The dickgirl moves her hips slightly, helping you to deep throat her cock. The pace gets intense, you can’t help but to start choking and gagging on her dick but that only seems to make her let out moans of pleasure. Her knot visibly inflates, you hit it with your lips each time she thrusts inside.")
 
-		saynn("[say=shemaleguard]C’mon baby, I’m so close~[/say]")
+		saynn("[say=gynomorphguard]C’mon baby, I’m so close~[/say]")
 
 		addButton("Cum", "She is gonna cum!", "cum1")
 
@@ -143,7 +143,7 @@ func _run():
 		elif(GM.pc.hasPenis()):
 			saynn("Your {pc.cock} is hard as a rock, you wish you could stroke yourself at this moment..")
 
-		saynn("[say=shemaleguard]Ah~.. Such a good little fucktoy.[/say]")
+		saynn("[say=gynomorphguard]Ah~.. Such a good little fucktoy.[/say]")
 
 		saynn("When she is done, she pulls her messy cock out and cleans it using your face before hiding her sheath.")
 
@@ -173,9 +173,9 @@ func _react(_action: String, _args):
 		
 	if(_action in ["cum1"]):
 		processTime(60*6)
-		GM.pc.gotThroatFuckedBy("shemaleguard")
-		GM.pc.cummedInMouthBy("shemaleguard")
-		GM.pc.cummedOnBy("shemaleguard")
+		GM.pc.gotThroatFuckedBy("gynomorphguard")
+		GM.pc.cummedInMouthBy("gynomorphguard")
+		GM.pc.cummedOnBy("gynomorphguard")
 		GM.pc.addLust(20)
 		GM.pc.addSkillExperience(Skill.SexSlave, 10, "caught_staff_forcedbj2")
 		

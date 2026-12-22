@@ -1498,6 +1498,10 @@ func loadData(data):
 	autosaveEnabled = loadVar(data, "autosaveEnabled", true)
 	inventoryIconsSize = loadVar(data, "inventoryIconsSize", "small")
 	genderNamesOverrides = loadVar(data, "genderNamesOverrides", {})
+	for gender in [["shemale", NpcGender.Gynomorph], ["peachboy", NpcGender.Andromorph]]:
+		if genderNamesOverrides.has(gender[0]):
+			genderNamesOverrides[gender[1]] = genderNamesOverrides[0]
+			genderNamesOverrides.erase(gender[0])
 	cumEnabled = loadVar(data, "cumEnabled", true)
 	cumDependsOnBallsSize = loadVar(data, "cumDependsOnBallsSize", true)
 	cumIntensityMult = loadVar(data, "cumIntensityMult", 1.0)

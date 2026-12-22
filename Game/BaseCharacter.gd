@@ -3889,13 +3889,13 @@ func calculateNpcGender():
 	var otherHasVag = hasVagina()
 	var otherHasTits = hasNonFlatBreasts()
 	if(otherHasPenis && otherHasVag):
-		resultGender = NpcGender.Herm
+		resultGender = NpcGender.Herm if(otherHasTits) else NpcGender.Maleherm
 	elif(otherHasPenis && otherHasTits):
-		resultGender = NpcGender.Shemale
+		resultGender = NpcGender.Gynomorph
 	elif(otherHasPenis):
 		resultGender = NpcGender.Male
 	elif(otherHasVag && !otherHasTits):
-		resultGender = NpcGender.Peachboy
+		resultGender = NpcGender.Andromorph
 	else:
 		resultGender = NpcGender.Female
 	return resultGender
