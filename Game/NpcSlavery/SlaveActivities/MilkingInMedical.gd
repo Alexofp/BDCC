@@ -53,8 +53,7 @@ func getInteractActions():
 	]
 
 func getCustomInteractAnimInfo():
-	# Different anim here
-	return [StageScene.Duo, "stand", {pc="pc", npc=getCharID()}]
+	return [StageScene.MilkingStallSolo, "start", {pc=getCharID()}]
 
 func saveData():
 	var data = .saveData()
