@@ -293,7 +293,7 @@ static func domReactToSubBodypart(_bodypart, _sexEngine, _domInfo, _subInfo) -> 
 				"Nice "+RNG.pick(["cock", "dick"])+" you have there.",
 				"I like your "+RNG.pick(["cock", "dick"])+".",
 			])
-		elif(likesAverageCock < 0.1):
+		elif(likesAverageCock < -0.1):
 			if(domIsMean || domIsAngry):
 				possible.append_array([
 					"Meh. Your "+RNG.pick(["dick", "cock"])+" is so-o average.",
