@@ -13,7 +13,7 @@ func _run():
 		
 		addCharacter("eliza")
 
-		saynn("You hear a subtle machine hum as you get close to the medical section of the intake block. It looks small and cozy, spotting a surgical bed, some chairs, drawers, an instrument table and some other medical equipment. Between all of that you spot a doctor just standing there looking into a tablet. She looks about 1.7 meters tall and is clearly a feline. You notice her pastel yellow fur, eyes the color of a green emerald and cat ears that show pink flesh on the inside. Normal reading glasses, a green top, long skirt, dark stockings, a belt with many pouches and a lab coat is what she is wearing. The lab coat is of a sterile white color with a bright green trim.")
+		saynn("You hear a subtle machine hum as you get close to the medical section of the intake block. It looks small and cozy, sporting a surgical bed, some chairs, drawers, an instrument table and some other medical equipment. Between all of that you spot a doctor just standing there looking into a tablet. She looks about 1.7 meters tall and is clearly feline. You notice her pastel yellow fur, eyes the color of a green emerald and cat ears that show pink flesh on the inside. She's wearing reading glasses, a green top, long skirt, dark stockings, a belt with many pouches and a lab coat. The lab coat is a sterile white color with a bright green trim.")
 
 		saynn("You tug on your tight collar, unsure what to do.")
 
@@ -25,21 +25,21 @@ func _run():
 		setLocationName("Medical area")
 		playAnimation(StageScene.Duo, "defeat", {npc="eliza"})
 		
-		saynn("You decide not to announce your presence and instead begin to slowly creep up to the lady, who seems to be too busy with reading something off of her tablet. You keep watching her as you make your steps as light as possible. You notice her feline ears twitching ever so slightly. As you approach the instrument table, you notice a variety of tools: syringes, clamps, retractors but most importantly, a few scalpels. Your hand hovers over one as you try to grab it. But as soon as you do, you hear a voice.")
+		saynn("You decide not to announce your presence and instead begin to slowly creep up to the lady, who seems to be busy reading something off of her tablet. You keep watching her as you make your steps as light as possible. You notice her feline ears twitching ever so slightly. As you approach the instrument table, you notice a variety of tools: syringes, clamps, retractors but most importantly, a few scalpels. Your hand hovers over one as you try to grab it. But as soon as you do, you hear a voice.")
 
 		saynn("[say=eliza]You will regret it, inmate. Put it down.[/say]")
 
-		saynn("You turn your head and notice the doctor pointing some kind of remote at you, her eyes strict. You decide to hold onto the weapon for now, unsure how much of a threat a single doctor is.")
+		saynn("You turn your head and notice the doctor pointing some kind of remote at you, her expression calm but strict. You decide to hold onto the weapon for now, unsure how much of a threat a single doctor is.")
 
 		saynn("[say=pc]Or else?[/say]")
 
 		saynn("[say=eliza]Or else I will do this.[/say]")
 
-		saynn("She clicks some red button on her remote, which causes your collar to beep and then send a powerful shock through your body a second later. It was enough for you to drop everything and drop to your knees. The collar doesn’t stop while the doctor holds the button.")
+		saynn("She clicks a red button on her remote, which causes your collar to beep. A second later, a powerful shock courses through your body. It was enough for you to drop everything and fall to your knees. The collar doesn’t stop while the doctor holds the button.")
 
-		saynn("[say=pc]I get it, enough![/say]")
+		saynn("[say=pc]I get it! Enough![/say]")
 
-		saynn("She holds it for a few seconds longer before finally letting go but still pointing the remote at your neck")
+		saynn("She holds it for a few seconds longer before finally letting go but still pointing the remote at your neck.")
 
 		saynn("[say=eliza]That was the weakest setting. Apologize.[/say]")
 
@@ -92,9 +92,9 @@ func _run():
 	if(state == "sit"):
 		playAnimation(StageScene.Duo, "sit", {npc="eliza"})
 		
-		saynn("You sit on the side of a bed, it’s not the most comfy one but what can you do.")
+		saynn("You sit on the side of a bed. It’s not the most comfy one but what can you do.")
 
-		saynn("[say=eliza]You can call me doctor Quinn, inmate. Since this is your first time here I will need to do some procedures. Nothing too painful but still.[/say]")
+		saynn("[say=eliza]You can call me Doctor Quinn, inmate. Since this is your first time here I will need to do some procedures. Nothing too painful but still.[/say]")
 
 		saynn("[say=pc]Well, okay.[/say]")
 
@@ -113,7 +113,7 @@ func _run():
 			saynn("[say=eliza]Sewing you or any other inmate back together is my problem.[/say]")
 
 		# (if orange)
-		if(GM.pc.getInmateType() == InmateType.General):
+		elif(GM.pc.getInmateType() == InmateType.General):
 			saynn("[say=eliza]Listen. If you want to get out of here as fast as possible, the lilac block is your best bet. Even if you don’t get paroled, you will at least get access to a better cell and comfortable furniture.[/say]")
 
 			saynn("[say=pc]As a reward for letting others fuck me?[/say]")
@@ -121,8 +121,8 @@ func _run():
 			saynn("[say=eliza]You know, some like it. Just avoid the reds, most of them are psychopaths.[/say]")
 
 		# (if pink)
-		if(GM.pc.getInmateType() == InmateType.SexDeviant):
-			saynn("[say=eliza]You’re lucky to be a lilac, inmate. Spacious cell, comfy furniture, all of that. Though the catch is that others will see a sextoy in you so be careful. Maybe you will like it, I don’t know. And avoid the reds, they’re all psychopaths.[/say]")
+		elif(GM.pc.getInmateType() == InmateType.SexDeviant):
+			saynn("[say=eliza]You’re lucky to be a lilac, inmate. Spacious cell, comfy furniture, all of that. Though the catch is that others will see a sextoy in you so be careful. Maybe you will like it, I don’t know. And avoid the reds. They’re all psychopaths.[/say]")
 			
 		if(GM.pc.hasPerk(Perk.StartMaleChastity) && GM.pc.hasPenis()):
 			saynn("You watch the doctor put all her things away. But then you notice that she is just standing and silently staring at you. At you and your crotch.")
@@ -142,7 +142,7 @@ func _run():
 
 			saynn("[say=eliza]I will escort you to the cellblock now.[/say]")
 
-			saynn("[say=pc]And why do you need that chain.[/say]")
+			saynn("[say=pc]And why do you need that chain..[/say]")
 
 			saynn("She taps on a handy hook on your collar.")
 
@@ -167,7 +167,7 @@ func _run():
 
 		saynn("[say=eliza]You know, I can always use another test subject for my drug experiments. Willing or unwilling, I don’t really care.[/say]")
 
-		saynn("You don’t resist her clipping the leash to your collar, just weakly growling at her. She tugs you off the bed and pulls you out of this room. You try to fight the leash at first but you feel it choking you as the doctor tugs harder and harder. So you have no other option but to obey it.")
+		saynn("You don’t resist her clipping the leash to your collar, just weakly growling at her. She tugs you off the bed and pulls you out of this room. You try to fight the leash at first but you feel it choking you as the doctor tugs harder and harder. You have no other option but to obey it.")
 
 		saynn("[say=pc]Easy, I’m going.[/say]")
 
@@ -183,15 +183,15 @@ func _run():
 		
 		saynn("[say=pc]Fine.[/say]")
 
-		saynn("You raise your chin and present the collar to the doctor, she doesn’t take much time to clip the leash to it.")
+		saynn("You raise your chin and present the collar to the doctor. She doesn’t take much time to clip the leash to it.")
 
-		saynn("[say=eliza]You’re not a dog, it's just a safety measure.[/say]")
+		saynn("[say=eliza]You’re not a dog. It's just a safety measure.[/say]")
 
-		saynn("She smiles again and gently tugs on the leash. You obey and get off the bed. Slight blush on your cheeks exposes your embarrassment.")
+		saynn("She smiles again and gently tugs on the leash. You obey and get off the bed. A slight blush on your cheeks exposes your embarrassment.")
 
 		saynn("[say=pc]Sure, it’s for safety.[/say]")
 
-		saynn("Doctor chuckles and escorts you out of the room and to some kind of lift. She makes sure you are following so the leash doesn’t choke you out. She uses her badge to call it.")
+		saynn("The doctor chuckles and escorts you out of the room and to some kind of lift. She makes sure you are following so the leash doesn’t choke you out. She uses her badge to call it.")
 
 		addButton("Lift", "Enter the lift", "lift")
 
@@ -199,17 +199,17 @@ func _run():
 		aimCamera("intro_elevator")
 		setLocationName("Lift")
 		
-		saynn("You step into the spacious lift. It’s control panel shows that this prison has quite a few levels to it but their names are shortened to two letters so it's hard to figure out what is what.")
+		saynn("You step into the spacious lift. Its control panel shows that this prison has quite a few levels to it, but their names are shortened to two letters so it's hard to figure out what is what.")
 
 		say("Levels:\n")
 		say("CO\n") # Captain's office
 		say("HG\n") # Hangar
 		say("CB\n") # CellBlock
 		say("MN\n") # Mineshafts
-		say("MB\n") # Medical bay
+		say("MB\n\n") # Medical bay
 		#say("EN\n\n") # Engineering
 
-		saynn("Doctor Quinn presses the third button and the lift begins to descend, screeching a bit in the progress. You take a look around, there don’t seem to be anything interesting, not even cameras. Your collar is constantly reminding you that you’re on a tight leash.")
+		saynn("Doctor Quinn presses the third button and the lift begins to descend, screeching a bit in the process. You take a look around. There doesn’t seem to be anything interesting. Not even cameras. Your collar is constantly reminding you that you’re on a tight leash.")
 		addButton("Wait", "Wait until the lift arrives", "liftarrives")
 		
 	if(state == "liftarrives"):
@@ -220,9 +220,9 @@ func _run():
 		
 		saynn("It takes a minute but the lift finally arrives. When the doors open, the first thing you see is a checkpoint with a few guards standing around.")
 
-		saynn("[say=eliza]That inmate is with me.[/say]")
+		saynn("[say=eliza]The inmate is with me.[/say]")
 
-		saynn("One of them nods and lets you two pass freely. When you exit the checkpoint, you are presented to a huge open room, about 20x20 meters. The walls seem to be made out of dark concrete but there are massive metal pillars here and there which make the design not as dull. The middle is taken mostly by a huge raised platform with stairs connecting it to the lower level.")
+		saynn("One of them nods and lets you two pass freely. When you exit the checkpoint, you are presented to a huge open room, about 20x20 meters. The walls seem to be made out of dark concrete but there are massive metal pillars here and there which make the design not as dull. The middle is taken up mostly by a huge raised platform with stairs connecting it to the lower level.")
 
 		saynn("[say=eliza]This is the main hall.[/say]")
 		
@@ -233,9 +233,9 @@ func _run():
 		setLocationName("Main hall")
 		addCharacter("tavi")
 		
-		saynn("You spot a few inmates around. All sorts of inmates of different species. Some wear orange uniforms, others wear red or pink. Obviously they weren’t told that you’re arriving but you do begin to catch their stares. Almost every inmate is now watching you being led around on a leash, you can hear some voices talking about you but it’s all incomprehensible to you.")
+		saynn("You spot a few inmates around. All sorts of inmates of different species. Some wear orange uniforms, others wear red or pink. Obviously they weren’t told that you’re arriving but you do begin to catch their stares. Almost every inmate is now watching you being led around on a leash. You can hear some voices talking about you but it’s all incomprehensible.")
 
-		saynn("One particular stare steals your attention. One of the reds. It’s clearly a female feline, a very tall one, about 2 meters. Her unusual fur is mostly purple with a toxic-green pattern added to it, cunning eyes are of different colors, green and red. She is standing by herself, away from everyone, arms crossed, eyes are staring at you, the lips form a very subtle smile. As the doctor leads you somewhere, that inmate stays silent, just watching you.")
+		saynn("One particular stare steals your attention. One of the reds. She’s clearly a feline, a very tall one, about 2 meters. Her unusual fur is mostly purple with a toxic-green pattern stippled across it. Her cunning eyes are of different colors, green and red. She is standing by herself, away from everyone, arms crossed. Her eyes are staring at you, and her lips form a very subtle smile. As the doctor leads you away, that inmate stays silent, just watching you.")
 
 		saynn("The doctor leads you to some stairs to the lower floor where all the cells are. She finds the {pc.inmateColor} block and quickly checks her tablet.")
 		
@@ -250,13 +250,13 @@ func _run():
 		
 		saynn("[say=eliza]Here, that’s your cell.[/say]")
 
-		saynn("Doctor points at one of the cells. Each cell is a small room about 2x5 meters of space with some furniture inside: a bed that's built into the wall, a normal stool and a window outside. The door into the cell is always open but there seems to be a staff console nearby that might be able to control it.")
+		saynn("Doctor points at one of the cells. Each cell is a small room about 2x5 meters of space with some furniture inside: a bed that's built into the wall, a normal stool and a window back to the corridor. The door into the cell is always open but there seems to be a staff console nearby that might be able to control it.")
 
 		saynn("[say=pc]So.. what now?[/say]")
 
-		saynn("Doctor removes all the cuffs, unleashes you and puts the chain away before looking at you.")
+		saynn("The doctor removes all the cuffs, unhooks the leash and puts the chain away before looking you over one last time.")
 
-		saynn("[say=eliza]Well, settle down, I need to go get coffee for myself.[/say]")
+		saynn("[say=eliza]Well, settle down. I need to go get coffee for myself.[/say]")
 
 		saynn("She gives you a last glance before leaving you at last, alone, near your new cell.")
 
@@ -267,16 +267,13 @@ func _run():
 		aimCamera(GM.pc.getCellLocation())
 		GM.pc.setLocation(GM.pc.getCellLocation())
 		setLocationName("My new home")
-		playAnimation(StageScene.Solo, "stand")
+		playAnimation(StageScene.Sleeping, "sleep")
 		
 		saynn("You step into your cell and take a look around.")
 
-		saynn("The bed is awfully stiff, a single pillow and a blanket is all you get with it. Walls made out of solid metal with orange accents everywhere. A simple stool to sit on. Suddenly, you begin to feel the effects of an FTL jump, you feel extremely tired. Between sleeping naked and in your inmate clothes you pick the latter and just get into the bed. Yeah, your back won’t like any of this. But you push all the thoughts away and try to get some sleep. Not that much time passes before you slip into the darkness.")
+		saynn("The bed is awfully stiff. A single pillow and a blanket is all you get with it. Walls made out of solid metal with orange accents everywhere. A simple stool to sit on. Suddenly, you begin to feel the effects of an FTL jump. You feel extremely tired. Between sleeping naked and in your inmate clothes you pick the latter and just get into the bed. Yeah, your back won’t like any of this. But you push all the thoughts away and try to get some sleep. Not that much time passes before you slip into the darkness.")
 
 		addButton("Wake up", "", "wake_up")
-
-
-
 
 	if(state == "resist"):
 		saynn("[say=pc]I won’t do anything until you explain what is happening.[/say]")
@@ -290,11 +287,11 @@ func _run():
 		addButton("Shove!", "Your limbs are cuffed so this is the best you can do", "shove!")
 
 	if(state == "shove!"):
-		saynn("You wait for a good moment, gathering all your strength, before bringing your shoulder out and shoving the doctor away. The cat gasps as she staggers back and drops onto her ass, you hear a noise of cloth tearing.")
+		saynn("You wait for a good moment, gathering all your strength, before bringing your shoulder out and shoving the doctor away. The cat gasps as she staggers back and drops onto her ass. You hear the sound of cloth tearing.")
 
 		saynn("[say=eliza]Ugh. My skirt! That’s it.[/say]")
 
-		saynn("The kitty cat doctor is really mad now, she shows off her fangs as she gets up and creeps towards you, holding the shock remote in one of her paws and the syringe in another.")
+		saynn("The kitty cat doctor is really mad now! She shows off her fangs as she gets up and creeps towards you, holding the shock remote in one of her paws and the syringe in another.")
 
 		saynn("You prepare to fight her off again. But.. You seem to be.. getting weaker.. your muscles.. they don’t want to tense up anymore. You look at the syringe that Eliza is holding and realize.. that it’s empty. Oh no. Your expression immediately changes and the doc picks up on it.")
 
@@ -304,7 +301,7 @@ func _run():
 
 		saynn("[say=eliza]Do you need me to explain what will happen to them if I continue?[/say]")
 
-		saynn("You look down at your crotch with a face full of fear. And you can’t even resist much, she easily overpowers your attempts while you have that drug in your bloodstream.")
+		saynn("You look down at your crotch with a face full of fear. And you can’t even resist much. She easily overpowers your attempts while you have that drug in your bloodstream.")
 
 		addButton("Shake head", "Enough torture", "shake_head")
 
