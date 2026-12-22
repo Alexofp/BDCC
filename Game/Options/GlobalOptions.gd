@@ -1498,10 +1498,8 @@ func loadData(data):
 	autosaveEnabled = loadVar(data, "autosaveEnabled", true)
 	inventoryIconsSize = loadVar(data, "inventoryIconsSize", "small")
 	genderNamesOverrides = loadVar(data, "genderNamesOverrides", {})
-	for gender in [["shemale", NpcGender.Gynomorph], ["peachboy", NpcGender.Andromorph]]:
-		if genderNamesOverrides.has(gender[0]):
-			genderNamesOverrides[gender[1]] = genderNamesOverrides[0]
-			genderNamesOverrides.erase(gender[0])
+	for theOldGender in NpcGender.GENDER_FIXES:
+		fixGender(genderNamesOverrides, theOldGender, NpcGender.GENDER_FIXES[theOldGender])
 	cumEnabled = loadVar(data, "cumEnabled", true)
 	cumDependsOnBallsSize = loadVar(data, "cumDependsOnBallsSize", true)
 	cumIntensityMult = loadVar(data, "cumIntensityMult", 1.0)
@@ -1515,6 +1513,11 @@ func loadData(data):
 	fullscreen = loadVar(data, "fullscreen", false)
 	profilerEnabled = loadVar(data, "profilerEnabled", false)
 	androidSaveFolder = loadVar(data, "androidSaveFolder", ANDROID_SAVE_FOLDER_DOCUMENTS if data.has("showModdedLauncher") else ANDROID_SAVE_FOLDER_DOWNLOADS)
+
+func fixGender(_overrides:Dictionary, _old:String, _new:String):
+	if(_overrides.has(_old)):
+		_overrides[_new] = _overrides[_old]
+		_overrides.erase(_old)
 
 func saveToFile():
 	var saveData = saveData()

@@ -127,10 +127,12 @@ static func getDefaultWeight(gender):
 	
 	return 0.0
 
-static func fixOldGender(old):
-	if old=="peachboy":
-		return Andromorph
-	if old=="shemale":
-		return Gynomorph
-	
-	return old
+static func fixOldGender(_old:String) -> String:
+	if(GENDER_FIXES.has(_old)):
+		return GENDER_FIXES[_old]
+	return _old
+
+const GENDER_FIXES:Dictionary = {
+	peachboy = Andromorph,
+	shemale = Gynomorph,
+}

@@ -637,6 +637,8 @@ func loadCharactersData(data):
 		var character = staticCharacters[characterID]
 		if(character.disableSerialization):
 			continue
+		if(!data.has(characterID)):
+			continue # Avoid the useless spam
 		character.loadData(SAVE.loadVar(data, characterID, {}))
 	
 func saveDynamicCharactersData():

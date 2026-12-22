@@ -132,6 +132,11 @@ func shouldSubThreesomesBeEnabled() -> bool:
 func toggleThreesomesSub():
 	subThreesomes = !subThreesomes
 
+func fixGender(_genderWeights:Dictionary, _old:String, _new:String):
+	if(_genderWeights.has(_old)):
+		_genderWeights[_new] = _genderWeights[_old]
+		_genderWeights.erase(_old)
+
 func saveData():
 	var data = {
 		"preferKnownEncounters": preferKnownEncounters,
@@ -147,6 +152,8 @@ func saveData():
 func loadData(data):
 	preferKnownEncounters = SAVE.loadVar(data, "preferKnownEncounters", false)
 	genderWeights = SAVE.loadVar(data, "genderWeights", {})
+	for theOldGender in NpcGender.GENDER_FIXES:
+		fixGender(genderWeights, theOldGender, NpcGender.GENDER_FIXES[theOldGender])
 	disabledGoalsForSubPC = SAVE.loadVar(data, "disabledGoalsForSubPC", [])
 	speciesWeights = SAVE.loadVar(data, "speciesWeights", {})
 	goalWeights = SAVE.loadVar(data, "goalWeights", {})
