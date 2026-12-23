@@ -839,7 +839,7 @@ func doDisplaceAction(_id:String, _action:Array, _context:Dictionary) -> Diction
 func canFeedToNPC(_char) -> bool:
 	return hasTag(ItemTag.SexEngineDrug) && !hasTag(ItemTag.TFItem)
 
-func doFeedToNpc(_char) -> Dictionary:
+func doFeedToNpc(_char):
 	if(!_char):
 		return {}
 	return useInSex(_char)

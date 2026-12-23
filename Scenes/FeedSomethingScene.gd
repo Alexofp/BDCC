@@ -41,11 +41,11 @@ func _react(_action: String, _args):
 	if(_action == "use_item"):
 		var theChar:BaseCharacter = getCharacter(charID)
 		var theItem:ItemBase = _args[0]
-		var theResult:Dictionary = theItem.doFeedToNpc(theChar)
+		var theResult = theItem.doFeedToNpc(theChar)
 		
 		addMessage("You used '"+str(theItem.getVisibleName())+"' on "+theChar.getName()+"!")
 		
-		if(!theResult.get("noConsume", false)):
+		if(theResult == null || !theResult.get("noConsume", false)):
 			theItem.removeXOrDestroy(1)
 		return
 
