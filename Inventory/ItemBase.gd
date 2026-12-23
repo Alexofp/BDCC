@@ -842,4 +842,7 @@ func canFeedToNPC(_char) -> bool:
 func doFeedToNpc(_char) -> Dictionary:
 	if(!_char):
 		return {}
-	return useInSex(_char)
+	var theRes = useInSex(_char)
+	if(theRes is Dictionary):
+		return theRes
+	return {}
