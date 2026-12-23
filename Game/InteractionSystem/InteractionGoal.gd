@@ -21,6 +21,7 @@ const SlaveGiveCredits = "SlaveGiveCredits"
 const NemesisAmbush = "NemesisAmbush"
 const GetHealed = "GetHealed"
 const NpcOwnerApproach = "NpcOwnerApproach"
+const SlaveMeetDom = "SlaveMeetDom"
 
 static func getAll():
 	return [Wander, Eat, Hangout, WorkMine, Patrol, POI, Save, Prostitute, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, HangoutAt, SlaveLeave, SlaveGiveCredits]

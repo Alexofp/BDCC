@@ -9,6 +9,7 @@ var slaveSpecializations = {
 
 var activity
 var returnToActivity
+var job
 
 var slaveLevel:int = 0
 var slaveExperience:int = 0
@@ -460,6 +461,10 @@ func onNewDay():
 	tiredness = 0
 	checkedOnSlaveToday = false
 	talkedTimesToday = 0
+	
+	if(job):
+		job.onNewDay()
+	spawnPawnIfNeedTo()
 
 func decayValue(theValue:float, howMuch:float, statModifier:float = 0.0, statEffect:float = 0.5) -> float:
 	return max(0.0, theValue - max(0.0, howMuch * (1.0 + clamp(statModifier, -1.0, 1.0)*statEffect)))
@@ -752,8 +757,11 @@ func doTrain():
 	return result
 
 func hoursPassed(_howMuch):
-	if(activity != null):
+	if(activity):
 		activity.hoursPassed(_howMuch)
+	if(job):
+		job.hoursPassed(int(_howMuch))
+	spawnPawnIfNeedTo()
 
 static func getNextLevelExperienceForLevel(theLevel:int) -> int:
 	var baseExp = 100
@@ -1215,6 +1223,8 @@ func onInteractionEvent(_eventID:String, _args:Dictionary):
 	var theActivity = getActivity()
 	if(theActivity != null):
 		theActivity.onInteractionEvent(_eventID, _args)
+	if(job):
+		job.onInteractionEvent(_eventID, _args)
 
 func pawnExist() -> bool:
 	return GM.main.IS.hasPawn(getChar().getID())
@@ -1235,6 +1245,78 @@ func getSexGoalWeightModifier(_sexGoalID:String) -> float:
 			result += theTask.getSexGoalWeightModifier(_sexGoalID)
 	
 	return max(result, 0.0)
+
+func canStartJob(_id:String) -> bool:
+	var theRef:SlaveJobBase = GlobalRegistry.getSlaveJobRef(_id)
+	if(!theRef):
+		return false
+	return theRef.canStart(self)
+
+func startJob(_id:String):
+	if(job):
+		job.onStop()
+		job.setNpcSlave(null)
+		job = null
+	if(_id.empty()):
+		return
+	job = GlobalRegistry.createSlaveJob(_id)
+	if(!job):
+		return
+	job.setNpcSlave(self)
+	job.onStart()
+
+func stopJob():
+	if(!job):
+		return
+	startJob("")
+
+func hasJob() -> bool:
+	return job != null
+
+func getJob():
+	return job
+
+func needToSpawnPawn() -> bool:
+	if(job):
+		return job.shouldSpawnPawn()
+	return false
+
+func pawnShouldBeOut() -> bool:
+	return needToSpawnPawn()
+
+func spawnPawnIfNeedTo(): # Called once every hour as well as when starting any job
+	var _needPawn:bool = needToSpawnPawn()
+	if(!_needPawn):
+		return
+	GM.main.IS.spawnPawnIfNeeded(getChar().getID(), "", GM.pc.getCellLocation())
+
+func getPawn():
+	return GM.main.IS.getPawn(getChar().getID())
+
+func getGoalScore(_pawn, _goalID:String) -> float:
+	if(job):
+		var theVal:float = job.getGoalScore(_pawn, _goalID)
+		if(theVal >= 0.0):
+			return theVal
+	
+	if(_goalID == InteractionGoal.SlaveLeave):
+		if(!pawnShouldBeOut()):
+			return 0.9
+		else:
+			var theSlaveTiredness:float = getTiredEffect()
+			if(theSlaveTiredness >= 0.7):
+				return theSlaveTiredness - 0.2
+			else:
+				return 0.0
+	
+	return -1.0 # Values < 0.0 get ignored
+
+func getGoalScoreKeep(_pawn, _goalID:String, _goal) -> float:
+	if(job):
+		var theVal:float = job.getGoalScoreKeep(_pawn, _goalID, _goal)
+		if(theVal >= 0.0):
+			return theVal
+	return 100.0
 
 func saveData():
 	var data = {
@@ -1291,6 +1373,12 @@ func saveData():
 		}
 		tasksData.append(taskData)
 	data["levelupTasks"] = tasksData
+	
+	if(job):
+		data["job"] = {
+			id = job.id,
+			data = job.saveData(),
+		}
 	
 	return data
 
@@ -1363,3 +1451,14 @@ func loadData(data):
 		taskObj.loadData(SAVE.loadVar(taskData, "data", {}))
 		var _ok = taskObj.connect("onTaskCompleted", self, "onLevelupTaskCompleted")
 		levelupTasks.append(taskObj)
+	
+	job = null
+	if(data.has("job")):
+		var theJobEntry:Dictionary = SAVE.loadVar(data, "job", {})
+		var theJobID:String = SAVE.loadVar(theJobEntry, "id", "")
+		if(!theJobID.empty()):
+			var theJob = GlobalRegistry.createSlaveJob(theJobID)
+			if(theJob):
+				job = theJob
+				job.setNpcSlave(self)
+				job.loadData(SAVE.loadVar(theJobEntry, "data", {}))

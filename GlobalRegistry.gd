@@ -338,6 +338,8 @@ var combatAnims:Dictionary = {}
 var combatAnimsApplier := CombatAnimApplier.new()
 var combatAnimLen:Dictionary = {}
 var crotchBlocks : Dictionary = {}
+var slaveJobRefs:Dictionary = {}
+var slaveJobs:Dictionary = {}
 
 var bodypartStorageNode
 
@@ -829,6 +831,7 @@ func registerEverything():
 	registerSlaveActionFolder("res://Game/NpcSlavery/SlaveActions/")
 	registerSlaveEventFolder("res://Game/NpcSlavery/SlaveEvents/")
 	registerSlaveActivitiesFolder("res://Game/NpcSlavery/SlaveActivities/")
+	registerSlaveJobFolder("res://Game/NpcSlavery/SlaveJobs/")
 	
 	registerPlayerSlaveryDefFolder("res://Game/PlayerSlavery/ScenarioDefs/")
 	registerSpecialRelantionshipFolder("res://Game/InteractionSystem/Relationship/SpecialRelationships/")
@@ -3228,3 +3231,34 @@ func calculateCombatAnimLens():
 		combatAnimLen[theAnimName] = theAnimPlayer.get_animation(theAnimName).length
 	pass
 
+
+
+
+func registerSlaveJob(path: String):
+	var loadedClass = load(path)
+	var object = loadedClass.new()
+	
+	slaveJobs[object.id] = loadedClass
+	slaveJobRefs[object.id] = object
+
+func registerSlaveJobFolder(folder: String):
+	var scripts = getScriptsInFoldersRecursive(folder)
+	for scriptPath in scripts:
+		registerSlaveJob(scriptPath)
+
+func createSlaveJob(id: String):
+	if(slaveJobs.has(id)):
+		return slaveJobs[id].new()
+	else:
+		Log.printerr("ERROR: slave job with the id "+id+" wasn't found")
+		return null
+
+func getSlaveJobRef(id: String):
+	if(slaveJobRefs.has(id)):
+		return slaveJobRefs[id].new()
+	else:
+		Log.printerr("ERROR: slave job with the id "+id+" wasn't found")
+		return null
+
+func getSlaveJobRefs():
+	return slaveJobRefs

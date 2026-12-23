@@ -2,7 +2,7 @@ extends InteractionGoalBase
 
 func getScore(_pawn:CharacterPawn) -> float:
 	if(_pawn.isSlaveToPlayer()):
-		return 0.0
+		return 0.0 # GoalSlaveLeave will handle this
 	if(_pawn.tiredness >= 1.0):
 		return _pawn.tiredness - 0.2
 	return 0.0

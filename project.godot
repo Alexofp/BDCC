@@ -1859,6 +1859,11 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://Game/NpcSlavery/SlaveEventBase.gd"
 }, {
+"base": "Reference",
+"class": "SlaveJobBase",
+"language": "GDScript",
+"path": "res://Game/NpcSlavery/SlaveJobBase.gd"
+}, {
 "base": "Object",
 "class": "SlaveType",
 "language": "GDScript",
@@ -2455,6 +2460,7 @@ _global_script_class_icons={
 "SlaveAuction": "",
 "SlaveAuctionBidders": "",
 "SlaveEventBase": "",
+"SlaveJobBase": "",
 "SlaveType": "",
 "SlaveTypeBase": "",
 "SmartLock": "",

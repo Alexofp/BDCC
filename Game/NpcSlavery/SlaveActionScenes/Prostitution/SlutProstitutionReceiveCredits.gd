@@ -8,6 +8,7 @@ var howMuchEarned:int = 0
 func _initScene(_args = []):
 	npcID = _args[0]
 	npc = GlobalRegistry.getCharacter(npcID)
+	howMuchEarned = _args[1] if _args.size() > 1 else 0
 
 func resolveCustomCharacterName(_charID):
 	if(_charID == "npc"):
@@ -15,11 +16,9 @@ func resolveCustomCharacterName(_charID):
 
 func _reactInit():
 	var npcSlave:NpcSlave = npc.getNpcSlavery()
-	if(npcSlave == null || npcSlave.getActivityID() != "Prostitution"):
+	if(!npcSlave):
 		setState("something_wrong")
 		return
-	var prostitution = npcSlave.getActivity()
-	howMuchEarned = prostitution.getEarnedCredits()
 	GM.pc.addCredits(howMuchEarned)
 	npcSlave.addTired(5)
 	if(howMuchEarned <= 1):

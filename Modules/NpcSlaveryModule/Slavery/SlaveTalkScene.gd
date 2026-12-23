@@ -136,6 +136,19 @@ func _run():
 		addButton("Reward", "Show a list of rewards", "rewards_menu")
 		addButton("Punish", "Show a list of punishments", "punishments_menu")
 		addButton("Activities", "See what else you can do with this slave", "actions_menu")
+		if(true):
+			var _canSelectJob:bool = false
+			if(npcSlavery.hasJob()):
+				_canSelectJob = true
+			if(!_canSelectJob):
+				for theJobID in GlobalRegistry.slaveJobRefs:
+					var theJob:SlaveJobBase = GlobalRegistry.slaveJobRefs[theJobID]
+					if(theJob.canStart(npcSlavery)):
+						_canSelectJob = true
+			if(_canSelectJob):
+				addButton("Jobs", "Choose a job for your slave", "job_menu")
+			else:
+				addDisabledButton("Jobs", "Your slave isn't able to do any job")
 		
 		if(npcSlavery.isDoingActivity()):
 			var activity:SlaveActivityBase = npcSlavery.getActivity()
@@ -145,6 +158,20 @@ func _run():
 				if(theText != ""):
 					saynn(theText)
 				addActivityButtons()
+	
+	if(state == "job_menu"):
+		var npcSlavery:NpcSlave = npc.getNpcSlavery()
+		saynn("What job should your slave do?")
+		
+		if(npcSlavery.hasJob()):
+			addButton("Stop current", "Tell your slave to stop doing their current job", "job_stop")
+			#TODO: Add settings for the current job here?
+		else:
+			for theJobID in GlobalRegistry.slaveJobRefs:
+				var theJob:SlaveJobBase = GlobalRegistry.slaveJobRefs[theJobID]
+				if(theJob.canStart(npcSlavery)):
+					addButton(theJob.getName(), "Start this job!", "job_start", [theJobID])
+		addButton("Back", "You changed your mind!", "")
 		
 	if(state == "actions_menu"):
 		saynn("What do you want to do with your slave?")
@@ -704,7 +731,22 @@ func _react(_action: String, _args):
 		npcSlavery.addAwareness(0.01)
 		
 		return _react(_args[0], _args[1]) # Might break one day, don't hurt me
-
+	
+	if(_action == "job_stop"):
+		var npcSlavery:NpcSlave = npc.getNpcSlavery()
+		npcSlavery.stopJob()
+		addMessage("Your slave will no longer do this job!")
+		return
+	
+	if(_action == "job_start"):
+		var npcSlavery:NpcSlave = npc.getNpcSlavery()
+		var theID:String = _args[0]
+		npcSlavery.startJob(theID)
+		var theJob:SlaveJobBase = npcSlavery.getJob()
+		if(theJob):
+			addMessage(theJob.getStartMessage())
+		return
+	
 	setState(_action)
 
 func startSex(isResisting = false):
