@@ -96,7 +96,7 @@ func _run():
 
 		addButton("Just kiss", "Embrace the intimacy of the moment", "just_kiss")
 		addButtonWithChecks("Vaginal", "Ask if it’s okay first (It’s gonna be rough)", "vaginal", [], [ButtonChecks.HasReachablePenis])
-		addButton("Lick her out", "Taste the kitty (Gonna be somewhat rough for her)", "lick_her_out")
+		addButton("Lick her out", "Ask if you can taste the kitty (Gonna be somewhat rough for her)", "lick_her_out")
 		if(isSlavery && (getCharacter("rahi").hasEffect(StatusEffect.HasCumInsideVagina) || getCharacter("rahi").hasEffect(StatusEffect.HasCumInsideAnus))):
 			addButton("Clean inside", "Remove any cum or other fluids from inside Rahi's holes", "clean_rahi_inside")
 		elif(isSlavery):
