@@ -2079,6 +2079,12 @@ func addBodywritingLowerBody(isPermanent:bool = false, _fromCharID:String = ""):
 func hasBodywritings():
 	return hasEffect(StatusEffect.HasBodyWritings)
 
+func hasNormalBodywritings() -> bool:
+	if(hasEffect(StatusEffect.HasBodyWritings)):
+		var theEffect = getEffect(StatusEffect.HasBodyWritings)
+		return theEffect.getNormalAmount() > 0
+	return false
+
 func hasPermanentBodywritings() -> bool:
 	if(hasEffect(StatusEffect.HasBodyWritings)):
 		var theEffect = getEffect(StatusEffect.HasBodyWritings)
@@ -2882,6 +2888,9 @@ func isCoveredInGirlCum():
 
 func isCoveredInPiss():
 	return bodyFluids.hasFluidType("Piss")
+
+func hasShowerableStatusEffect() -> bool:
+	return hasEffect(StatusEffect.CoveredInCum) || hasNormalBodywritings() || hasEffect(StatusEffect.HasTallyMarks)
 
 func afterTakingAShower():
 	#addStamina(30)
