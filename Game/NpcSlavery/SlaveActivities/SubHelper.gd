@@ -116,7 +116,7 @@ func hoursPassed(_howMuch):
 		
 		if(willWashSlaves):
 			for otherSlave in getNotBusySlaves():
-				if(!otherSlave.hasEffect(StatusEffect.CoveredInCum)):
+				if(!otherSlave.hasShowerableStatusEffect()):
 					continue
 				currentHelpingTask = "wash"
 				currentTargetID = otherSlave.getID()

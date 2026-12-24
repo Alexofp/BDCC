@@ -47,7 +47,7 @@ func _run():
 			addButton("Sex", "See what kind of kinky things you can do with her", "sex_menu")
 		else:
 			addDisabledButton("Sex", "Artica is not horny enough")
-		if (getCharacter("artica").hasEffect(StatusEffect.HasBodyWritings) || getCharacter("artica").hasEffect(StatusEffect.CoveredInCum)):
+		if (getCharacter("artica").hasShowerableStatusEffect()):
 			addButton("Shower", "Wait until Artica heads to the showers on her own..", "start_showers")
 		else:
 			addDisabledButton("Shower", "Artica won't go to the showers unless she is messy")
