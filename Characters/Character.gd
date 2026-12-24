@@ -337,11 +337,11 @@ func processTime(_secondsPassed):
 		var effect = statusEffects[effectID]
 		effect.processTime(_secondsPassed)
 		
-	if(menstrualCycle != null):
+	if(menstrualCycle):
 		menstrualCycle.processTime(_secondsPassed)
 		
 	var theTFHolder = getTFHolder()
-	if(theTFHolder != null):
+	if(theTFHolder):
 		theTFHolder.processTime(_secondsPassed)
 		if(GM.main != null && !GM.main.characterIsVisible(getID()) && theTFHolder.hasPendingTransformations()):
 			theTFHolder.doFirstPendingTransformation({}, true)

@@ -107,7 +107,7 @@ func getGoal() -> InteractionGoalBase:
 	return goal
 
 func completeGoal():
-	if(goal == null):
+	if(!goal):
 		calculateBestGoal()
 		return
 	goal = null

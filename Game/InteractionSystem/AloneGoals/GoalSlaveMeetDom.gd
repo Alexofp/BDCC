@@ -46,11 +46,9 @@ func doAction(_id:String, _args:Dictionary):
 			goTowards(leaveTarget)
 		if(GM.main.IS.hasPawn("pc") && GM.main.IS.getPawn("pc").canBeInterrupted()):
 			if(getLocation() == leaveTarget):
-				completeGoal()
-				
 				if(theSlave.job):
 					theSlave.job.onMeetWithOwner(getPawn())
-				
+				completeGoal()
 				#GM.main.runScene("SlutProstitutionReceiveCredits", [getPawn().charID])
 		
 

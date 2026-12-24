@@ -3,6 +3,10 @@ class_name SlaveJobBase
 
 var id:String = "error"
 
+var skillConditions:Dictionary = {}
+
+const DEBUG_IGNORE_SKILL_CONDITIONS:bool = true
+
 var npcSlave
 
 func getName() -> String:
@@ -14,6 +18,16 @@ func getStartMessage() -> String:
 func canStart(_npcSlave) -> bool:
 	return true
 
+func canStartFinal(_npcSlave) -> bool:
+	if(!DEBUG_IGNORE_SKILL_CONDITIONS):
+		for theSkill in skillConditions:
+			var theRequiredAm:int = skillConditions[theSkill]
+			var theHasAm:int = _npcSlave.getSlaveSkill(theSkill)
+			if(theHasAm < theRequiredAm):
+				return false
+	
+	return canStart(_npcSlave)
+
 func shouldSpawnPawn() -> bool:
 	return false
 
@@ -24,6 +38,10 @@ func onStop():
 	pass
 
 func hoursPassed(_hours:int):
+	pass
+
+# Called roughly every 10 minutes. Pawn might be null
+func processSometimes():
 	pass
 
 func onNewDay():

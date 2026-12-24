@@ -4,11 +4,13 @@ var npcID = ""
 var npc:DynamicCharacter
 
 var howMuchEarned:int = 0
+var workedHours:int = 0
 
 func _initScene(_args = []):
 	npcID = _args[0]
 	npc = GlobalRegistry.getCharacter(npcID)
 	howMuchEarned = _args[1] if _args.size() > 1 else 0
+	workedHours = _args[2] if _args.size() > 2 else 2
 
 func resolveCustomCharacterName(_charID):
 	if(_charID == "npc"):
@@ -43,9 +45,9 @@ func _run():
 		playAnimation(StageScene.Duo, "stand", {npc=npcID})
 		
 		var npcSlave:NpcSlave = npc.getNpcSlavery()
-		var prostitution = npcSlave.getActivity()
+		#var prostitution = npcSlave.getActivity()
 		
-		saynn("{npc.name} finds you, looking quite exhausted after whoring {npc.himself} out for "+str(prostitution.workHoursRemember)+" hours!")
+		saynn("{npc.name} finds you, looking quite exhausted after whoring {npc.himself} out for "+str(workedHours)+" hours!")
 		
 		if(howMuchEarned <= 0):
 			saynn("{npc.He} walks up to you and gives you.. nothing.. somehow, {npc.he} didn't earn anything.")
@@ -126,6 +128,7 @@ func saveData():
 	
 	data["npcID"] = npcID
 	data["howMuchEarned"] = howMuchEarned
+	data["workedHours"] = workedHours
 
 	return data
 	
@@ -134,4 +137,5 @@ func loadData(data):
 	
 	npcID = SAVE.loadVar(data, "npcID", "")
 	howMuchEarned = SAVE.loadVar(data, "howMuchEarned", 0)
+	workedHours = SAVE.loadVar(data, "workedHours", 0)
 	npc = GlobalRegistry.getCharacter(npcID)

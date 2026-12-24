@@ -25,6 +25,7 @@ var encounterSettings:EncounterSettings
 var currentlyTestingScene = false
 var allowExecuteOnce:bool = false
 var isDebuggingIS:bool = false
+var pcUpdateSlaveIndex:int = 0
 
 var IS:InteractionSystem = InteractionSystem.new()
 var RS:RelationshipSystem = RelationshipSystem.new()
@@ -749,13 +750,11 @@ func doTimeProcess(_seconds:int):
 	
 	GM.PROFILE.start("CHARACTERS.processTime")
 	# This splits long sleeping times into 1 hour chunks
-	var copySeconds := _seconds
+	var copySeconds:int = _seconds
 	while(copySeconds > 0):
-		var clippedSeconds = min(60*60, copySeconds)
+		var clippedSeconds:int = Util.mini(60*60, copySeconds)
 		#GM.PROFILE.start("GM.pc.processTime")
 		GM.pc.processTime(clippedSeconds)
-		#GM.pc.lastUpdatedSecond = timeOfDay
-		#GM.pc.lastUpdatedDay = currentDay
 		#GM.PROFILE.finish("GM.pc.processTime")
 		
 		for characterID in charactersToUpdate:
@@ -772,15 +771,48 @@ func doTimeProcess(_seconds:int):
 	
 	GM.ui.onTimePassed(_seconds)
 	
-	var oldHours := int((timeOfDay - _seconds) / 60 / 60)
-	var newHours := int(timeOfDay / 60 / 60)
-	var hoursPassed := newHours - oldHours
-
+	var tenMinutesPassed:int = calcXPassed(timeOfDay, _seconds, 60*10)
+	if(tenMinutesPassed > 0):
+		tenMinutesPassed(tenMinutesPassed*10)
+	
+	var hoursPassed:int = calcXPassed(timeOfDay, _seconds, 60*60)
 	if(hoursPassed > 0):
 		hoursPassed(hoursPassed)
 	
 	emit_signal("time_passed", _seconds)
 	GM.PROFILE.finish("doTimeProcess")
+
+func calcXPassed(_timeOfDay:int, _seconds:int, _x:int) -> int:
+	var oldX:int = int((_timeOfDay - _seconds) / _x)
+	var newX:int = int(_timeOfDay / _x)
+	var _xPassed:int = newX - oldX
+	return _xPassed
+
+# Gets called every 10 minutes roughly
+func tenMinutesPassed(_minutes:int):
+	# Player's slaves have jobs that should be updated sometimes. This updates only a few of them to help perf
+	updatePCSlavesSometimes(2)
+
+func updatePCSlavesSometimes(_amount:int):
+	var theSlaves:Array = getPCSlavesIDs()
+	if(theSlaves.empty()):
+		return
+	var amTotal:int = theSlaves.size()
+	if(_amount > amTotal):
+		_amount = amTotal
+	while(_amount > 0):
+		if(pcUpdateSlaveIndex < 0 || pcUpdateSlaveIndex >= amTotal):
+			pcUpdateSlaveIndex = 0
+		
+		var theSlaveID:String = theSlaves[pcUpdateSlaveIndex]
+		var theSlave:BaseCharacter = getCharacter(theSlaveID)
+		if(theSlave):
+			var theNpcSlavery = theSlave.getNpcSlavery()
+			if(theNpcSlavery):
+				theNpcSlavery.processSometimes()
+		
+		_amount -= 1
+		pcUpdateSlaveIndex += 1
 
 func hoursPassed(howMuch:int):
 	GM.pc.hoursPassed(howMuch)

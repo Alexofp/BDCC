@@ -144,7 +144,7 @@ func _run():
 			if(!_canSelectJob):
 				for theJobID in GlobalRegistry.slaveJobRefs:
 					var theJob:SlaveJobBase = GlobalRegistry.slaveJobRefs[theJobID]
-					if(theJob.canStart(npcSlavery)):
+					if(theJob.canStartFinal(npcSlavery)):
 						_canSelectJob = true
 			if(_canSelectJob):
 				addButton("Jobs", "Choose a job for your slave", "job_menu")
@@ -170,7 +170,7 @@ func _run():
 		else:
 			for theJobID in GlobalRegistry.slaveJobRefs:
 				var theJob:SlaveJobBase = GlobalRegistry.slaveJobRefs[theJobID]
-				if(theJob.canStart(npcSlavery)):
+				if(theJob.canStartFinal(npcSlavery)):
 					addButton(theJob.getName(), "Start this job!", "job_start", [theJobID])
 		addButton("Back", "You changed your mind!", "")
 		

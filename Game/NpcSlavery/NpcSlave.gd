@@ -761,7 +761,12 @@ func hoursPassed(_howMuch):
 		activity.hoursPassed(_howMuch)
 	if(job):
 		job.hoursPassed(int(_howMuch))
+
+# Gets called once every 10 minutes if player has 2 slaves or less. Otherwise it gets called rarer to help perf
+func processSometimes():
 	spawnPawnIfNeedTo()
+	if(job):
+		job.processSometimes()
 
 static func getNextLevelExperienceForLevel(theLevel:int) -> int:
 	var baseExp = 100
@@ -1247,10 +1252,21 @@ func getSexGoalWeightModifier(_sexGoalID:String) -> float:
 	return max(result, 0.0)
 
 func canStartJob(_id:String) -> bool:
+	if(isActivelyResisting()):
+		return false
 	var theRef:SlaveJobBase = GlobalRegistry.getSlaveJobRef(_id)
 	if(!theRef):
 		return false
 	return theRef.canStart(self)
+
+func canDoAnyJobTask() -> bool:
+	if(isActivelyResisting()):
+		return false
+	if(getTiredEffect() >= 0.9):
+		return false
+	if(GM.main.characterIsVisible(getChar().getID())):
+		return false
+	return true
 
 func startJob(_id:String):
 	if(job):
@@ -1287,6 +1303,8 @@ func pawnShouldBeOut() -> bool:
 func spawnPawnIfNeedTo(): # Called once every hour as well as when starting any job
 	var _needPawn:bool = needToSpawnPawn()
 	if(!_needPawn):
+		return
+	if(GM.main.characterIsVisible(getChar().getID())):
 		return
 	GM.main.IS.spawnPawnIfNeeded(getChar().getID(), "", GM.pc.getCellLocation())
 
