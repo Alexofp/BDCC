@@ -57,6 +57,7 @@ func _run():
 			playAnimation(StageScene.Solo, "stand")
 			
 			saynn("{npc.name} is wandering around the prison somewhere.. Wait until {npc.he} {npc.verb('return')}.")
+			addButton("Spy on", "See what they are up to", "spyon")
 			addButtonAt(14, "Back", "Enough interactions", "endthescene")
 			return
 		else:
@@ -745,6 +746,11 @@ func _react(_action: String, _args):
 		var theJob:SlaveJobBase = npcSlavery.getJob()
 		if(theJob):
 			addMessage(theJob.getStartMessage())
+		return
+	
+	if(_action == "spyon"):
+		endScene()
+		runScene("SpyOnPawnScene", [npc.getID()])
 		return
 	
 	setState(_action)
