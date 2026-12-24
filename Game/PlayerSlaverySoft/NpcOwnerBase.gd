@@ -516,7 +516,13 @@ func getTalkActions(_event) -> Array:
 			result.append(talkAction("Beg unlock", "Beg your owner to unlock you.", "begUnlock"))
 		else:
 			result.append(talkActionDisabled("Beg unlock", "You have already interacted with your owner today."))
-		
+
+	if(getOwner().getInventory().hasRemovableRestraintsNoLockedSmartlocks()):
+		if(GM.pc.getStamina() > 0 && !GM.pc.hasBlockedHands() && !GM.pc.hasBoundArms()):
+			result.append(talkAction("Help with restraints", "Help them with restraints!", "helpWithRestraints"))
+		else:
+			result.append(talkActionDisabled("Help with restraints", "You can't help them with restraints in your current state.."))
+
 	return result
 
 func doTalkAction(_event, _actionID:String, _args:Array):
@@ -538,6 +544,9 @@ func doTalkAction(_event, _actionID:String, _args:Array):
 		_event.runEvent("", "BegUnlock")
 	if(_actionID == "askSex"):
 		_event.runEvent("", "AskSex")
+	if(_actionID == "helpWithRestraints"):
+		GM.main.IS.startInteraction("HelpingWithRestraints", {reacter="pc", starter=charID}, {reacterStarted=true})
+		_event.endEvent()
 
 func generateFreedomPrice() -> int:
 	return RNG.randi_range(500, 2000)
