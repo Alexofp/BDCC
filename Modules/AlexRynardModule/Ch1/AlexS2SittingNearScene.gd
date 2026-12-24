@@ -396,6 +396,9 @@ func _run():
 		playAnimation(StageScene.Solo, "stand")
 		saynn("You get up and walk out of the workshop and into the staff-only area. Alex opens all the right doors for you, allowing you to easily find your way around.")
 
+		if (GM.pc.isBlindfolded()):
+			saynn("Eventually, you manage to displace the blindfold, allowing you to actually search for the toolbox.")
+
 		saynn("Oh, there is that workbench with the toolbox. You walk up to it. Your hands grab the toolbox by the handle and try to lift it..")
 
 		saynn("You suddenly realize why he made you bring it rather than grabbing it himself, the thing is fucking heavy.")
