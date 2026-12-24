@@ -308,7 +308,7 @@ func addNeediness(howMuch:float):
 	if(getChar().isPregnant() && howMuch > 0.0):
 		needyMod = 0.2
 	if(getNeediness() >= 10.0 && howMuch > 0.0):
-		addDespair(0.01)
+		addDespair(0.01 * howMuch)
 	addNeedinessRaw(howMuch * needyMod * (1.0 + sign(howMuch) * personalityScore({
 		PersonalityStat.Impatient:0.95,
 		})))
