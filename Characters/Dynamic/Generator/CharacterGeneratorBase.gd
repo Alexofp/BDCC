@@ -31,7 +31,7 @@ func pickName(character:DynamicCharacter, _args = {}):
 	if(_args.has(NpcGen.Name)):
 		character.npcName = _args[NpcGen.Name]
 	else:
-		if(character.getGender() == Gender.Male):
+		if(character.getPronounGender() == Gender.Male):
 			character.npcName = RNG.randomMaleName()
 		else:
 			character.npcName = RNG.randomFemaleName()
