@@ -402,7 +402,7 @@ func getActions(_indx:int):
 			
 	if(_indx == SUB_0):
 		if(state in [""]):
-			addAction("rubSub", getSubInfo().getComplyScore()/2.0, "Tease", "Rub your dick against their "+RNG.pick(usedBodypartNames), {A_PRIORITY: 4})
+			addAction("rubSub", getSubInfo().getComplyScore()/2.0, "Rub", "Rub your dick against their "+RNG.pick(usedBodypartNames), {A_PRIORITY: 4})
 
 		if(state in ["fucking"]):
 			if(isReadyToCumHandled(SUB_0) && isStraponSex()):
