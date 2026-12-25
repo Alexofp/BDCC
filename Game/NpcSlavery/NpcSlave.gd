@@ -907,6 +907,8 @@ func personalityScoreOne(personalityStat):
 	return personalityScore({personalityStat:1.0})
 
 func hasRandomEventToTrigger():
+	if(getPawn()):
+		return false
 	return hasRandomEvent
 
 func remap01(value:float, newMinValue:float, newMaxValue:float) -> float:

@@ -43,7 +43,7 @@ func _run():
 
 		saynn("Eliza barely even hesitates.")
 
-		saynn("[say=eliza]A tool without a master is a wasted tool.. Yeah, nothing is really holding me here. Just the fears of my parents. I will get the fuck out of here as soon as I get the chance![/say]")
+		saynn("[say=eliza]A tool without a master is a wasted tool.. Yeah, nothing is really holding me here. Just the fears of my parents. I will get the heck out of here as soon as I get the chance![/say]")
 
 		saynn("Her casual gaze is directed at you while a short silence emerges. For some reason, it's hard not to be saddened by her words. But it makes sense for her to dream big.. she is not stuck behind bars like you.")
 
@@ -53,7 +53,7 @@ func _run():
 
 		saynn("Any help would be nice.")
 
-		saynn("[say=eliza]I have some free time in the mornings. I'm usually sleepy as fuck.. but I think I have enough brain power to milk someone![/say]")
+		saynn("[say=eliza]I have some free time in the mornings. I'm usually sleepy as heck.. but I think I have enough brain power to milk someone![/say]")
 
 		saynn("[say=pc]Milk someone?[/say]")
 
@@ -120,6 +120,10 @@ func _run():
 		addButton("Continue", "See what happens next", "endthescene")
 
 func _react(_action: String, _args):
+	if(_action == "just_leave" || _action == "get_kiss"):
+		if(getModule("NpcSlaveryModule").hasSlaves()):
+			addMessage("A new job was unlocked for your slaves.")
+		
 	if(_action == "endthescene"):
 		endScene()
 		return

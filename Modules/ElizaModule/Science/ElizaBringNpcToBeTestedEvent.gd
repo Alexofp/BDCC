@@ -14,15 +14,15 @@ func run(_triggerID, _args):
 		var character:DynamicCharacter = getCharacter(npcID)
 		if(!character.isDynamicCharacter()):
 			return
-		if(getModule("ElizaModule").canSendSlavesToBeMilked()):
-			if(character.isSlaveToPlayer()):
-				var npcSlave:NpcSlave = character.getNpcSlavery()
-				if(!npcSlave.isDoingActivity()):
-					if(npcSlave.hasSubmittedToPC() || npcSlave.isMindBroken()):
-						addButton("Milking", "Give your slave to Eliza to be milked every day", "give_to_be_milked", [_args[1]])
-					else:
-						addDisabledButton("Milking", "You can only give to Eliza slaves that have submitted to you. Otherwise they would run away, duh!")
-					
+#		if(getModule("ElizaModule").canSendSlavesToBeMilked()):
+#			if(character.isSlaveToPlayer()):
+#				var npcSlave:NpcSlave = character.getNpcSlavery()
+#				if(!npcSlave.isDoingActivity()):
+#					if(npcSlave.hasSubmittedToPC() || npcSlave.isMindBroken()):
+#						addButton("Milking", "Give your slave to Eliza to be milked every day", "give_to_be_milked", [_args[1]])
+#					else:
+#						addDisabledButton("Milking", "You can only give to Eliza slaves that have submitted to you. Otherwise they would run away, duh!")
+
 		if(getModule("ElizaModule").hasLabAccess() && GM.main.SCI.hasTFsCanScan(character)):
 			addButton("Scan TFs!", "Make Eliza Quinn scan the transformations of your slave!", "do_scan_slave", [_args[1]])
 		return
@@ -55,11 +55,11 @@ func onButton(_method, _args):
 	if(_method == "do_scan_slave"):
 		runScene("ElizaGenericNPCTestDrugScene", [_args[0]])
 
-	if(_method == "give_to_be_milked"):
-		var npcID = _args[0]
-		var character:DynamicCharacter = getCharacter(npcID)
-		var npcSlave:NpcSlave = character.getNpcSlavery()
-		GM.main.endCurrentScene()
-		npcSlave.startActivity("MilkingInMedical")
-		addMessage("Your slave will now be milked every day!")
+#	if(_method == "give_to_be_milked"):
+#		var npcID = _args[0]
+#		var character:DynamicCharacter = getCharacter(npcID)
+#		var npcSlave:NpcSlave = character.getNpcSlavery()
+#		GM.main.endCurrentScene()
+#		npcSlave.startActivity("MilkingInMedical")
+#		addMessage("Your slave will now be milked every day!")
 		# Maybe a scene here

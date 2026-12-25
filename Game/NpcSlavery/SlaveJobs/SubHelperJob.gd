@@ -19,6 +19,40 @@ func getName() -> String:
 func getStartMessage() -> String:
 	return "Your slave will now wash your other slaves and help them give birth!"
 
+func getButtons() -> Array:
+	return [
+		{
+			id = "willWashSlaves",
+			name = "Toggle washing",
+			desc = "Should your slave wash other slaves",
+		},
+		{
+			id = "willHelpGiveBirth",
+			name = "Toggle birth",
+			desc = "Should your slave help other slaves give birth",
+		},
+	]
+
+func doButton(_id:String, _args:Array):
+	if(_id == "willWashSlaves"):
+		willWashSlaves = !willWashSlaves
+		if(willWashSlaves):
+			GM.main.addMessage("Your slave will help wash other slaves.")
+		else:
+			GM.main.addMessage("Your slave will NOT help wash other slaves.")
+	if(_id == "willHelpGiveBirth"):
+		willHelpGiveBirth = !willHelpGiveBirth
+		if(willHelpGiveBirth):
+			GM.main.addMessage("Your slave will help other slaves give birth.")
+		else:
+			GM.main.addMessage("Your slave will NOT help other slaves give birth.")
+
+func getJobInfoTextLines() -> Array:
+	return [
+		"Will"+(" NOT" if !willWashSlaves else "")+" help wash other slaves.",
+		"Will"+(" NOT" if !willHelpGiveBirth else "")+" help other slaves give birth.",
+	]
+
 func shouldSpawnPawn() -> bool:
 	return false # We will spawn the pawn ourselves
 

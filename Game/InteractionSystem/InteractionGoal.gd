@@ -22,12 +22,13 @@ const NemesisAmbush = "NemesisAmbush"
 const GetHealed = "GetHealed"
 const NpcOwnerApproach = "NpcOwnerApproach"
 const SlaveMeetDom = "SlaveMeetDom"
+const SlaveGetMilked = "SlaveGetMilked"
 
 static func getAll():
-	return [Wander, Eat, Hangout, WorkMine, Patrol, POI, Save, Prostitute, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, HangoutAt, SlaveLeave, SlaveGiveCredits, SlaveMeetDom]
+	return [Wander, Eat, Hangout, WorkMine, Patrol, POI, Save, Prostitute, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, HangoutAt, SlaveLeave, SlaveGiveCredits, SlaveMeetDom, SlaveGetMilked]
 
 static func getAllAlone():
-	return [Wander, Eat, Hangout, WorkMine, POI, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, SlaveLeave, SlaveGiveCredits, Prostitute, NemesisAmbush, GetHealed, NpcOwnerApproach, SlaveMeetDom]
+	return [Wander, Eat, Hangout, WorkMine, POI, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, Prostitute, NemesisAmbush, GetHealed, NpcOwnerApproach]
 
 static func create(theID:String):
 	var newGoal

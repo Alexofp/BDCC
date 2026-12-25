@@ -3,6 +3,7 @@ extends SlaveJobBase
 var earnedCreds:int = 0
 var gaveCredsToday:bool = false
 var workedHours:int = 0
+var clientAmount:int = 0
 
 func _init():
 	id = "ProstitutionJob"
@@ -62,6 +63,7 @@ func onInteractionEvent(_eventID:String, _args:Dictionary):
 		var howMuch:int = _args["credits"] if _args.has("credits") else 1
 		earnedCreds += howMuch
 		getNpcSlave().addExperience(2)
+		clientAmount += 1
 	if(_eventID == "slutReturnedCredits"):
 		var howMuch:int = _args["credits"] if _args.has("credits") else 1
 		earnedCreds -= howMuch
@@ -72,18 +74,32 @@ func onMeetWithOwner(_pawn):
 	earnedCreds = 0
 	workedHours = 0
 	gaveCredsToday = true
+	clientAmount = 0
 
 func onNewDay():
 	gaveCredsToday = false
+	workedHours = 0
+
+func getAloneGoals() -> Array:
+	return [InteractionGoal.SlaveMeetDom]
+
+func getJobInfoTextLines() -> Array:
+	return [
+		"Worked for "+str(workedHours)+" hour"+("s" if workedHours != 1 else "")+" today",
+		"Had "+str(clientAmount)+" client"+("s" if clientAmount != 1 else ""),
+		"Earned "+str(earnedCreds)+" credit"+("s" if clientAmount != 1 else ""),
+	]
 
 func saveData() -> Dictionary:
 	return {
 		ec = earnedCreds,
 		gct = gaveCredsToday,
 		wh = workedHours,
+		ca = clientAmount,
 	}
 
 func loadData(_data:Dictionary):
 	earnedCreds = SAVE.loadVar(_data, "ec", 0)
 	gaveCredsToday = SAVE.loadVar(_data, "gct", false)
 	workedHours = SAVE.loadVar(_data, "wh", 0)
+	clientAmount = SAVE.loadVar(_data, "ca", 0)

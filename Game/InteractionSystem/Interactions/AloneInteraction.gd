@@ -42,9 +42,20 @@ func processTime(_howMuch:int):
 		nextGoalTestIn = 300
 		calculateBestGoal()
 
+func internal_addPossibleGoal(goalID:String, possibleNew:Array, pawn, keepScore:float):
+	if(goal != null && goalID == goal.id):
+		return
+	var newGoalRef:InteractionGoalBase = InteractionGoal.getRef(goalID)
+	
+	var newScore = newGoalRef.getScore(pawn)
+	newScore = pawn.getProcessedGoalScore(goalID, newScore, false)
+	if(newScore > keepScore || goal == null):
+		possibleNew.append([goalID, newScore])
+
 func getGoalsWithScores(aboveKeepScore:bool = true) -> Array:
 	var goals = InteractionGoal.getAllAlone()
 	var pawn = getRolePawn("main")
+	var theNpcSlavery:NpcSlave = pawn.getNpcSlavery()
 	
 	var keepScore:float = 0.0
 	if(goal != null && aboveKeepScore):
@@ -52,16 +63,16 @@ func getGoalsWithScores(aboveKeepScore:bool = true) -> Array:
 		keepScore = pawn.getProcessedGoalScore(goal.id, keepScore, true)
 	
 	#GM.PROFILE.start("ALONE GOALS")
-	var possibleNew := []
+	var possibleNew:Array = []
 	for goalID in goals:
-		if(goal != null && goalID == goal.id):
-			continue
-		var newGoalRef:InteractionGoalBase = InteractionGoal.getRef(goalID)
+		internal_addPossibleGoal(goalID, possibleNew, pawn, keepScore)
+	if(theNpcSlavery):
+		internal_addPossibleGoal(InteractionGoal.SlaveLeave, possibleNew, pawn, keepScore)
+		var theJob:SlaveJobBase = theNpcSlavery.job
+		if(theJob):
+			for goalID in theJob.getAloneGoals():
+				internal_addPossibleGoal(goalID, possibleNew, pawn, keepScore)
 		
-		var newScore = newGoalRef.getScore(pawn)
-		newScore = pawn.getProcessedGoalScore(goalID, newScore, false)
-		if(newScore > keepScore || goal == null):
-			possibleNew.append([goalID, newScore])
 	#GM.PROFILE.finish("ALONE GOALS")
 	
 	#GM.PROFILE.start("GLOBAL TASKS")

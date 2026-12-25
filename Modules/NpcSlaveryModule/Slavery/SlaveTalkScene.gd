@@ -36,6 +36,7 @@ func _run():
 			addButton("Back", "Enough interactions", "endthescene")
 			return
 		npcSlavery.checklevelUp()
+		var thePawn:CharacterPawn = npcSlavery.getPawn()
 		
 		if(npcSlavery.isDoingActivity()):
 			var activity:SlaveActivityBase = npcSlavery.getActivity()
@@ -53,11 +54,19 @@ func _run():
 				
 				addActivityButtons()
 				return
-		elif(GM.main.IS.hasPawn(npc.getID())):
+		elif(thePawn):
 			playAnimation(StageScene.Solo, "stand")
 			
 			saynn("{npc.name} is wandering around the prison somewhere.. Wait until {npc.he} {npc.verb('return')}.")
 			addButton("Spy on", "See what they are up to", "spyon")
+			if(!npcSlavery.isBusyWithActivity()):
+				if(thePawn.canBeInterrupted()):
+					addButton("Bring back", "Find and bring your slave back to your cell", "bringback")
+				else:
+					addDisabledButton("Bring back", "Your slave is busy with something so you can't bring them back")
+
+			printJobStuff()
+			
 			addButtonAt(14, "Back", "Enough interactions", "endthescene")
 			return
 		else:
@@ -128,6 +137,8 @@ func _run():
 			sayn(npcSlavery.getLevelUpHintText())
 			saynn("Leveling your slave up makes training {npc.him} easier and also unlocks new actions.")
 		
+		printJobStuff()
+		
 		addButtonAt(12, "Leash", "Leash your slave and see what you can with them around the station", "start_walkies")
 		addButtonWithChecksAt(13, "Forced sex" if npcSlavery.isActivelyResisting() else "Sex", "Start sex with your slave", "do_forced_sex", [], [ButtonChecks.CanStartSex])
 		addButtonAt(14, "Back", "Enough interactions", "endthescene")
@@ -164,9 +175,23 @@ func _run():
 		var npcSlavery:NpcSlave = npc.getNpcSlavery()
 		saynn("What job should your slave do?")
 		
+		printJobStuff()
+		
 		if(npcSlavery.hasJob()):
 			addButton("Stop current", "Tell your slave to stop doing their current job", "job_stop")
-			#TODO: Add settings for the current job here?
+			
+			var theJob:SlaveJobBase = npcSlavery.getJob()
+			var theButtons:Array = theJob.getButtons()
+			for theButtonEntry in theButtons:
+				var theName:String = theButtonEntry.get("name", "Unknown")
+				var theDesc:String = theButtonEntry.get("desc", "Manipulate your slave's job")
+				var theID:String = theButtonEntry.get("id", "")
+				var theArgs:Array = theButtonEntry.get("args", [])
+				var theDisabled:bool = theButtonEntry.get("disabled", false)
+				if(theDisabled):
+					addDisabledButton(theName, theDesc)
+				else:
+					addButton(theName, theDesc, "job_do_button", [theID, theArgs])
 		else:
 			for theJobID in GlobalRegistry.slaveJobRefs:
 				var theJob:SlaveJobBase = GlobalRegistry.slaveJobRefs[theJobID]
@@ -748,9 +773,22 @@ func _react(_action: String, _args):
 			addMessage(theJob.getStartMessage())
 		return
 	
+	if(_action == "job_do_button"):
+		var theID:String = _args[0]
+		var theArgs:Array = _args[1]
+		var npcSlavery:NpcSlave = npc.getNpcSlavery()
+		var theJob:SlaveJobBase = npcSlavery.getJob()
+		if(theJob):
+			theJob.doButton(theID, theArgs)
+		return
+	
 	if(_action == "spyon"):
 		endScene()
 		runScene("SpyOnPawnScene", [npc.getID()])
+		return
+	
+	if(_action == "bringback"):
+		GM.main.IS.deletePawn(npc.getID())
 		return
 	
 	setState(_action)
@@ -813,6 +851,18 @@ func _react_scene_end(_tag, _result):
 					npcSlavery.deservesPunishment(1)
 			
 			
+
+func printJobStuff():
+	var npcSlavery:NpcSlave = npc.getNpcSlavery()
+	if(!npcSlavery):
+		return
+	var theJob:SlaveJobBase = npcSlavery.job
+	if(theJob):
+		sayn("{npc.name}'s current job is '"+theJob.getName()+"'")
+		var theLines:Array = theJob.getJobInfoTextLines()
+		for theLine in theLines:
+			sayn(theLine)
+		sayn("")
 
 func saveData():
 	var data = .saveData()

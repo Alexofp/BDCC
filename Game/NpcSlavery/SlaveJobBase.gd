@@ -71,6 +71,29 @@ func setNpcSlave(_npcSlave):
 func getNpcSlave():
 	return npcSlave
 
+func getAloneGoals() -> Array:
+	return []
+
+func getButtons() -> Array:
+	return [
+#		{
+#			id = "doSomething",
+#			name = "Meow",
+#			desc = "Do something",
+#			disabled = false,
+#			args = [],
+#		},
+	]
+
+func doButton(_id:String, _args:Array):
+	pass
+
+func getJobInfoTextLines() -> Array:
+	return []
+
+func onMilkedByEliza(_reportText:String):
+	pass
+
 func saveData() -> Dictionary:
 	return {}
 

@@ -130,7 +130,7 @@ func _react(_action: String, _args):
 		var character:DynamicCharacter = _args[0]
 		var npcSlavery:NpcSlave = character.getNpcSlavery()
 		
-		if(!npcSlavery.isDoingActivity() || (npcSlavery.isDoingActivity() && npcSlavery.getActivity().shouldTriggerEventsOnTalk())):
+		if(!npcSlavery.getPawn() && (!npcSlavery.isDoingActivity() || (npcSlavery.isDoingActivity() && npcSlavery.getActivity().shouldTriggerEventsOnTalk()))):
 			if(GM.ES.triggerReact("TalkedWithSlave", [character.getID(), "SlaveTalkScene"])):
 				endScene()
 				return
