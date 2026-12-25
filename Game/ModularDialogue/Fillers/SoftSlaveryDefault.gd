@@ -457,7 +457,7 @@ func getText(_id:String, _args:Dictionary):
 			"Hey, what are you doing with {pc.name}?",
 			"Hands off {pc.name}. The fuck are you doing with {pc.him}?",
 			"You there! You best leave {pc.name} alone.",
-			"What the fuck are you doing with {pc.name}? Let {npc.him} go.",
+			"What the fuck are you doing with {pc.name}? Let {pc.him} go.",
 		]
 	if(_id == "SoftSlaveryProtectedByFriendResponse"):
 		return [
@@ -591,9 +591,9 @@ func getText(_id:String, _args:Dictionary):
 		return [
 			"Sure. Let's do it.",
 			"Fine. Together then.",
-			"Hm. Alright. Anything to make this {npc.npcSlave} learn {npc.his} place faster.",
+			"Hm. Alright. Anything to make this {npc.npcSlave} learn {pc.his} place faster.",
 			"You wanna fuck this {npc.npcSlave} together? Hm. This might be fun.",
-			"Right. Sounds good. Let's teach {npc.him} another lesson.",
+			"Right. Sounds good. Let's teach {pc.him} another lesson.",
 		]
 	if(_id == "SoftSlaveryFuckNemesisNo"):
 		return [
@@ -602,7 +602,7 @@ func getText(_id:String, _args:Dictionary):
 			"No. Keep your hands off. {pc.He} {pc.verb('belong')} to me.",
 			"Don't interfere. {pc.He} {pc.isAre} under my control.",
 			"No. {pc.He} {pc.isAre} mine to deal with.",
-			"I won't share {npc.him}. {pc.He} {pc.isAre} mine.",
+			"I won't share {pc.him}. {pc.He} {pc.isAre} mine.",
 			"Back off. {pc.He} {pc.isAre} mine to fuck with.",
 		]
 
