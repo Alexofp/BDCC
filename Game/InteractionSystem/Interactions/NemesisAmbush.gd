@@ -184,6 +184,11 @@ func getActivityIconForRole(_role:String):
 		return RoomStuff.PawnActivity.Chat
 	return RoomStuff.PawnActivity.None
 
+func startNextPlayerScene() -> bool:
+	stopMe()
+	runScene("NemesisAmbushScene", ["normal", getRoleID(ROLE_MAIN), getRoleID(ROLE_EXTRA1), getRoleID(ROLE_EXTRA2)])
+	return true
+
 func saveData():
 	var data = .saveData()
 

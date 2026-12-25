@@ -118,6 +118,7 @@ func _react(_action: String, _args):
 		var npcSlave:NpcSlave = npc.getNpcSlavery()
 		npcSlave.stopActivity()
 		endScene()
+		GM.main.IS.startNextPlayerScene()
 		return
 
 	setState(_action)

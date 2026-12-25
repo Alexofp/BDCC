@@ -1947,7 +1947,9 @@ func getActionsRelativeChanceInfo() -> Array:
 		result.append(theEntryPair[0]+": "+theChanceStr)
 	
 	return result
-	
+
+func startNextPlayerScene() -> bool:
+	return false
 
 func saveData():
 	var data = {
