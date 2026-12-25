@@ -523,7 +523,7 @@ func _run():
 		if(!GM.pc.isWearingChastityCage()):
 			addButtonWithChecks("Self-fuck", "That sounds too hot to pass up", "self-fuck", [], [ButtonChecks.HasPenis])
 		else:
-			addButton("Self-fuck", "You can't do that with chastity on :(")
+			addDisabledButton("Self-fuck", "You can't do that with chastity on :(")
 
 	if(state == "self-fuck"):
 		# (needs cock)
