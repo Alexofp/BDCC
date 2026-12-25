@@ -17,6 +17,18 @@ func shouldApplyTo(_npc):
 		var npcSlave:NpcSlave = _npc.getNpcSlavery()
 		if(npcSlave.isReadyToBeLeveledUp()):
 			return true
+	if(_npc.isPlayer()):
+		for ownerID in GM.main.RS.special:
+			var theSpecialRelationship = GM.main.RS.special[ownerID]
+			if(theSpecialRelationship.id == "SoftSlavery" && theSpecialRelationship.npcOwner):
+				var theNpcOwner:NpcOwnerBase = theSpecialRelationship.npcOwner
+				if(theNpcOwner.hasGivenPCTasks()):
+					return true
+	var specialRelationship = GM.main.RS.getSpecialRelationship(_npc.getID())
+	if(specialRelationship && specialRelationship.id == "SoftSlavery"):
+		var theNpcOwner:NpcOwnerBase = specialRelationship.npcOwner
+		if(theNpcOwner.hasGivenPCOwnerTasks()):
+			return true
 	return false
 	
 func initArgs(_args = []):
