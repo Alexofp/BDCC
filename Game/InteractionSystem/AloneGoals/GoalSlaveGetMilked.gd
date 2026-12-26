@@ -73,4 +73,4 @@ func getAnimData() -> Array:
 	return [StageScene.MilkingStallSolo, "start", {pc="main"}]
 
 func getActivityIcon():
-	return RoomStuff.PawnActivity.None
+	return RoomStuff.PawnActivity.Milking

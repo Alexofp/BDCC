@@ -511,9 +511,14 @@ func getInterruptActions(_pawn:CharacterPawn) -> Array:
 			scoreRole = "main",
 			args = {},
 		})
+
+		if(_pawn.isPlayer()):
+			addSlaveInterruptActions(result)
+
 	return result
 
 func doInterruptAction(_pawn:CharacterPawn, _id:String, _args:Dictionary, _context:Dictionary):
+	doSlaveInterruptAction(_id, "main", true)
 	if(_id == "approach"):
 		clientApproached = true
 		setClientToCharID(_pawn.charID)

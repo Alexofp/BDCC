@@ -6,7 +6,7 @@ func getScore(_pawn:CharacterPawn) -> float:
 		var theScore:float = npcSlave.getGoalScore(_pawn, id)
 		if(theScore >= 0.0):
 			return theScore
-	
+		return 0.0 if npcSlave.pawnShouldBeOut() else 0.7
 #	if(_pawn.isSlaveToPlayer()):
 #		var npcSlave:NpcSlave = _pawn.getNpcSlavery()
 #		var activity = npcSlave.getActivity()

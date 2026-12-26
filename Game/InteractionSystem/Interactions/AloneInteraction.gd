@@ -278,9 +278,14 @@ func getInterruptActions(_pawn:CharacterPawn) -> Array:
 			scoreRole = "main",
 			args = {},
 		})
+	
+	if(_pawn.isPlayer()):
+		addSlaveInterruptActions(result)
+	
 	return result
 
 func doInterruptAction(_pawn:CharacterPawn, _id:String, _args:Dictionary, _context:Dictionary):
+	doSlaveInterruptAction(_id)
 	if(_id == "talk"):
 		if(_pawn.isPlayer()):
 			if(triggerTalkReactEvents("main")):

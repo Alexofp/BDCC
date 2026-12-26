@@ -5,7 +5,7 @@ var id:String = "error"
 
 var skillConditions:Dictionary = {}
 
-const DEBUG_IGNORE_SKILL_CONDITIONS:bool = true
+const DEBUG_IGNORE_SKILL_CONDITIONS:bool = false
 
 var npcSlave
 

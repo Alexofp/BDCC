@@ -1948,6 +1948,48 @@ func getActionsRelativeChanceInfo() -> Array:
 	
 	return result
 	
+func addSlaveInterruptActions(result:Array, _mainRole:String = "main"):
+	var theSlavery = getRolePawn(_mainRole).getNpcSlavery()
+	if(!theSlavery):
+		return
+	if(!theSlavery.job && theSlavery.allowWander):
+		result.append({
+			id = "int_slave_send_home",
+			name = "Send to cell",
+			desc = "Tell your slave to stop wandering around the prison.",
+			score = 0.0,
+			scoreType = "approach",
+			scoreRole = "main",
+			args = {},
+		})
+	if(theSlavery.job):
+		result.append({
+			id = "int_slave_stop_job",
+			name = "Stop job",
+			desc = "Tell your slave to stop doing what they are doing",
+			score = 0.0,
+			scoreType = "approach",
+			scoreRole = "main",
+			args = {},
+		})
+
+func doSlaveInterruptAction(_id:String, _mainRole:String = "main", _stopInteraction:bool = false):
+	if(_id == "int_slave_send_home"):
+		if(getRolePawn(_mainRole).getNpcSlavery()):
+			var theSlavery = getRolePawn(_mainRole).getNpcSlavery()
+			theSlavery.allowWander = false
+			addMessage("You told your slave to stop wandering around and go back to your cell.")
+			if(_stopInteraction):
+				stopMe()
+		return
+	if(_id == "int_slave_stop_job"):
+		if(getRolePawn(_mainRole).getNpcSlavery()):
+			var theSlavery = getRolePawn(_mainRole).getNpcSlavery()
+			theSlavery.stopJob()
+			addMessage("You told your slave to stop working.")
+			if(_stopInteraction):
+				stopMe()
+		return
 
 func saveData():
 	var data = {

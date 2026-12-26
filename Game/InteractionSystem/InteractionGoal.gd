@@ -17,7 +17,6 @@ const GiveBirth = "GiveBirth"
 const LayEggs = "LayEggs"
 const HangoutAt = "HangoutAt"
 const SlaveLeave = "SlaveLeave"
-const SlaveGiveCredits = "SlaveGiveCredits"
 const NemesisAmbush = "NemesisAmbush"
 const GetHealed = "GetHealed"
 const NpcOwnerApproach = "NpcOwnerApproach"
@@ -25,7 +24,7 @@ const SlaveMeetDom = "SlaveMeetDom"
 const SlaveGetMilked = "SlaveGetMilked"
 
 static func getAll():
-	return [Wander, Eat, Hangout, WorkMine, Patrol, POI, Save, Prostitute, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, HangoutAt, SlaveLeave, SlaveGiveCredits, SlaveMeetDom, SlaveGetMilked]
+	return [Wander, Eat, Hangout, WorkMine, Patrol, POI, Save, Prostitute, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, HangoutAt, SlaveLeave, SlaveMeetDom, SlaveGetMilked]
 
 static func getAllAlone():
 	return [Wander, Eat, Hangout, WorkMine, POI, Shower, RepairClothes, Leave, Struggle, GiveBirth, LayEggs, Prostitute, NemesisAmbush, GetHealed, NpcOwnerApproach]

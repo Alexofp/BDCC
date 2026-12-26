@@ -162,6 +162,16 @@ func _run():
 			else:
 				addDisabledButton("Jobs", "Your slave isn't able to do any job")
 		
+		if(npcSlavery.canAllowToWander()):
+			if(npcSlavery.isActivelyResisting()):
+				addDisabledButton("Allow wandering", "Your slave is resisting too much!")
+			elif(npcSlavery.allowWander):
+				addButton("Disallow wandering", "Stop your slave from randomly wandering around the prison.", "toggle_wander")
+			else:
+				addButton("Allow wandering", "Allow your slave to wander around the prison!", "toggle_wander")
+		else:
+			addDisabledButton("Allow wandering", "The slave must submit to you first before you can allow them to wander the prison again.")
+			
 		if(npcSlavery.isDoingActivity()):
 			var activity:SlaveActivityBase = npcSlavery.getActivity()
 			
@@ -789,6 +799,15 @@ func _react(_action: String, _args):
 	
 	if(_action == "bringback"):
 		GM.main.IS.deletePawn(npc.getID())
+		return
+	
+	if(_action == "toggle_wander"):
+		var npcSlavery:NpcSlave = npc.getNpcSlavery()
+		npcSlavery.allowWander = !npcSlavery.allowWander
+		if(npcSlavery.allowWander):
+			addMessage("Your slave is now allowed to wander around the prison!")
+		else:
+			addMessage("Your slave is no longer allowed to wander around the prison!")
 		return
 	
 	setState(_action)

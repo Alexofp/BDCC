@@ -11,6 +11,9 @@ var activity
 var returnToActivity
 var job
 
+const DEBUG_ALWAYS_ALLOW_WANDER:bool = false
+var allowWander:bool = false
+
 var slaveLevel:int = 0
 var slaveExperience:int = 0
 
@@ -1266,9 +1269,12 @@ func canDoAnyJobTask() -> bool:
 		return false
 	if(getTiredEffect() >= 0.9):
 		return false
-	if(GM.main.characterIsVisible(getChar().getID())):
-		return false
 	return true
+
+func isVisibleByPC() -> bool:
+	if(GM.main.characterIsVisible(getChar().getID())):
+		return true
+	return false
 
 func startJob(_id:String):
 	if(job):
@@ -1297,7 +1303,7 @@ func getJob():
 func needToSpawnPawn() -> bool:
 	if(job):
 		return job.shouldSpawnPawn()
-	return false
+	return shouldWanderAroundPrison()
 
 func pawnShouldBeOut() -> bool:
 	return needToSpawnPawn()
@@ -1338,6 +1344,22 @@ func getGoalScoreKeep(_pawn, _goalID:String, _goal) -> float:
 			return theVal
 	return 100.0
 
+func canAllowToWander() -> bool:
+	if(DEBUG_ALWAYS_ALLOW_WANDER):
+		return true
+	if(!hasSubmittedToPC()):
+		return false
+	return true
+
+func shouldWanderAroundPrison() -> bool:
+	if(!allowWander):
+		return false
+	if(!canAllowToWander()):
+		return false
+	if(!canDoAnyJobTask()):
+		return false
+	return true
+
 func saveData():
 	var data = {
 		"slaveType": slaveType,
@@ -1369,6 +1391,7 @@ func saveData():
 		"eventCooldowns": eventCooldowns,
 		"lastDayOrgasmed": lastDayOrgasmed,
 		"neediness": neediness,
+		"aw": allowWander,
 	}
 	
 	if(activity == null):
@@ -1438,6 +1461,7 @@ func loadData(data):
 	eventCooldowns = SAVE.loadVar(data, "eventCooldowns", {})
 	lastDayOrgasmed = SAVE.loadVar(data, "lastDayOrgasmed", 0)
 	neediness = SAVE.loadVar(data, "neediness", 0.0)
+	allowWander = SAVE.loadVar(data, "aw", false)
 	
 	var theActivityID = SAVE.loadVar(data, "activity_id", "")
 	if(theActivityID == null || theActivityID == ""):

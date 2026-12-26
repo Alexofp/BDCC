@@ -107,6 +107,7 @@ func _run():
 			])+"[/say]")
 		
 		addButton("Continue", "See what happens next", "endthescene")
+		addButton("Stop job", "Tell the slave to stop doing this job", "tell_stop")
 	
 	if(state == "something_wrong"):
 		saynn("Something went wrong, they weren't a whore at all!")
@@ -115,8 +116,15 @@ func _run():
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
+		#var npcSlave:NpcSlave = npc.getNpcSlavery()
+		#npcSlave.stopActivity()
+		endScene()
+		return
+	if(_action == "tell_stop"):
 		var npcSlave:NpcSlave = npc.getNpcSlavery()
-		npcSlave.stopActivity()
+		if(npcSlave):
+			npcSlave.stopJob()
+			addMessage(npc.getName()+" will no longer do the 'prostitution' job.")
 		endScene()
 		return
 

@@ -56,6 +56,10 @@ func setPawnActivityIcon(theIcon):
 		icon_2.texture = preload("res://Images/WorldPawnActivity/givebirth.png")
 	elif(theIcon == RoomStuff.PawnActivity.LayEggs):
 		icon_2.texture = preload("res://Images/WorldPawnActivity/layeggs.png")
+	elif(theIcon == RoomStuff.PawnActivity.Lactating):
+		icon_2.texture = preload("res://Images/WorldPawnActivity/lactation.png")
+	elif(theIcon == RoomStuff.PawnActivity.Milking):
+		icon_2.texture = preload("res://Images/WorldPawnActivity/splurt.png")
 	else:
 		icon_2.texture = null
 
