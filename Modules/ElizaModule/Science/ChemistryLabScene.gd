@@ -228,6 +228,7 @@ func _run():
 		#var canConfigure:bool = GM.main.SCI.canConfigureDrugs()
 		
 		var entries:Dictionary = {}
+		var ownedTFPills:Array = GM.pc.getInventory().getAllOf("TFPill")
 		
 		for tfID in GlobalRegistry.getTransformationRefs():
 			if(!GM.main.SCI.isTransformationUnlocked(tfID)):
@@ -235,13 +236,26 @@ func _run():
 			var canMakeResult:Array = GM.main.SCI.canMakePillResult(tfID)
 			var canMake:bool = canMakeResult[0]
 			var tf:TFBase = GlobalRegistry.getTransformationRef(tfID)
+			var canCustomize:bool = GM.main.SCI.canConfigureDrugs() && tf.getPillCanConfigure()
 			
 			var desc:String = GM.main.SCI.getMakePillDescription(tfID)
+			var haveTotal:int = 0
+			var haveCustoms:Dictionary = {}
+			for pill in ownedTFPills:
+				if(pill.getTFID() == tfID):
+					if(!pill.configDesc.empty()):
+						haveCustoms[pill.configDesc] = haveCustoms.get(pill.configDesc, 0) + 1
+					haveTotal += 1
+			desc += "\n[color=gray](you have " + str(haveTotal)  + (" total" if canCustomize else "") + ")[/color]"
+			if(canCustomize):
+				desc += "\n\nThis pill can be configured!"
+				for custom in haveCustoms:
+					desc += "\n\nCustomized:\n[color=#0ff]" + custom + "[/color]\n[color=gray](you have " + str(haveCustoms[custom]) + " of these)[/color]"
 			
 			var theActions:Array = []
 			if(canMake):
 				theActions = [["make", "Make"]]
-				if(tf.getPillCanConfigure() && GM.main.SCI.canConfigureDrugs()):
+				if(canCustomize):
 					theActions = [["custom", "Custom"], ["make", "Make"]]
 			
 			entries[tfID] = {
@@ -263,6 +277,12 @@ func _run():
 			if(itemID == "TFPill"):
 				itemName = "Strange Pill"
 				itemDesc = "Use advanced algorithms to brute-force random molecular structures until we find one that has transformative properties.\n\nThis pill is guaranteed to be one that hasn't been unlocked yet (Unless you have unlocked all of them already). The cost of this pill will raise each time you make it."
+				if(GM.main.SCI.getTotalStrangePillCount() == GM.main.SCI.getUnlockedStrangePillsCount()):
+					itemDesc += "\n[color=gray](all transformations have been identified)[/color]"
+				else:
+					itemDesc += "\n[color=gray](you have " + str(GM.main.SCI.getPCUnknownStrangePills().size()) + ")[/color]"
+			else:
+				itemDesc += "\n[color=gray](you have " + str(GM.pc.getInventory().getXOfTotal(itemID)) + ")[/color]"
 			
 			var itemFluidsReq:String = GM.main.SCI.canMakeGetFluidsDescription(craftInfo["fluids"])
 			var canMakeResult:Array = GM.main.SCI.canMakeHasFluids(craftInfo["fluids"])
@@ -275,14 +295,18 @@ func _run():
 					if(canMakeResult[1] != ""):
 						canMakeResult[1] += "\n"
 					canMakeResult[1] += "Not enough Science Points"
-				
+			
+			itemDesc += "\n\nRequired:\n"+itemFluidsReq
+			
 			var theActions:Array = []
 			if(canMake):
 				theActions = [["makeCraft", "Make"]]
+			else:
+				itemDesc += "\n\n[color=red]"+canMakeResult[1]+"[/color]"
 			
 			entries[itemID] = {
 				name = itemName,
-				desc = itemDesc+"\n\nRequired:\n"+itemFluidsReq+("\n\n[color=red]"+canMakeResult[1]+"[/color]" if !canMake else ""),
+				desc = itemDesc,
 				actions = theActions,
 			}
 			
@@ -294,7 +318,7 @@ func _run():
 	
 	if(state == "database"):
 		addButton("Back", "Back to the previous menu", "")
-		addButton("Replay scene", "Replay one of the old drug-related scene", "replay_menu")
+		addButton("Replay scene", "Replay one of the old drug-related scenes", "replay_menu")
 		
 		var entries:Dictionary = {}
 		entries["1"] = {

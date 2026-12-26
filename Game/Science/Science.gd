@@ -846,9 +846,6 @@ func getMakePillDescription(tfID:String) -> String:
 		
 		result += "\n- "+(fluidObj.getVisibleName() if fluidObj != null else fluidID)+": "+str(round(howMuchNeed))+"ml  (You have "+str(Util.roundF(howMuchWeHave, 1))+"ml)"
 	
-	if(canConfigureDrugs() && tf.getPillCanConfigure()):
-		result += "\n\nThis pill can be configured!"
-	
 	return result
 
 func useFluidsToMakePill(tfID:String, _args:Dictionary = {}) -> ItemBase:
