@@ -138,7 +138,8 @@ func _run():
 
 		saynn("[say=pc]Wow.[/say]")
 
-		saynn("It's not a horsecock.. But some dreams are bound to stay just that.. dreams.")
+		if(getFlag("TaviModule.ch2DrugsPickedFuta")):
+			saynn("It's not a horsecock.. But some dreams are bound to stay just that.. dreams.")
 
 		addButton("Help Tavi up", "Help Tavi to get up", "cock_helpup")
 	if(state == "cock_helpup"):
