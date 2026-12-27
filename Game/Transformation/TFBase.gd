@@ -86,6 +86,19 @@ func getPillCanConfigure() -> bool:
 func getPillDatabaseDesc() -> String:
 	return "FILL ME"
 
+func getShortCustomDesc(_args: Dictionary) -> String:
+	var options:Dictionary = getPillOptions()
+	var changes:PoolStringArray = []
+	for option in options:
+		var theOption:Dictionary = options[option]
+		if(!_args.has(option) || _args[option] == theOption["value"]):
+			continue
+		for value in theOption["values"]:
+			if(value[0] == _args[option]):
+				changes.append(theOption["name"] + ": " + value[1])
+				break
+	return ", ".join(changes)
+
 # Can't start a tf if we already have one with at least one shared tag
 func getTFCheckTags() -> Dictionary:
 	return {}
