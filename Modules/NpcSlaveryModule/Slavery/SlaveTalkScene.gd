@@ -881,6 +881,8 @@ func printJobStuff():
 		var theLines:Array = theJob.getJobInfoTextLines()
 		for theLine in theLines:
 			sayn(theLine)
+		if(npcSlavery.isActivelyResisting()):
+			sayn("[b]Currently resisting and won't do anything.[/b]")
 		sayn("")
 
 func saveData():
@@ -914,6 +916,11 @@ func loadData(data):
 	activeResistType = SAVE.loadVar(data, "activeResistType", "")
 
 func getDebugActions():
+	var skillOptions:Array = []
+	for slaveType in GlobalRegistry.getSlaveTypes():
+		var slaveTypeObj:SlaveTypeBase = GlobalRegistry.getSlaveType(slaveType)
+		skillOptions.append([slaveType, slaveTypeObj.getVisibleName()])
+	var npcSlavery:NpcSlave = npc.getNpcSlavery()
 	return [
 		{
 			"id": "levelUP",
@@ -981,10 +988,38 @@ func getDebugActions():
 				},
 			],
 		},
+		{
+			"id": "setSkill",
+			"name": "Set skill level",
+			"args": [
+				{
+					"id": "skill",
+					"name": "Skill",
+					"type": "list",
+					"value": SlaveType.Pet,
+					"values": skillOptions,
+				},
+				{
+					"id": "level",
+					"name": "Level (0-15)",
+					"type": "number",
+					"value": 15,
+				},
+			],
+		},
+		{
+			"id": "toggleSubmit",
+			"name": "Force submit to PC" if !npcSlavery.hasSubmittedToPC() else "Unsubmit to PC",
+			"args": [],
+		},
 	]
 
 func doDebugAction(_id, _args = {}):
 	var npcSlavery:NpcSlave = npc.getNpcSlavery()
+	if(_id == "setSkill"):
+		npcSlavery.setSpecializationLevel(_args["skill"], int(_args["level"]))
+	if(_id == "toggleSubmit"):
+		npcSlavery.setSubmittedRaw(!npcSlavery.hasSubmittedToPC())
 	if(_id == "levelUP"):
 		npcSlavery.doLevelup()
 	if(_id == "skillLevelup"):

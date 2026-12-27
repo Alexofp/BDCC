@@ -23,7 +23,7 @@ func canStart(_npcSlave) -> bool:
 	return true
 
 func shouldSpawnPawn() -> bool:
-	return readyToGo && !gotMilkedToday
+	return readyToGo && !gotMilkedToday && getNpcSlave().canDoAnyJobTask()
 
 func processSometimes():
 	if(!readyToGo):

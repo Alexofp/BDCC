@@ -207,6 +207,8 @@ func hasSubmittedToPC():
 func doSubmitToPC():
 	submitted = true
 	GM.pc.getReputation().handleSpecialEvent("makeobey")
+func setSubmittedRaw(_s:bool):
+	submitted = _s
 
 # Has the slave snapped
 # If broken, slaves becomes a doll
@@ -649,6 +651,14 @@ func levelupSpecialization(theSlaveType):
 	if(slaveSpecializations[theSlaveType] > 15):
 		slaveSpecializations[theSlaveType] = 15
 	return true
+
+func setSpecializationLevel(_slaveType:String, _level:int):
+	if(_level <= 0):
+		slaveSpecializations.erase(_slaveType)
+		return
+	if(_level > 15):
+		_level = 15
+	slaveSpecializations[_slaveType] = _level
 
 # F- F  F+ D- D  D+ C- C  B- B  A- A  S- S  S+ S++
 # 0  1  2  3  4  5  6  7  8  9  10 11 12 13 14 15
@@ -1357,6 +1367,8 @@ func shouldWanderAroundPrison() -> bool:
 	if(!canAllowToWander()):
 		return false
 	if(!canDoAnyJobTask()):
+		return false
+	if(job && job.preventWandering()):
 		return false
 	return true
 

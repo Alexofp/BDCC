@@ -31,6 +31,9 @@ func canStartFinal(_npcSlave) -> bool:
 func shouldSpawnPawn() -> bool:
 	return false
 
+func preventWandering() -> bool:
+	return false
+
 func onStart():
 	pass
 

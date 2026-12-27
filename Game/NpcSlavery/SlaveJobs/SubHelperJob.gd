@@ -2,6 +2,7 @@ extends SlaveJobBase
 
 var willWashSlaves:bool = true
 var willHelpGiveBirth:bool = true
+var hasAnyJobs:bool = false # No need to save
 
 const HELP_WASH:int = 0
 const HELP_GIVE_BIRTH:int = 1
@@ -56,27 +57,38 @@ func getJobInfoTextLines() -> Array:
 func shouldSpawnPawn() -> bool:
 	return false # We will spawn the pawn ourselves
 
+func preventWandering() -> bool:
+	if(hasAnyJobs): # If we have anyone to help, go back to the cell
+		return true
+	return false
+
 func processSometimes():
+	hasAnyJobs = false
 	var _pawn = getPawn()
-	if(_pawn):
-		return # Must start from player's cell
 	if(!willWashSlaves && !willHelpGiveBirth):
 		return
 	if(!getNpcSlave().canDoAnyJobTask()):
 		return
+	var toHelp:Array = getCharToHelpAndHow()
+	if(!toHelp.empty()):
+		hasAnyJobs = true
+		if(!_pawn):
+			startHelp(toHelp[0], toHelp[1])
+			return
+
+func getCharToHelpAndHow() -> Array: #[ char1, WASH ] or []
 	var theSlaveChars:Array = getNotBusySlaves()
 	if(willHelpGiveBirth):
 		for theSlave in theSlaveChars:
 			if(!theSlave.isReadyToGiveBirth()):
 				continue
-			startHelp(theSlave, HELP_GIVE_BIRTH)
-			return
+			return [theSlave, HELP_GIVE_BIRTH]
 	if(willWashSlaves):
 		for theSlave in theSlaveChars:
 			if(!theSlave.hasShowerableStatusEffect()):
 				continue
-			startHelp(theSlave, HELP_WASH)
-			return
+			return [theSlave, HELP_WASH]
+	return []
 
 func startHelp(_otherSlave:BaseCharacter, _kind:int):
 	var theLoc:String = GM.pc.getCellLocation()
@@ -106,7 +118,8 @@ func getNotBusySlaves() -> Array:
 			continue
 		if(npcSlavery.isBusyWithActivity()):
 			continue
-		if(GM.main.IS.hasPawn(slaveID)):
+		var thePawn = GM.main.IS.getPawn(slaveID)
+		if(thePawn && !thePawn.canBeInterrupted()): # pawns that can be interrupted will be yoinked back to the cell
 			continue
 		result.append(otherSlave)
 	return result

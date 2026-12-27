@@ -111,7 +111,7 @@ func init_text():
 				addAction("enslave_npcOwner", "Offer to enslave", "They are subby enough.. and you are Alpha enough too..", "default", offerEnslaveScore, 60, {})
 	
 	# pc to npc only
-	if(theStarter.isPlayer() && !theReacter.isPlayer()):
+	if(theStarter.isPlayer() && !theReacter.isPlayer() && !theReacter.isSlaveToPlayer()):
 		if(!theStarter.isSlaveTo(theReacter.getID())):
 			if(getLust("starter", "reacter") >= 0.75 || getAffection("starter", "reacter") <= -0.75):
 				if(getRolePawn("reacter").canSocial()):

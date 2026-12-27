@@ -83,6 +83,7 @@ func getAloneGoals() -> Array:
 func getJobInfoTextLines() -> Array:
 	return [
 		"Worked for "+str(workedHours)+" hour"+("s" if workedHours != 1 else "")+" so far",
+		"Will give you the credits after working for "+str(int(calcHoursOfWork()))+" hour"+("s" if int(calcHoursOfWork()) != 1 else "")+"",
 		"Had "+str(clientAmount)+" client"+("s" if clientAmount != 1 else ""),
 		"Earned "+str(earnedCreds)+" credit"+("s" if clientAmount != 1 else ""),
 	]
