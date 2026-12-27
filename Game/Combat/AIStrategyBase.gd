@@ -1,6 +1,12 @@
 extends Reference
 class_name AIStrategyBase
 
+const lust_attack_chance_base = 25.0
+const lust_attack_chance_penalty_bad_at_deal_damage = -20.0
+const lust_attack_chance_penalty_self_close_to_cumming = -200.0
+const lust_attack_chance_bonus_for_being_horny = 30.0
+const lust_attack_chance_bonus_for_having_high_lust_threshold = 15
+
 var charID: String = ""
 var battleName: String = ""
 var tempLustCombatState = LustCombatState.new()
@@ -58,7 +64,7 @@ func getNextAttackFinal(_enemy):
 	return attackID
 	
 func shouldLustCombat(_enemy):
-	var lustiness = 30.0 # initial % chance of going horny
+	var lustiness = lust_attack_chance_base # initial % chance of going horny
 	var user = getCharacter()
 	var enemyLustFraction = clamp(_enemy.getLustLevel(), 0.0, 1.0)
 	var enemyPainFraction = clamp(_enemy.getPainLevel(), 0.0, 1.0)
@@ -67,31 +73,27 @@ func shouldLustCombat(_enemy):
 	var lustThres = user.lustThreshold()
 
 	if(user.getDamageMultiplier(DamageType.Lust) < 0):
-		lustiness += -20 # if user has a negative multiplier to lust damage, decrease odds of using lust combat
-	var _blocked = _enemy.getArmor(DamageType.Lust) # debug
-	lustiness += clamp(-1*_enemy.getArmor(DamageType.Lust), -100, 0) # if enemy can block a lot of lust damage, decrease odds
-	
-	var _immune = (1-(1+user.getRecieveDamageMultiplier(DamageType.Lust)))*100 # debug
-	lustiness += clamp((1-(1+user.getRecieveDamageMultiplier(DamageType.Lust)))*100 , -50, 50) # the more the user is strong against lust damage, the higher the odds of using lust combat
-	var _vulnerable = _enemy.getRecieveDamageMultiplier(DamageType.Lust)*100 # debug
-	lustiness += clamp(_enemy.getRecieveDamageMultiplier(DamageType.Lust)*100, -50, 50) # the more the enemy is weak to lust damage, the higher the odds of using lust combat
+		lustiness += lust_attack_chance_penalty_bad_at_deal_damage # if user has a negative multiplier to lust damage, decrease odds of using lust combat
 	if(lustFraction >= 0.6): # horny mode activate
-		lustiness += 40
+		lustiness += lust_attack_chance_bonus_for_being_horny
 	if(lustThres >= enemyLustThres): # if user can withstand more total lust than enemy, increase odds
-		lustiness += 20
+		lustiness += lust_attack_chance_bonus_for_having_high_lust_threshold
+	if(lustThres - user.getLust() <= 8): # if user is close to cumming, avoid lust combat due to self-damage
+		lustiness += lust_attack_chance_penalty_self_close_to_cumming
+	
+	var _vulnerable = _enemy.getRecieveDamageMultiplier(DamageType.Lust)*100 # debug
+	lustiness += clamp(_vulnerable, -50, 50) # the more the enemy is weak to lust damage, the higher the odds of using lust combat
 	
 	var diff = (enemyLustFraction - lustFraction)*100
 	lustiness += clamp(diff, -50, 50)*0.5 # add the difference in lust level to the odds; if enemy lust level is lower than user, it subracts instead
-	var _lockIn = 100*(pow(enemyLustFraction, 3) * 4) # debug
-	lustiness += 100*(pow(enemyLustFraction, 3) * 4) # as enemy lust increases, increase the odds of lust combat
-	if(lustThres - user.getLust() <= 8): # if user is close to cumming, avoid lust combat due to self-damage
-		lustiness += -40
-	
-	var _fixation = -100*(pow(enemyPainFraction, 3) * 2) # debug
-	lustiness += -100*(pow(enemyPainFraction, 3) * 2) # as enemy pain increases, lower the odds of lust combat
+	var _lockIn = 100*(pow(enemyLustFraction, 3) * 3.0) # debug
+	lustiness += clamp(_lockIn, 0, 30) # as enemy lust increases, increase the odds of lust combat
+	var _fixation = -100*(pow(enemyPainFraction, 3) * 2.3) # debug
+	lustiness += clamp(_fixation, -30, 0) # as enemy pain increases, lower the odds of lust combat
+
 	var avgPainAttack = 20*(user.getDamageMultiplier(DamageType.Physical)+1) # see if user is one average attack away from winning
 	if(enemyPainFraction >= 0.9 || (_enemy.painThreshold() - _enemy.getPain() <= avgPainAttack) ): # if user is very close to winning by pain, don't suddenly switch to lust
-		lustiness += -200
+		lustiness = 0
 	
 	lustiness = clamp(lustiness, 0.0, 100.0)
 	var LustOrPunch = [["attack", 100.0-lustiness], ["lust", lustiness]]
