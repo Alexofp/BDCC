@@ -45,7 +45,7 @@ static func getVisibleDesc(stat, value):
 		Naive:
 			texts = ["Very perceptive", "Perceptive", "Slightly perceptive", "Slightly naive", "Naive", "Super naive"]
 		Coward:
-			texts = ["Super brave", "Very brave", "Brave", "Slightly brave", "Slightly cowardly", "A coward", "Very cowardly", "Incredible cowardly"]
+			texts = ["Super brave", "Very brave", "Brave", "Slightly brave", "Slightly cowardly", "A coward", "Very cowardly", "Incredibly cowardly"]
 		
 	var indx = Util.mini(int(floor((clamp(value, -1.0, 1.0)+1.0) / 2.0 * texts.size())), texts.size()-1)
 	
