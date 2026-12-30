@@ -5,6 +5,10 @@ var npcID = ""
 func _init():
 	sceneID = "DomM7s1Intro"
 
+func resolveCustomCharacterName(_charID):
+	if(_charID == "npc"):
+		return npcID
+
 func _run():
 	if(state == ""):
 		playAnimation(StageScene.Duo, "stand", {npc="kait"})
@@ -48,7 +52,7 @@ func _run():
 
 		saynn("[say=kait]No honour among foxes.[/say]")
 
-		saynn("[say=avy]You think cats are any better? You're all thiefs and sluts![/say]")
+		saynn("[say=avy]Nope. Cats are thieves. Thieves and sluts.[/say]")
 
 		saynn("[say=kait]Hey![/say]")
 
@@ -58,7 +62,7 @@ func _run():
 
 		saynn("The foxy makes sure he has everyone's attention, quickly glancing at the people around him.")
 
-		saynn("[say=alexrynard]Right. Gonna make things straight. I can't disable the collars. Can't unlock them. Can't break them. Can't cut through them. And can't hack them. I made them when I had the resources and tools that I no longer possess.[/say]")
+		saynn("[say=alexrynard]Right. Gonna make things straight. I can't disable the collars. Can't unlock them. Can't break them. Can't cut through them. And can't hack them. I made them when I had the resources and tools that I no longer possess. As far as I'm concerned, they're indestructible.[/say]")
 
 		saynn("That's a lot of can't.")
 
@@ -72,7 +76,7 @@ func _run():
 
 		saynn("[say=kait]Can we.. teleport?! We totally can, yeah?! You can send signals and energy through it.. But I also heard that you can transmit matter too! Can you turn our collars into little teleporters?! Do it, we can test it on Avy first! It's fine if we accidentally send her into deep outer space.[/say]")
 
-		saynn("[say=avy]Really? Should I gag the cat?[/say]")
+		saynn("[say=avy]Should I gag the cat? I think I should.[/say]")
 
 		saynn("Alex looks at the snow leopard with a concerned gaze.")
 
@@ -82,21 +86,31 @@ func _run():
 
 		saynn("[say=kait]..aw..[/say]")
 
+		saynn("It's not surprising, the more advanced the technology is, the less you can DIY it.")
+
 		saynn("[say=alexrynard]But there is something we can try. All collars talk with a single bluespace transmitter. I've prepared a device that can.. disable it.[/say]")
 
 		saynn("[say=pc]And what will that do?[/say]")
 
+		saynn("You can take a guess.. but might as well hear his version.")
+
 		saynn("[say=alexrynard]It will cause chaos across the whole prison. Collars will stay locked. But they won't be able to shock you. Until they find the device and remove it.[/say]")
+
+		saynn("No shocks is all you need really.")
 
 		saynn("[say=kait]EMP of sorts. I guess that's still useful. How can we know if it's gonna work? If we enable it now, it will just make them aware of it. This will ruin any plans.[/say]")
 
-		saynn("[say=alexrynard]Yeah, we're only gonna install it now. You will have to trust me that it will do its job when needed. I want a single person to come along with me.[/say]")
+		saynn("[say=alexrynard]You will have to trust me that it will do its job when the time comes. I want a single person to come along with me, help me install it.[/say]")
+
+		saynn("Avy tilts her head, her brows furrow.")
 
 		saynn("[say=avy]Wait the fuck up. A single? You sound shady as fuck now.[/say]")
 
 		saynn("[say=kait]Yeah, either all of us are going or none of us do.[/say]")
 
-		saynn("[say=alexrynard]Can't draw too much attention. Again, you will HAVE to trust me. I can only realistically get a single inmate inside the engineering bay.[/say]")
+		saynn("[say=alexrynard]Can't draw too much attention. Again, you will HAVE to trust me. I can only realistically get a single inmate inside the engineering bay. Especially after what happened.[/say]")
+
+		saynn("They probably increased the security. Another reason to feel skeptical.")
 
 		saynn("[say=kait]How do we know that this isn't a trap?[/say]")
 
@@ -106,11 +120,13 @@ func _run():
 
 		saynn("[say=kait]Ain't happening then.[/say]")
 
-		saynn("Kait is so quick to discard this. Why not give it a shot? You'd be wasting so much effort otherwise.")
+		saynn("Kait is so quick to discard this. But maybe you should give it a shot? You'd be wasting so much effort otherwise.")
 
 		saynn("[say=pc]Kait. I think we have to do it.[/say]")
 
 		saynn("[say=kait]I don't trust a staffer.[/say]")
+
+		saynn("Avy's ears perk.")
 
 		saynn("[say=avy]Same, actually.[/say]")
 
@@ -130,13 +146,13 @@ func _run():
 
 		saynn("It gets silent for a while. Kait just exhales loudly from her nostrils. You don't say anything. There is not much to say, she might actually be right. At the same time.. what other choice is there?")
 
-		saynn("[say=kait]Fine. Me and Avy will be waiting by the exit then. Let's go.[/say]")
+		saynn("[say=kait]Fine. Me and Avy will be waiting by the exit then. We will cover you. Let's go.[/say]")
 
-		saynn("Scheming or not.. maybe you can out-scheme him.")
+		saynn("Scheming or not.. maybe you can out-scheme him. Together.")
 
 		saynn("[say=kait]I will let Ans know that we're leaving. Maybe he will find a way to pull us from solitary when this all comes crashing down.[/say]")
 
-		saynn("Not the worst idea.")
+		saynn("Not the worst idea actually.")
 
 		addButton("Continue", "See what happens next", "near_engineering")
 	if(state == "near_engineering"):
@@ -187,7 +203,9 @@ func _run():
 
 		saynn("[say=npc]What are you doing?[/say]")
 
-		saynn("[say=alexrynard]Big repair. None of your concerns.[/say]")
+		saynn("[say=alexrynard]Big repair. Needed extra hands. None of your concern.[/say]")
+
+		saynn("Alex tries to walk past but the other engi blocks the path. Is this thing over before it even started?")
 
 		saynn("[say=npc]Big repair, huh? When the fuck are you gonna get your ass over here and help us.[/say]")
 
@@ -195,13 +213,15 @@ func _run():
 
 		saynn("[say=npc]Do you realize how much shit you destroyed? It's not just shit too.. it's.. you know.. history.[/say]")
 
+		saynn("Alex snorts.")
+
 		saynn("[say=alexrynard]All that dented and ripped furniture, all those stains of coffee and whatever else on the fabric? You will get them back in no time, I'm sure.[/say]")
 
-		saynn("[say=npc]Phff. Oh, screw you.[/say]")
+		saynn("[say=npc]Phff. Oh, screw you, man.[/say]")
 
-		saynn("The engi just leaves you be.")
+		saynn("The engi just leaves you be. {npc.He} {npc.verb('give')} you a mean glance on the way out.")
 
-		saynn("Luckily, {npc.he} only cared about their room.")
+		saynn("Luckily, {npc.he} only cared about the destroyed room.")
 
 		saynn("You follow Alex deeper into the corridor.")
 
@@ -214,11 +234,15 @@ func _run():
 
 		saynn("[say=pc]You told everyone it was all your fault?[/say]")
 
-		saynn("[say=alexrynard]It was easier to explain it that way. I was working on a dangerous prototype.. and made a hole in their favourite break room by accident.[/say]")
+		saynn("[say=alexrynard]It was easier to explain it that way.[/say]")
+
+		saynn("[say=pc]Really? How did you describe it to them?[/say]")
+
+		saynn("[say=alexrynard]Was working on a dangerous prototype.. made an oopsie.. and a hole in their favourite break room to go along with it.[/say]")
 
 		saynn("All other engineers are probably not happy after this.")
 
-		saynn("[say=alexrynard]It was my favourite break room too unfortunately.[/say]")
+		saynn("[say=alexrynard]It was my favourite room too unfortunately.[/say]")
 
 		saynn("Makes you curious.")
 
@@ -228,13 +252,15 @@ func _run():
 
 		saynn("[say=pc]A little rude.[/say]")
 
-		saynn("[say=alexrynard]You capture and torture people.. You caused explosions in multiple sections of the prison.[/say]")
+		saynn("[say=alexrynard]You kidnap people. You torture them.. You caused explosions in multiple sections of the prison.[/say]")
 
-		saynn("[say=pc]The doctor kidnapped one of us. You.. You know what you did.[/say]")
+		saynn("[say=pc]The doctor kidnapped one of us first. And you.. You know what you did.[/say]")
 
 		saynn("[say=alexrynard]You're lucky no one has died.[/say]")
 
 		saynn("[say=pc]Not yet, sure.[/say]")
+
+		saynn("You reach a junction. Alex turns right and keeps walking.")
 
 		saynn("[say=alexrynard]But perhaps.. sometimes that is something that needs to be done. Maybe sometimes you need to stop building upon a foundation that's.. deeply flawed.[/say]")
 
@@ -244,8 +270,77 @@ func _run():
 
 		saynn("[say=pc]Can't promise you that. Didn't you say the foundations were flawed?[/say]")
 
+		saynn("He keeps his silence for a second. Only the sounds of his hind paws hitting the metal catwalk can be heard.")
+
 		saynn("[say=alexrynard]Yeah. Maybe you understand me now.[/say]")
 
+		saynn("Maybe you do, maybe you don't.")
+
+		saynn("Some more time passes. You see a turn. You feel like you're close to your destination.")
+
+		saynn("[say=pc]Prison will stay as is until the moment we escape. Whatever happens next is not our problem.[/say]")
+
+		saynn("[say=alexrynard]I guess that's something.[/say]")
+
+		addButton("Continue", "See what happens next", "wires_cut")
+	if(state == "wires_cut"):
+		aimCameraAndSetLocName("eng_neartransmitter")
+		GM.pc.setLocation("eng_neartransmitter")
+		saynn("You reach.. a big door. Kinda reminds you of the one that you saw in the assembly lab.. but this one is even bigger. Enough for five or six people to walk through it at the same time.. if it was open that is.")
+
+		saynn("The door is locked. To be expected.")
+
+		saynn("Alex approaches the control panel and taps on it. The dark screen doesn't respond. That's expected not as much.")
+
+		saynn("[say=alexrynard]Hm..[/say]")
+
+		saynn("A few more taps don't wake it up.")
+
+		saynn("[say=alexrynard]Alright.[/say]")
+
+		saynn("Alex pulls out a screwdriver and crouches so that he can reach for the maintenance panel. This will surely take some time so you place the crate on the floor and sit on it. About as comfy as the chairs they give you.")
+
+		saynn("To your surprise, most of the screws were already loose or missing. Alex doesn't seem fazed by it.")
+
+		saynn("[say=alexrynard]Damn assistants.[/say]")
+
+		saynn("He removes the panel.. and gets stunlocked.")
+
+		saynn("[say=alexrynard]What the..[/say]")
+
+		saynn("You get off the crate and peek at what he is looking at. Can't really make out much.. but there are a lot of wires.")
+
+		saynn("[say=pc]Did someone already try to repair it?[/say]")
+
+		saynn("[say=alexrynard]No. Someone broke it. Hastily.[/say]")
+
+		saynn("You're not sure how to feel about it. Is this a part of his plan?")
+
+		saynn("[say=pc]What now then? We're fucked?[/say]")
+
+		saynn("Alex rolls his belt down on the floor and puts on some shiny gloves.")
+
+		saynn("[say=alexrynard]I will be repairing this. You go to the control room and restart the system. This old piece of junk needs a kick.[/say]")
+
+		saynn("[say=pc]I'm not an engineer, you know.[/say]")
+
+		saynn("[say=alexrynard]Just turn the console off and on. You will find it at the end of the block, can't miss it.[/say]")
+
+		saynn("He grabs some wirecutters and starts working away, peeling rubber from some wire and then tying it to another.")
+
+		saynn("[say=pc]What about other engineers?[/say]")
+
+		saynn("[say=alexrynard]Do what you do best. I'm not the one to teach you.[/say]")
+
+		saynn("Looks like it's time to go find that console.")
+
+		saynn("[say=pc]If you're fucking with me, Alex..[/say]")
+
+		saynn("[say=alexrynard]Not a huge fan. I prefer sex.[/say]")
+
+		saynn("Of course.")
+
+		addButton("Continue", "See what happens next", "endthescene")
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
@@ -255,8 +350,15 @@ func _react(_action: String, _args):
 	if(_action == "near_engineering"):
 		processTime(15*60)
 
+	if(_action == "step_inside"):
+		npcID = NpcFinder.grabNpcIDFromPoolOrGenerate(CharacterPool.Engineers, [], EngineerGenerator.new(), {})
+
 	if(_action == "at_crossroads"):
 		processTime(5*60)
+
+	if(_action == "wires_cut"):
+		processTime(5*60)
+		addMessage("Task updated!")
 
 	setState(_action)
 
