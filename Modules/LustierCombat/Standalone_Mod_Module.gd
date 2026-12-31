@@ -30,7 +30,7 @@ const lust_attack_chance_bonus_for_having_high_lust_threshold = 15
 			if(not attack.aiCategory == 1 || not attack.category == 0):
 				keepActions.append(Action) # remove all offensive attacks, we're in horny mode
 		possibleActions = keepActions
-		possibleActions.append_array(getLustAttacks(_enemy)""" + "\n"],
+		possibleActions.append_array(getLustAttacks(_enemy))"""],
 		["", """		if(selectedAction[0] == "attack"):
 			return {
 				action = "attack",
@@ -42,7 +42,10 @@ const lust_attack_chance_bonus_for_having_high_lust_threshold = 15
 			}""" + "\n"],
 		["", '#"charID": charID,', "\n" + """		"tempLustCombatState": tempLustCombatState,""" + "\n"],
 		["", '#charID = SAVE.loadVar(data, "charID", "")', "\n" + """	tempLustCombatState = SAVE.loadVar(_data, "tempLustCombatState", "")""" + "\n"],
-		["""func shouldLustCombat(_enemy):
+		["", """	return attackID
+
+""", """
+func shouldLustCombat(_enemy):
 	var lustiness = lust_attack_chance_base # initial % chance of going horny
 	var user = getCharacter()
 	var enemyLustFraction = clamp(_enemy.getLustLevel(), 0.0, 1.0)
@@ -81,8 +84,9 @@ const lust_attack_chance_bonus_for_having_high_lust_threshold = 15
 	if(RNG.pickWeightedPairs(LustOrPunch) == "lust"):
 		return true
 	else:
-		return false # CHANGE THIS BACK TO FALSE AFTER TESTING"""],
-		["""func getLustAttacks(_enemy):
+		return false # CHANGE THIS BACK TO FALSE AFTER TESTING
+		
+func getLustAttacks(_enemy):
 	var result = []
 	var total = 0
 	var list = tempLustCombatState.getActions()
@@ -128,7 +132,8 @@ func calcTeaseDamageLikePlayer(_theId, _enemy):
 
 	theDamage *= 2.0 # adjust for tuning damage
 		
-	return theDamage"""],
+	return theDamage
+"""],
 		],
 	],
 ]
@@ -196,9 +201,7 @@ func initMindsFileHandleing():
 		var originalCode = codeBase.source_code
 		var modifiedCode = originalCode
 		for hook in target[1]:
-			if(hook.size()==1):
-				modifiedCode = modifiedCode + hook[0]
-			elif(hook.size()==4):
+			if(hook.size()==4):
 				modifiedCode = modifiedCode.replace(hook[1], hook[3])
 			else:
 				modifiedCode = modifiedCode.replace(hook[1], hook[0] + hook[1] + hook[2])
