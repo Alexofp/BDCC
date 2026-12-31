@@ -198,7 +198,7 @@ func initMindsFileHandleing():
 		for hook in target[1]:
 			if(hook.size()==1):
 				modifiedCode = modifiedCode + hook[0]
-			if(hook.size()==4):
+			elif(hook.size()==4):
 				modifiedCode = modifiedCode.replace(hook[1], hook[3])
 			else:
 				modifiedCode = modifiedCode.replace(hook[1], hook[0] + hook[1] + hook[2])
@@ -249,5 +249,4 @@ var file4 = "res://Scenes/FightScene.gd"
 # the npc turn only handles attack and struggle options, so I copied the code from the player's turn that handles lust actions
 # see func aiTurn()
 # restructured player turn order for the 'dodge' state, so the player has an option to defocus even when the lust actions are marked as "can't be dodged"
-
 
