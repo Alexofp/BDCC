@@ -455,6 +455,7 @@ func saveData():
 	data["intoxication"] = intoxication
 	data["intoxicationTolerance"] = intoxicationTolerance
 	
+	data["lustInterests"] = lustInterests.saveDataDynamicNpc() # saveData = save what player knows about this character; saveDataDynamicNpc = save the data about this character
 	data["fetishHolder"] = fetishHolder.saveData()
 	data["personality"] = personality.saveData()
 	data["reputation"] = reputation.saveData()
@@ -517,6 +518,7 @@ func loadData(data):
 	intoxication = SAVE.loadVar(data, "intoxication", 0.0)
 	intoxicationTolerance = SAVE.loadVar(data, "intoxicationTolerance", 0.0)
 	
+	lustInterests.loadDataDynamicNpc(SAVE.loadVar(data, "lustInterests", {}))
 	fetishHolder.loadData(SAVE.loadVar(data, "fetishHolder", {}))
 	personality.loadData(SAVE.loadVar(data, "personality", {}))
 	reputation.loadData(SAVE.loadVar(data, "reputation", {}))
