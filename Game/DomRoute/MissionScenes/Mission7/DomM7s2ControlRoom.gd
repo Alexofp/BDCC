@@ -206,6 +206,228 @@ func _run():
 		saynn("Time to go back to Alex now.")
 
 		addButton("Continue", "See what happens next", "endthescene")
+	if(state == "won_fight"):
+		playAnimation(StageScene.Duo, "stand", {npc="tavi", npcAction="defeat"})
+		saynn("You won! The tall feline hits the floor, unable to continue fighting. A grunt escapes her lips.")
+
+		saynn("[say=tavi]Ugh..[/say]")
+
+		saynn("She drops the thing that she was hiding away from you..")
+
+		saynn("It's.. a dildo.")
+
+		saynn("A big horsecock dildo. It's quite.. realistic.. complete with veins and a flared tip. Thick too.")
+
+		saynn("She is panting.")
+
+		addButton("Dildo", "Ask her about the dildo", "ask_dildo")
+		addButton("Why here", "Ask why she is here", "ask_whyhere")
+		addButton("Wires", "Ask if she was the one who cut the wires", "ask_wires")
+		addButton("Let her go", "Time for her to go", "just_leave")
+	if(state == "ask_dildo"):
+		saynn("[say=pc]So that's the reward that you worked so hard for.[/say]")
+
+		saynn("[say=tavi]I just wanted to use it as a tool. Or sell it if that doesn't work out.[/say]")
+
+		saynn("She offers you a cute smile.")
+
+		saynn("Tool, huh.")
+
+		saynn("[say=pc]What do you mean by tool?[/say]")
+
+		saynn("She shrugs.")
+
+		saynn("[say=tavi]A gift. Or a torture device.[/say]")
+
+		saynn("[say=pc]There is a huge difference between those two.[/say]")
+
+		saynn("[say=tavi]You know how it is. Some love being stretched. Some would do anything to not be. Either way it has value. In the right hands.[/say]")
+
+		saynn("Curious.")
+
+		saynn("[say=tavi]Listen. I can pay you.. forty credits. If you let me keep it.[/say]")
+
+		saynn("Now we're talking.")
+
+		addButton("Take credits", "Ask something else", "take_credits")
+		addButton("Take dildo", "Just take the dildo from her!", "take_dildo")
+		addButton("Punish with dildo", "Take the dildo AND also use that dildo against her", "punish_dildo")
+	if(state == "take_dildo"):
+		saynn("You decide to just grab the dildo and store it for yourself.")
+
+		saynn("[say=tavi]Hey. I had to hack a safe for it.[/say]")
+
+		saynn("[say=pc]I had to beat up a cat for it.[/say]")
+
+		saynn("She has nothing to say against that. But she sure doesn't look happy about it. Her tail does big flicks.")
+
+		addButton("Continue", "Ask something else", "talk_menu")
+	if(state == "talk_menu"):
+		playAnimation(StageScene.SexStart, "start", {pc="tavi"})
+		saynn("What else do you wanna do?")
+
+		addButton("Dildo", "Ask her about the dildo", "ask_dildo")
+		addButton("Why here", "Ask why she is here", "ask_whyhere")
+		addButton("Wires", "Ask if she was the one who cut the wires", "ask_wires")
+		addButton("Let her go", "Time for her to go", "just_leave")
+	if(state == "ask_whyhere"):
+		saynn("[say=pc]What the hell were you doing here?[/say]")
+
+		saynn("[say=tavi]I hacked the console.[/say]")
+
+		saynn("[say=pc]I saw that. Why?[/say]")
+
+		saynn("[say=tavi]Simple. I wanted to phone a friend.[/say]")
+
+		saynn("It doesn't look like she succeeded.")
+
+		saynn("[say=pc]Friend?[/say]")
+
+		saynn("[say=tavi]Yes.[/say]")
+
+		saynn("[say=pc]What friend?[/say]")
+
+		saynn("[say=tavi]I already told you more than you should know. Knowing the name won't change anything for you.[/say]")
+
+		saynn("She keeps direct eye contact with you. Her eyes drill any extra questions out of you.")
+
+		addButton("Continue", "Ask something else", "talk_menu")
+	if(state == "ask_wires"):
+		saynn("[say=pc]So it wasn't you who cut the wires?[/say]")
+
+		saynn("[say=tavi]Huh? I'm a hacker, cutie. I'm not into hardware.[/say]")
+
+		saynn("She didn't answer.")
+
+		saynn("[say=pc]Are you avoiding the question?[/say]")
+
+		saynn("[say=tavi]If you tell me what wires you are talking about specifically, maybe I can tell you more.[/say]")
+
+		saynn("Maybe you should drop a hint.")
+
+		saynn("[say=pc]The door ones.[/say]")
+
+		saynn("She shrugs.")
+
+		saynn("[say=tavi]There are many doors.[/say]")
+
+		saynn("Is she fucking with you? She has to be, right? Either way, she would never admit to it.")
+
+		saynn("[say=pc]Forget it.[/say]")
+
+		addButton("Continue", "Ask something else", "talk_menu")
+	if(state == "just_leave"):
+		playAnimation(StageScene.Duo, "stand", {npc="tavi"})
+		saynn("[say=pc]You can go away now cat.[/say]")
+
+		saynn("[say=tavi]Mh.[/say]")
+
+		saynn("The feline slowly gets up. She takes her time to do a big stretch, her whiskers, tail and ears all twitching as she does so.")
+
+		saynn("[say=tavi]This could have gone better for me.[/say]")
+
+		saynn("[say=pc]Could have gone a lot worse.[/say]")
+
+		saynn("[say=tavi]True.[/say]")
+
+		saynn("She walks past you, her shoulder brushing against yours a little.")
+
+		saynn("And just like that, she lets you be.")
+
+		addButton("Continue", "See what happens next", "beattaviup_after")
+	if(state == "beattaviup_after"):
+		removeCharacter("tavi")
+		playAnimation(StageScene.Solo, "stand")
+		saynn("You're alone now.")
+
+		saynn("Right.")
+
+		saynn("You look at the console. The uptime is indeed only a few minutes.")
+
+		saynn("Time to go back to Alex now.")
+
+		addButton("Continue", "See what happens next", "endthescene")
+	if(state == "punish_dildo"):
+		saynn("You pick up the big dildo and hold it.")
+
+		saynn("[say=tavi]Hey. I had to hack a safe for it.[/say]")
+
+		saynn("[say=pc]You're right. You deserve to have the first ride on it then.[/say]")
+
+		saynn("[say=tavi]Huh?[/say]")
+
+		saynn("[say=pc]Kitty worked hard. Kitty deserves a reward. Isn't that right?[/say]")
+
+		saynn("You set it up on the ground, its suction cup glues the shaft to the floor.")
+
+		saynn("Tavi looks at it.. and blinks many times.")
+
+		saynn("[say=tavi]It will never fit inside me.[/say]")
+
+		saynn("[say=pc]Don't care. Ride it.[/say]")
+
+		saynn("You loom over the feline, your eyes turning mean.")
+
+		saynn("[say=tavi]You should care. If it tears my pussy, I will start bleeding. My blood is highly toxic.[/say]")
+
+		saynn("[say=pc]Ride it with your ass then. Hope you have lube.[/say]")
+
+		saynn("[say=tavi]What if I..[/say]")
+
+		saynn("You cut her off using a very strict voice.")
+
+		saynn("[say=pc]Ride it. Or I'm gonna choke you unconscious. Take all your things. And do something much worse to your body.[/say]")
+
+		saynn("She stays silent, her smile is gone. It looks like she is thinking over her options.")
+
+		saynn("[say=tavi]Ngh. Fine.[/say]")
+
+		addButton("Continue", "See what happens next", "ride_prepare")
+	if(state == "ride_prepare"):
+		saynn("She slowly gets up. Her legs are a little unsteady. She looks at the dildo. Then at you. Then back at the dildo.")
+
+		saynn("[say=tavi]You're really gonna make me do this, huh.[/say]")
+
+		saynn("[say=pc]I gave you a choice.[/say]")
+
+		saynn("She lets out a short breath. Almost a laugh.")
+
+		saynn("[say=tavi]Right. A choice. Do you know that it might backfire in the future?[/say]")
+
+		saynn("[say=pc]I will take my chances.[/say]")
+
+		saynn("She opens her shirt and takes it off, letting it slide over her chest.")
+
+		saynn("Her breasts are perky. Bigger than average. Her nips share the color of her spots.. as well as their glow. They get stiffer as the cold air hits them.")
+
+		saynn("Next.. the shorts. She pulls them down, revealing her fluffy thighs. Between them.. her pussy. Also green and glowy.")
+
+		saynn("She steps out of the shorts and produces a small bottle of lube from her belongings. Her tail flicks.")
+
+		saynn("She grabs the battle.. pops it open.. and pours some of that stuff onto her digits. She spreads it on the shaft, doing slow and unsure strokes. By the end, the dildo is all shiny now.")
+
+		saynn("[say=tavi]You know.. This is pretty mean.. even for me.[/say]")
+
+		saynn("[say=pc]You wanted a reward.[/say]")
+
+		saynn("[say=tavi]I wanted to keep it.[/say]")
+
+		saynn("[say=pc]You can keep the memories.[/say]")
+
+		saynn("She squeezes more lube onto her clawed digits. Then she reaches behind herself, lifting her tail. Her digits find her tailhole. She rubs the lube around it with slow circles. Her ears twitch a bit.")
+
+		saynn("[say=tavi]Mhh..[/say]")
+
+		saynn("She pushes a finger in. Just a little. Her whole body tenses. After lubing herself inside, she retracts it.")
+
+		saynn("Then, she positions herself over the dildo. Her butt is hovering just above the giant flared tip.")
+
+		saynn("[say=tavi]I don't think this is gonna work.[/say]")
+
+		saynn("[say=pc]Make it work.[/say]")
+
+		saynn("She swallows.")
+
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
@@ -215,10 +437,33 @@ func _react(_action: String, _args):
 	if(_action == "do_let_go"):
 		addMessage("Task updated!")
 
+	if(_action == "start_fight"):
+		runScene("FightScene", ["tavi"], "taviFight")
+		return
+
 	if(_action == "lost_do_getup"):
 		addMessage("Task updated!")
 
+	if(_action == "take_credits"):
+		GM.pc.addCredits(40)
+
+	if(_action == "beattaviup_after"):
+		addMessage("Task updated!")
+
 	setState(_action)
+
+func _react_scene_end(_tag, _result):
+	if(_tag == "taviFight"):
+		processTime(10 * 60)
+		var battlestate = _result[0]
+		
+		if(battlestate == "win"):
+			setState("won_fight")
+			addExperienceToPlayer(50)
+		else:
+			setState("lost_fight")
+			addExperienceToPlayer(5)
+			processTime(60*10)
 
 func saveData():
 	var data = .saveData()
