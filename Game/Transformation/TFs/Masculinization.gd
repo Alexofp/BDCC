@@ -72,7 +72,7 @@ func getPillOptions() -> Dictionary:
 		},
 		"switchHair": {
 			name = "Switch hair",
-			desc = "Should the drug grow male hair (only if it's not male already)",
+			desc = "Should the drug grow masculine hair (only if it's not masculine already)",
 			value = true,
 			values = [[true, "Yes"], [false, "No"]],
 		},
